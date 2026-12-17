@@ -1,0 +1,107 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+
+export default function Footer() {
+  const [imgError, setImgError] = useState(false);
+
+  return (
+    <footer id="company" className="glass-nav border-t border-black/10 w-full py-12 px-4 md:px-12 relative z-10 bg-white m-0 mb-0">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12 max-w-[1440px] mx-auto">
+        {/* Left Column: Brand & Mission */}
+        <div className="col-span-1 md:col-span-2 flex flex-col gap-4">
+          <a href="#" className="flex items-center gap-2 self-start">
+            {!imgError ? (
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcnxSVoC44oyuujafpxXAJDjY1kgQXVGokpZS3QDxE14yGVMBd_gQnvhsQ6iM71MaZteiRYFv7qq4qvef19Dno3gRzbQPIxgw3Z23_leM9LJUizOlg6TO1wDpaL4E-2ah73NWTnE9nO_1ajEF8Yjb61vpLhmZV7Q5DpmwjarSEYy2CdWrIOmFhAoGPTnoRoZVKL_GsF3OFmZI7mpCIv9WZr4e_ubvr4B2xtHX6CQvJwL50w2NjUP8K_jJzbacpDz9gWZ8"
+                alt="Atherminds Logo"
+                className="h-8 object-contain self-start"
+                onError={() => setImgError(true)}
+              />
+            ) : (
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#004f2c] to-[#13AA70] flex items-center justify-center text-white font-bold text-lg">
+                  A
+                </div>
+                <span className="font-bold text-xl tracking-tight text-[#191c1e]">
+                  Atherminds
+                </span>
+              </div>
+            )}
+          </a>
+
+          <p className="text-on-surface-variant text-sm md:text-base max-w-sm mt-1 font-medium leading-relaxed">
+            Precision in Infrastructure. We build the silent engines that power modern enterprise intelligence.
+          </p>
+
+          <p className="text-xs uppercase font-semibold text-black/50 mt-4 tracking-wider">
+            © 2024 Atherminds Engineering. All rights reserved.
+          </p>
+        </div>
+
+        {/* Platform Column */}
+        <div className="col-span-1 flex flex-col gap-3">
+          <h4 className="text-xs uppercase tracking-wider text-on-surface mb-2 font-bold">
+            Platform
+          </h4>
+          <a
+            href="#solutions"
+            className="text-sm text-on-surface-variant hover:text-[#004f2c] transition-colors font-medium"
+          >
+            Solutions
+          </a>
+          <Link
+            href="/methodology"
+            className="text-sm text-on-surface-variant hover:text-[#004f2c] transition-colors font-medium"
+          >
+            Methodology
+          </Link>
+          <Link
+            href="/case-studies"
+            className="text-sm text-on-surface-variant hover:text-[#004f2c] transition-colors font-medium"
+          >
+            Case Studies
+          </Link>
+          <a
+            href="#specs"
+            className="text-sm text-on-surface-variant hover:text-[#004f2c] transition-colors font-medium"
+          >
+            Infrastructure Specs
+          </a>
+        </div>
+
+        {/* Company Column */}
+        <div className="col-span-1 flex flex-col gap-3">
+          <h4 className="text-xs uppercase tracking-wider text-on-surface mb-2 font-bold">
+            Company
+          </h4>
+          <a
+            href="#architecture"
+            className="text-sm text-on-surface-variant hover:text-[#004f2c] transition-colors font-medium"
+          >
+            Architecture
+          </a>
+          <a
+            href="#specs"
+            className="text-sm text-on-surface-variant hover:text-[#004f2c] transition-colors font-medium"
+          >
+            Security &amp; Certifications
+          </a>
+          <Link
+            href="/company"
+            className="text-sm text-on-surface-variant hover:text-[#004f2c] transition-colors font-medium"
+          >
+            About Company
+          </Link>
+          <Link
+            href="/contact"
+            className="text-sm text-on-surface-variant hover:text-[#004f2c] transition-colors font-medium"
+          >
+            Contact Engineering
+          </Link>
+        </div>
+      </div>
+    </footer>
+  );
+}
