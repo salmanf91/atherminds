@@ -1,304 +1,166 @@
-'use client';
+import { ButtonLink } from '@/components/ui/Button';
+import { SparkMark, SparkSystemFlow } from '@/components/SparkMotif';
+import Icon from '@/components/Icon';
 
-import { useState, useEffect, useRef } from 'react';
-import Link from 'next/link';
+const TRUST_POINTS = [
+  { icon: 'verified_user', label: '100% source code owned' },
+  { icon: 'event_repeat', label: 'Weekly Friday demos' },
+  { icon: 'cloud_done', label: 'Own-cloud deployment' },
+];
+
+const SYNC_ROWS = [
+  { id: 'INV-2409', party: 'Coastal Distributors', amount: '₹1,42,500', status: 'Synced to Tally' },
+  { id: 'INV-2410', party: 'Karavali Traders', amount: '₹68,200', status: 'Synced to Tally' },
+  { id: 'PO-1184', party: 'Udupi Hardware Hub', amount: '₹2,15,000', status: 'GST Matched' },
+];
 
 export default function Hero() {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const containerRef = useRef(null);
-
-  const slides = [
-    {
-      badgeText: '100% Client-Owned Software',
-      badgeColor: '#13AA70',
-      badgeBg: 'bg-[#13AA70]/10',
-      badgeBorder: 'border-[#13AA70]/20',
-      titlePrimary: 'Custom Software & ERP',
-      titleSecondary: 'Built Around Your Team.',
-      titleSecondaryColor: 'text-[#0371D6]',
-      description:
-        'Replace disconnected spreadsheets and rigid SaaS tools with fast web portals, mobile apps, ERPNext systems, and automated Tally sync—with zero per-seat fees.',
-      primaryButtonText: 'Start Your Project',
-      primaryHref: '/contact',
-      secondaryButtonText: 'View Case Studies',
-      secondaryHref: '/case-studies',
-      buttonColor: 'bg-[#0371D6] hover:bg-[#0a5bbe] text-white',
-    },
-    {
-      badgeText: 'Weekly Friday Live Demos',
-      badgeColor: '#0a5bbe',
-      badgeBg: 'bg-secondary/10',
-      badgeBorder: 'border-secondary/20',
-      titlePrimary: 'Clear Scope. Calm',
-      titleSecondary: 'Weekly Delivery.',
-      titleSecondaryColor: 'text-[#004f2c]',
-      description:
-        'Approve clickable screen previews before coding begins, test real working updates every Friday, and launch with zero downtime.',
-      primaryButtonText: 'See Our Methodology',
-      primaryHref: '/methodology',
-      secondaryButtonText: 'About Company',
-      secondaryHref: '/company',
-      buttonColor: 'bg-[#004f2c] hover:bg-[#006a3c] text-white',
-    },
-    {
-      badgeText: 'SEO, CRM & Cloud Scale',
-      badgeColor: '#3c4459',
-      badgeBg: 'bg-tertiary/10',
-      badgeBorder: 'border-tertiary/20',
-      titlePrimary: 'Platforms Engineered',
-      titleSecondary: 'For Growth & Speed.',
-      titleSecondaryColor: 'text-[#0371D6]',
-      description:
-        'From SEO-ready e-commerce storefronts and custom lead dashboards to resilient AWS and Google Cloud infrastructure built for 99.99% reliability.',
-      primaryButtonText: 'Explore Solutions',
-      primaryHref: '#solutions',
-      secondaryButtonText: 'Contact Engineering',
-      secondaryHref: '/contact',
-      buttonColor: 'bg-[#0371D6] hover:bg-[#0a5bbe] text-white',
-    },
-  ];
-
-  // Auto-advance slides every 6 seconds
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, [slides.length]);
-
-  // Three.js 3D Background setup
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    let animationFrameId;
-    let renderer, scene, camera, core, nodesGroup;
-
-    const initThree = () => {
-      if (typeof window === 'undefined' || !window.THREE) {
-        // Retry shortly if THREE is loading asynchronously
-        const retryTimer = setTimeout(initThree, 200);
-        return () => clearTimeout(retryTimer);
-      }
-
-      const THREE = window.THREE;
-      const width = container.clientWidth || window.innerWidth;
-      const height = container.clientHeight || window.innerHeight;
-
-      scene = new THREE.Scene();
-      camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
-      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-      renderer.setSize(width, height);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-
-      // Clear container and append canvas
-      container.innerHTML = '';
-      container.appendChild(renderer.domElement);
-
-      const coreGeometry = new THREE.IcosahedronGeometry(1.5, 2);
-      const coreMaterial = new THREE.MeshPhongMaterial({
-        color: 0x006a3c,
-        emissive: 0x004d2c,
-        shininess: 100,
-        transparent: true,
-        opacity: 0.85,
-        wireframe: true,
-      });
-      core = new THREE.Mesh(coreGeometry, coreMaterial);
-      scene.add(core);
-
-      nodesGroup = new THREE.Group();
-      const nodeGeometry = new THREE.SphereGeometry(0.09, 16, 16);
-      const nodeMaterial = new THREE.MeshBasicMaterial({ color: 0x0a5bbe });
-
-      for (let i = 0; i < 40; i++) {
-        const node = new THREE.Mesh(nodeGeometry, nodeMaterial);
-        const angle = (i / 40) * Math.PI * 2;
-        const radius = 3 + Math.random() * 0.5;
-        node.position.set(
-          Math.cos(angle) * radius,
-          (Math.random() - 0.5) * 2,
-          Math.sin(angle) * radius
-        );
-        nodesGroup.add(node);
-      }
-      scene.add(nodesGroup);
-
-      const ambientLight = new THREE.AmbientLight(0xffffff, 0.55);
-      scene.add(ambientLight);
-      const pointLight = new THREE.PointLight(0xffffff, 1.2);
-      pointLight.position.set(5, 5, 5);
-      scene.add(pointLight);
-
-      camera.position.z = 7;
-
-      const animate = () => {
-        animationFrameId = requestAnimationFrame(animate);
-        if (core) {
-          core.rotation.y += 0.005;
-          core.rotation.x += 0.002;
-        }
-        if (nodesGroup) {
-          nodesGroup.rotation.y += 0.0025;
-          nodesGroup.rotation.z += 0.001;
-        }
-        renderer.render(scene, camera);
-      };
-
-      animate();
-
-      const handleResize = () => {
-        if (!container) return;
-        const w = container.clientWidth || window.innerWidth;
-        const h = container.clientHeight || window.innerHeight;
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, h);
-      };
-
-      window.addEventListener('resize', handleResize);
-
-      return () => {
-        window.removeEventListener('resize', handleResize);
-        cancelAnimationFrame(animationFrameId);
-        if (renderer && renderer.domElement && container.contains(renderer.domElement)) {
-          container.removeChild(renderer.domElement);
-        }
-      };
-    };
-
-    const cleanup = initThree();
-    return () => {
-      if (cleanup && typeof cleanup === 'function') cleanup();
-    };
-  }, []);
-
-  // Parallax mouse movement handler
-  useEffect(() => {
-    const handleMouseMove = (e) => {
-      const x = e.clientX / window.innerWidth - 0.5;
-      const y = e.clientY / window.innerHeight - 0.5;
-      document.documentElement.style.setProperty('--mouse-x', x);
-      document.documentElement.style.setProperty('--mouse-y', y);
-    };
-
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
   return (
-    <section
-      className="relative pt-16 pb-20 sm:pt-20 sm:pb-28 px-5 sm:px-6 md:px-12 overflow-hidden min-h-[85vh] flex items-center justify-center"
-      style={{
-        backgroundColor: '#f8fbff',
-        backgroundImage:
-          'radial-gradient(at 82% 18%, rgba(10, 91, 190, 0.08) 0px, transparent 52%), radial-gradient(at 15% 80%, rgba(19, 170, 112, 0.07) 0px, transparent 50%), linear-gradient(180deg, #ffffff 0%, #f3f7fd 100%)',
-      }}
-    >
-      {/* Three.js Interactive 3D Canvas */}
-      <div className="absolute inset-0 z-0 pointer-events-none opacity-35 mix-blend-multiply parallax-element">
-        <div ref={containerRef} id="threejs-container-hero" className="w-full h-full" />
+    <section className="section-pad relative overflow-hidden bg-ink bg-grain text-white border-b border-line-dark">
+      {/* Quiet Spark connector motif behind right visual */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none hidden lg:block absolute right-0 top-12 w-[540px] opacity-20"
+      >
+        <SparkSystemFlow dark className="w-full h-auto" />
       </div>
 
-      <div className="max-w-4xl mx-auto flex flex-col items-center justify-center text-center relative z-10 w-full min-h-[360px]">
-        {/* Slides Container */}
-        <div className="relative w-full min-h-[300px] flex items-center justify-center">
-          {slides.map((slide, index) => {
-            const isActive = index === currentSlide;
-            return (
-              <div
-                key={index}
-                className={`hero-slide w-full transition-all duration-700 flex flex-col items-center gap-6 justify-center ${
-                  isActive
-                    ? 'opacity-100 pointer-events-auto relative transform-none'
-                    : 'opacity-0 pointer-events-none absolute inset-0 translate-y-4'
-                }`}
-              >
-                {/* Status Badge */}
-                <div
-                  className={`inline-flex items-center gap-2 px-3 py-1 rounded-full w-fit border backdrop-blur-md ${slide.badgeBg} ${slide.badgeBorder}`}
-                >
-                  <span
-                    className="w-2 h-2 rounded-full animate-pulse"
-                    style={{ backgroundColor: slide.badgeColor }}
-                  />
-                  <span
-                    className="font-semibold text-xs tracking-wider uppercase"
-                    style={{ color: slide.badgeColor }}
-                  >
-                    {slide.badgeText}
-                  </span>
-                </div>
+      <div className="container-page relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        {/* Left column: static outcome-led headline */}
+        <div className="lg:col-span-6 space-y-6">
+          <div className="inline-flex items-center gap-2 type-mono-label text-sage-soft">
+            <SparkMark className="w-3.5 h-3.5 shrink-0" />
+            <span>Mangaluru · Custom Software &amp; ERP</span>
+          </div>
 
-                {/* Main Headline */}
-                <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-on-surface leading-[1.15]">
-                  {slide.titlePrimary} <br />
-                  <span className={`${slide.titleSecondaryColor} drop-shadow-sm`}>
-                    {slide.titleSecondary}
-                  </span>
-                </h1>
+          <h1 className="type-display text-white">
+            Custom software &amp; ERP{' '}
+            <span className="text-spark-gradient-dark">built around your team.</span>
+          </h1>
 
-                {/* Subtitle / Narrative */}
-                <p className="text-base sm:text-lg md:text-xl text-on-surface-variant max-w-2xl font-normal leading-relaxed">
-                  {slide.description}
-                </p>
+          <div className="rule-spark" aria-hidden="true" />
 
-                {/* Action CTA Buttons */}
-                <div className="flex flex-wrap gap-4 mt-2 justify-center">
-                  {slide.primaryHref.startsWith('#') ? (
-                    <a
-                      href={slide.primaryHref}
-                      className={`${slide.buttonColor} px-7 py-3.5 rounded font-medium text-sm tracking-wide transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-2 shadow-lg shadow-blue-500/15 cursor-pointer`}
-                    >
-                      {slide.primaryButtonText}
-                      <span className="material-symbols-outlined text-[18px]">
-                        arrow_forward
-                      </span>
-                    </a>
-                  ) : (
-                    <Link
-                      href={slide.primaryHref}
-                      className={`${slide.buttonColor} px-7 py-3.5 rounded font-medium text-sm tracking-wide transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-2 shadow-lg shadow-blue-500/15 cursor-pointer`}
-                    >
-                      {slide.primaryButtonText}
-                      <span className="material-symbols-outlined text-[18px]">
-                        arrow_forward
-                      </span>
-                    </Link>
-                  )}
+          <p className="type-body text-ink-muted">
+            Replace scattered spreadsheets and per-seat SaaS rent with ERPNext, automatic Tally
+            sync, fast web portals, and mobile apps—hosted in your own cloud and owned by you.
+          </p>
 
-                  <Link
-                    href={slide.secondaryHref}
-                    className="glass-card border border-white/70 bg-white/50 text-[#004493] px-6 py-3.5 rounded font-medium text-sm tracking-wide hover:bg-white/80 transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-2 shadow-sm cursor-pointer"
-                  >
-                    <span>{slide.secondaryButtonText}</span>
-                    <span className="material-symbols-outlined text-[18px] text-[#0371D6]">
-                      arrow_outward
-                    </span>
-                  </Link>
-                </div>
-              </div>
-            );
-          })}
+          <div className="flex flex-wrap items-center gap-4 pt-1">
+            <ButtonLink href="/contact" variant="primary" icon="arrow_forward">
+              Book Free Architecture Audit
+            </ButtonLink>
+            <ButtonLink href="/case-studies" variant="ghost" icon="arrow_outward">
+              View Case Studies
+            </ButtonLink>
+          </div>
+
+          <ul className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-4 border-t border-line-dark">
+            {TRUST_POINTS.map((item) => (
+              <li key={item.label} className="inline-flex items-center gap-2 text-xs sm:text-sm text-ink-muted">
+                <Icon name={item.icon} className="text-sage-soft text-base shrink-0" />
+                <span>{item.label}</span>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* Carousel Dots Navigation */}
-        <div className="flex gap-3 mt-10 justify-center z-20">
-          {slides.map((_, index) => {
-            const isActive = index === currentSlide;
-            return (
-              <button
-                key={index}
-                aria-label={`Go to slide ${index + 1}`}
-                onClick={() => setCurrentSlide(index)}
-                className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
-                  isActive
-                    ? 'bg-[#004f2c] w-8 shadow-sm'
-                    : 'bg-black/20 w-2.5 hover:bg-black/40'
-                }`}
-              />
-            );
-          })}
+        {/* Right column: layered tilted ERPNext + Tally illustrative composition */}
+        {/* TODO(owner): Replace illustrative mockup with real ERPNext / Tally sync product screenshots */}
+        <div className="lg:col-span-6 relative pb-6 lg:pb-10">
+          <div className="relative mx-auto max-w-[560px]">
+            {/* Browser frame: ERPNext workspace */}
+            <div className="rounded-[16px] border border-line-dark bg-night shadow-[var(--shadow-elevated)] overflow-hidden lg:rotate-[-1.25deg] transition-transform duration-300 hover:rotate-0">
+              {/* Chrome bar */}
+              <div className="px-4 py-3 border-b border-line-dark flex items-center justify-between gap-3 bg-ink/80">
+                <div className="flex items-center gap-1.5" aria-hidden="true">
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-sage-soft/70" />
+                </div>
+                <span className="font-mono text-[11px] text-ink-muted truncate">
+                  erp.yourbusiness.in / billing
+                </span>
+                <span className="font-mono text-[10px] font-bold text-sage-soft uppercase tracking-wider shrink-0">
+                  Live
+                </span>
+              </div>
+
+              {/* Dashboard content */}
+              <div className="p-5 sm:p-6 space-y-5">
+                <div className="grid grid-cols-3 gap-3">
+                  <div className="p-3 rounded-[10px] border border-line-dark bg-ink/60 space-y-1">
+                    <span className="block font-mono text-[10px] text-ink-muted uppercase">Branch Stock</span>
+                    <span className="block font-display text-lg font-bold text-white">3 Branches</span>
+                  </div>
+                  <div className="p-3 rounded-[10px] border border-line-dark bg-ink/60 space-y-1">
+                    <span className="block font-mono text-[10px] text-ink-muted uppercase">GST Bills</span>
+                    <span className="block font-display text-lg font-bold text-cobalt-soft">Ready</span>
+                  </div>
+                  <div className="p-3 rounded-[10px] border border-line-dark bg-ink/60 space-y-1">
+                    <span className="block font-mono text-[10px] text-ink-muted uppercase">Seat Fees</span>
+                    <span className="block font-display text-lg font-bold text-sage-soft">₹0 / mo</span>
+                  </div>
+                </div>
+
+                <div className="rounded-[10px] border border-line-dark divide-y divide-line-dark bg-ink/40">
+                  {SYNC_ROWS.map((row) => (
+                    <div
+                      key={row.id}
+                      className="px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs"
+                    >
+                      <div className="min-w-0">
+                        <span className="font-mono text-[11px] text-cobalt-soft font-semibold mr-2">
+                          {row.id}
+                        </span>
+                        <span className="text-white/90 truncate">{row.party}</span>
+                      </div>
+                      <div className="flex items-center gap-3 shrink-0">
+                        <span className="hidden sm:inline font-mono text-[11px] text-ink-muted">
+                          {row.amount}
+                        </span>
+                        <span className="font-mono text-[10px] text-sage-soft bg-sage/15 border border-sage/30 px-2 py-0.5 rounded-full">
+                          {row.status}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Layered mobile frame: Tally sync status */}
+            <div className="hidden sm:block absolute -bottom-8 -right-4 w-[188px] rounded-[20px] border border-line-dark bg-ink shadow-[var(--shadow-elevated)] p-3.5 rotate-[2deg]">
+              <div className="flex items-center justify-between pb-2 mb-2 border-b border-line-dark">
+                <span className="font-mono text-[10px] text-sage-soft font-bold uppercase">
+                  Tally Sync
+                </span>
+                <SparkMark className="w-3 h-3 shrink-0" />
+              </div>
+              <div className="space-y-2 text-[11px]">
+                <div className="flex items-center justify-between text-ink-muted">
+                  <span>Vouchers</span>
+                  <span className="text-white font-semibold">Auto</span>
+                </div>
+                <div className="flex items-center justify-between text-ink-muted">
+                  <span>Ledgers</span>
+                  <span className="text-sage-soft font-semibold">Matched</span>
+                </div>
+                <div className="h-1.5 rounded-full bg-white/10 overflow-hidden mt-1">
+                  <div
+                    className="h-full w-full origin-left rounded-full"
+                    style={{
+                      transform: 'scaleX(0.92)',
+                      background: 'linear-gradient(135deg, #2F6BCB 0%, #4AA3BA 52%, #4EA775 100%)',
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <p className="mt-4 sm:mt-10 font-mono text-[11px] text-ink-muted text-right">
+              Illustrative product preview
+            </p>
+          </div>
         </div>
       </div>
     </section>

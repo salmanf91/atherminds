@@ -2,8 +2,9 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import PencilExplainerVideo from '@/components/PencilExplainerVideo';
-import WhyUpgradePencilSketch from '@/components/services/WhyUpgradePencilSketch';
+import ProcessExplainer from '@/components/ProcessExplainer';
+import WhyUpgrade from '@/components/services/WhyUpgrade';
+import Icon from '@/components/Icon';
 
 const PROVIDED_PILLARS = {
   'Core Software': {
@@ -87,7 +88,7 @@ const SWITCH_GUARANTEES = [
     title: 'Safe Data Import Without Stopping Work',
     desc: 'Keep running billing and daily operations normally while we move and verify your existing files, customer lists, and legacy records.',
     badge: 'Zero Downtime',
-    accent: 'from-[#0a5bbe] to-[#163a75]',
+    accent: 'from-cobalt to-ink',
   },
   {
     step: '02',
@@ -95,7 +96,7 @@ const SWITCH_GUARANTEES = [
     title: 'Hands-On Staff Training in Plain English',
     desc: 'No confusing technical manuals. We train your team live and leave quick 2-minute screen guides so even non-tech staff feel confident.',
     badge: 'Easy Adoption',
-    accent: 'from-[#0d8a60] to-[#085c40]',
+    accent: 'from-sage-deep to-night',
   },
   {
     step: '03',
@@ -103,7 +104,7 @@ const SWITCH_GUARANTEES = [
     title: 'Full Handover & Dedicated Post-Launch Care',
     desc: 'You get full ownership of the code, automatic daily cloud backups, and a dedicated engineer ready whenever you want to add new features.',
     badge: 'Guaranteed Support',
-    accent: 'from-[#162442] to-[#0a5bbe]',
+    accent: 'from-ink to-cobalt',
   },
 ];
 
@@ -113,17 +114,17 @@ export default function CustomSoftwareBody() {
 
   return (
     <>
-      {/* BAND 1: OPEN DELIVERABLES RAIL (LHS) + STEP-BY-STEP VIDEO STAGE (RHS) */}
-      <section className="py-14 md:py-20 px-5 sm:px-6 md:px-12 bg-gradient-to-b from-[#ffffff] to-[#f6f8fb]">
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          {/* LHS (7 cols): Unboxed Editorial Deliverables */}
+      {/* Deliverables overview and 4-step guide */}
+      <section className="py-14 md:py-20 px-5 sm:px-6 md:px-12 bg-gradient-to-b from-white to-paper">
+        <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          {/* Custom software deliverables */}
           <div className="lg:col-span-7 flex flex-col justify-between gap-7 py-2">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200/90 pb-5">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#0a5bbe]">
+                <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-cobalt">
                   What We Build &amp; Provide
                 </span>
-                <h2 className="text-2xl md:text-3xl font-extrabold text-[#0f1b33] tracking-tight mt-1">
+                <h2 className="text-2xl md:text-3xl font-extrabold text-ink tracking-tight mt-1">
                   {current.title}
                 </h2>
               </div>
@@ -138,8 +139,8 @@ export default function CustomSoftwareBody() {
                       onClick={() => setActiveTab(tab)}
                       className={`pb-1.5 text-xs sm:text-sm font-bold transition-all cursor-pointer border-b-2 ${
                         isActive
-                          ? 'text-[#0a5bbe] border-[#0a5bbe]'
-                          : 'text-slate-500 border-transparent hover:text-[#0f1b33]'
+                          ? 'text-cobalt border-cobalt'
+                          : 'text-slate-500 border-transparent hover:text-ink'
                       }`}
                     >
                       {tab}
@@ -153,14 +154,14 @@ export default function CustomSoftwareBody() {
               {current.deliverables.map((item) => (
                 <div
                   key={item.title}
-                  className="py-5 pl-4 border-l-2 border-transparent hover:border-[#0a5bbe] transition-all flex items-start justify-between gap-4 group"
+                  className="py-5 pl-4 border-l-2 border-transparent hover:border-cobalt transition-all flex items-start justify-between gap-4 group"
                 >
                   <div className="flex items-start gap-4">
-                    <span className="text-xl font-mono font-extrabold text-[#0a5bbe]/70 group-hover:text-[#0a5bbe] transition-colors pt-0.5 shrink-0">
+                    <span className="text-xl font-mono font-extrabold text-cobalt/70 group-hover:text-cobalt transition-colors pt-0.5 shrink-0">
                       {item.num}
                     </span>
                     <div>
-                      <h3 className="text-base md:text-lg font-bold text-[#0f1b33] group-hover:text-[#0a5bbe] transition-colors">
+                      <h3 className="text-base md:text-lg font-bold text-ink group-hover:text-cobalt transition-colors">
                         {item.title}
                       </h3>
                       <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
@@ -169,7 +170,7 @@ export default function CustomSoftwareBody() {
                     </div>
                   </div>
 
-                  <span className="px-3 py-1 rounded-full bg-[#e9f7f2] text-[11px] font-mono font-bold text-[#0c5d43] shrink-0 mt-1">
+                  <span className="px-3 py-1 rounded-full bg-sage-mist text-[11px] font-mono font-bold text-sage-deep shrink-0 mt-1">
                     {item.badge}
                   </span>
                 </div>
@@ -177,30 +178,30 @@ export default function CustomSoftwareBody() {
             </div>
 
             <div className="flex items-center gap-2.5 text-xs font-mono text-slate-500 pt-2">
-              <span className="w-2 h-2 rounded-full bg-[#0d8a60] shrink-0" />
+              <span className="w-2 h-2 rounded-full bg-sage-deep shrink-0" />
               <span>{current.footer}</span>
             </div>
           </div>
 
-          {/* RHS (5 cols): Self-Explaining Step-by-Step Guide Video */}
+          {/* 4-step interactive explainer */}
           <div className="lg:col-span-5">
-            <PencilExplainerVideo serviceSlug="custom-software-development" />
+            <ProcessExplainer serviceSlug="custom-software-development" />
           </div>
         </div>
       </section>
 
-      {/* BAND 2: WHY UPGRADE — STAGGERED PENCIL SKETCH CAPSULES */}
-      <WhyUpgradePencilSketch />
+      {/* Spreadsheet vs custom software comparison */}
+      <WhyUpgrade />
 
-      {/* BAND 3: SMOOTH ZERO-DISRUPTION TRANSITION PROMISE (ZERO BOXES) */}
-      <section className="py-16 md:py-20 px-5 sm:px-6 md:px-12 bg-gradient-to-b from-[#eef3fa] via-[#f3f6fc] to-[#f7f9fb] relative overflow-hidden">
-        <div className="max-w-[1440px] mx-auto relative z-10 space-y-12">
+      {/* Parallel rollout milestones */}
+      <section className="py-16 md:py-22 px-5 sm:px-6 md:px-12 bg-gradient-to-b from-mist via-paper to-paper relative overflow-hidden">
+        <div className="max-w-[1280px] mx-auto relative z-10 space-y-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl">
-              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#0a5bbe]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-cobalt">
                 Zero-Disruption Switch
               </span>
-              <h2 className="text-2xl md:text-4xl font-extrabold text-[#0f1b33] tracking-tight mt-1">
+              <h2 className="text-2xl md:text-4xl font-extrabold text-ink tracking-tight mt-1">
                 Switch Without Stopping Daily Work
               </h2>
               <p className="text-sm text-slate-600 mt-2">
@@ -210,16 +211,16 @@ export default function CustomSoftwareBody() {
 
             <Link
               href="/#case-studies"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/95 hover:bg-[#162442] text-[#0a5bbe] hover:text-white border border-[#0a5bbe]/20 text-xs font-bold shadow-xs transition-all self-start shrink-0"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/95 hover:bg-ink text-cobalt hover:text-white border border-cobalt/20 text-xs font-bold shadow-xs transition-all self-start shrink-0"
             >
               <span>See Real Client Work</span>
-              <span className="material-symbols-outlined text-base">arrow_forward</span>
+              <Icon name="arrow_forward" className="text-base" />
             </Link>
           </div>
 
-          {/* Open 3-Milestone Flow Connected by Horizon Line */}
+          {/* Three-stage transition milestones */}
           <div className="relative">
-            <div className="hidden lg:block absolute top-7 left-10 right-10 h-px border-t-2 border-dashed border-[#0a5bbe]/20 pointer-events-none" />
+            <div className="hidden lg:block absolute top-7 left-10 right-10 h-px border-t-2 border-dashed border-cobalt/20 pointer-events-none" />
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12 relative z-10">
               {SWITCH_GUARANTEES.map((item) => (
@@ -228,20 +229,20 @@ export default function CustomSoftwareBody() {
                     <div
                       className={`w-14 h-14 rounded-full bg-gradient-to-br ${item.accent} text-white flex items-center justify-center shadow-[0_12px_28px_-8px_rgba(15,27,51,0.28)] shrink-0`}
                     >
-                      <span className="material-symbols-outlined text-2xl">{item.icon}</span>
+                      <Icon name={item.icon} className="text-2xl" />
                     </div>
                     <div>
-                      <span className="text-[11px] font-mono font-bold text-[#0a5bbe] block">
+                      <span className="text-[11px] font-mono font-bold text-cobalt block">
                         STEP {item.step}
                       </span>
-                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#e9f7f2] text-[10px] font-mono font-bold text-[#0c5d43] mt-0.5">
+                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-sage-mist text-[10px] font-mono font-bold text-sage-deep mt-0.5">
                         {item.badge}
                       </span>
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <h3 className="text-lg md:text-xl font-bold text-[#0f1b33] leading-snug">
+                    <h3 className="text-lg md:text-xl font-bold text-ink leading-snug">
                       {item.title}
                     </h3>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{item.desc}</p>

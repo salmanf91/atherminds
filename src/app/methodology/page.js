@@ -1,12 +1,12 @@
-import ServiceNavbar from '@/components/ServiceNavbar';
-import ServiceFooter from '@/components/ServiceFooter';
-import ServiceKineticBanner from '@/components/ServiceKineticBanner';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import ServiceBanner from '@/components/ServiceBanner';
 import MethodologyPageBody from '@/components/MethodologyPageBody';
 
 export const metadata = {
   title: 'Engineering Methodology | Clear Weekly Delivery & Ownership | Atherminds',
   description:
-    'Discover the Atherminds 4-stage software engineering methodology—Analyze, Architect, Execute weekly working demos, and Optimize for 99.99% reliability with 100% ownership.',
+    'Discover the Atherminds 4-stage software engineering methodology—Analyze, Architect, Execute weekly Friday demos, and Optimize with daily backups and 100% client code ownership.',
   keywords: [
     'Software Engineering Methodology',
     'Agile Weekly Software Delivery',
@@ -44,17 +44,17 @@ export default function MethodologyPage() {
   };
 
   return (
-    <div className="relative w-full overflow-hidden flex flex-col min-h-screen bg-[#f7f9fb]">
+    <div className="relative w-full overflow-hidden flex flex-col min-h-screen bg-paper">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <ServiceNavbar />
+      <Navbar overDarkHero />
 
-      <main className="flex-1 flex flex-col">
-        {/* COMMON ROYAL OCEAN BLUE COMPACT BANNER */}
-        <ServiceKineticBanner
+      <main id="main-content" className="flex-1 flex flex-col">
+        {/* Page banner */}
+        <ServiceBanner
           order="HOW WE WORK"
           title="Engineering Methodology"
           subtitle="Clear plan, clickable previews first, and live working software shared every week."
@@ -67,11 +67,11 @@ export default function MethodologyPage() {
           theme="ocean"
         />
 
-        {/* COMPLETELY UNIQUE BODY SECTIONS */}
+        {/* Methodology sections */}
         <MethodologyPageBody />
       </main>
 
-      <ServiceFooter />
+      <Footer />
     </div>
   );
 }

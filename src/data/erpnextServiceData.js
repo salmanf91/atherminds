@@ -1,6 +1,7 @@
 export const erpnextService = {
   slug: 'erpnext-implementation',
   order: '07',
+  bannerMetric: { label: 'LICENSING', value: '₹0 PER SEAT' },
   name: 'ERPNext Implementation',
   shortDesc:
     'Run sales, inventory, purchasing, HR, and GST billing from one clean ERPNext system with zero per-seat SaaS rent.',
@@ -27,15 +28,15 @@ export const erpnextService = {
       'Replace disconnected spreadsheets, pricey per-seat SaaS tools, and manual approvals with a fast, self-owned ERPNext setup covering sales, stock, purchasing, accounts, and GST compliance.',
     primaryCta: 'Request ERPNext Roadmap',
     trustSignals: [
-      { icon: 'verified', color: '#13AA70', text: 'Zero Per-User Monthly Fees' },
-      { icon: 'sync_alt', color: '#0371D6', text: 'Clean Data Migration & Tally Sync' },
-      { icon: 'security', color: '#004f2c', text: '100% Hosted in Your Own Cloud' },
+      { icon: 'verified', color: '#2E7D55', text: 'Zero Per-User Monthly Fees' },
+      { icon: 'sync_alt', color: '#2F6BCB', text: 'Clean Data Migration & Tally Sync' },
+      { icon: 'security', color: '#0E1A33', text: '100% Hosted in Your Own Cloud' },
     ],
     scorecardTitle: 'ERPNext Delivery Standard',
     metrics: [
-      { value: '₹0', label: 'Per-Seat License Rent', color: '#004f2c' },
-      { value: '4–8 Wks', label: 'Core Go-Live Sprint', color: '#0371D6' },
-      { value: '100%', label: 'Data & Code Ownership', color: '#13AA70' },
+      { value: '₹0', label: 'Per-Seat License Rent', color: '#0E1A33' },
+      { value: '4–8 Wks', label: 'Core Go-Live Sprint', color: '#2F6BCB' },
+      { value: '100%', label: 'Data & Code Ownership', color: '#2E7D55' },
       { value: 'Live', label: 'Multi-Branch Stock View', color: '#3c4459' },
     ],
     scorecardNote:
@@ -50,14 +51,14 @@ export const erpnextService = {
   challenges: [
     {
       icon: 'table_chart',
-      color: '#0371D6',
+      color: '#2F6BCB',
       title: 'Disconnected Spreadsheets Across Teams',
       description:
         'Sales quotes, warehouse stock, purchase orders, and accounts live in separate files—leaving owners waiting till evening for accurate numbers.',
     },
     {
       icon: 'payments',
-      color: '#13AA70',
+      color: '#2E7D55',
       title: 'Rising Per-User SaaS Subscriptions',
       description:
         'Traditional cloud ERPs multiply your monthly bill every time you hire a new store clerk, salesperson, or branch manager.',
@@ -71,7 +72,7 @@ export const erpnextService = {
     },
     {
       icon: 'tune',
-      color: '#004f2c',
+      color: '#0E1A33',
       title: 'Rigid Templates That Ignore Real Workflows',
       description:
         'Off-the-shelf software forces your approval hierarchy, batch tracking, or multi-unit pricing into awkward workarounds.',
@@ -103,7 +104,7 @@ export const erpnextService = {
       badge: 'Accounting & Web Sync',
       title: 'Tally Sync, E-Commerce & Lead Dashboard Bridges',
       description:
-        'Connect ERPNext seamlessly with Tally accounting, your online storefront, and lead follow-up dashboards so every order and invoice stays synced.',
+        'Connect ERPNext directly with Tally accounting, your online storefront, and lead follow-up dashboards so every order and invoice stays synced.',
     },
     {
       icon: 'upload_file',
@@ -137,14 +138,14 @@ export const erpnextService = {
     },
     {
       sector: 'Manufacturing & Assembly',
-      accent: '#0371D6',
+      accent: '#2F6BCB',
       icon: 'precision_manufacturing',
       solution: 'Bills of Materials (BOM), Work Orders & Raw Material Planning',
       impact: 'Accurate production costing and automatic reorder alerts before stock runs out.',
     },
     {
       sector: 'Services & Agencies',
-      accent: '#13AA70',
+      accent: '#2E7D55',
       icon: 'work',
       solution: 'CRM Pipelines, Project Milestones & Automated Billing',
       impact: 'Connects lead follow-ups, project hours, and client invoicing in one unified flow.',

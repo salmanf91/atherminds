@@ -1,6 +1,7 @@
-import ServiceNavbar from '@/components/ServiceNavbar';
-import ServiceFooter from '@/components/ServiceFooter';
-import ServiceKineticBanner from '@/components/ServiceKineticBanner';
+import { Suspense } from 'react';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import ServiceBanner from '@/components/ServiceBanner';
 import ContactPageBody from '@/components/ContactPageBody';
 
 export const metadata = {
@@ -44,17 +45,17 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="relative w-full overflow-hidden flex flex-col min-h-screen bg-[#f7f9fb]">
+    <div className="relative w-full overflow-hidden flex flex-col min-h-screen bg-paper">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <ServiceNavbar />
+      <Navbar overDarkHero />
 
-      <main className="flex-1 flex flex-col">
-        {/* COMMON ROYAL OCEAN BLUE COMPACT BANNER */}
-        <ServiceKineticBanner
+      <main id="main-content" className="flex-1 flex flex-col">
+        {/* Page banner */}
+        <ServiceBanner
           order="CONTACT"
           title="Contact Engineering"
           subtitle="Share your workflow goal or product idea—we respond within 24 hours with a clear step-by-step plan."
@@ -67,11 +68,13 @@ export default function ContactPage() {
           theme="ocean"
         />
 
-        {/* COMPLETELY UNIQUE ARCHITECTURAL CONSULTATION STUDIO */}
-        <ContactPageBody />
+        {/* Contact intake workflow */}
+        <Suspense fallback={null}>
+          <ContactPageBody />
+        </Suspense>
       </main>
 
-      <ServiceFooter />
+      <Footer />
     </div>
   );
 }

@@ -1,6 +1,7 @@
-'use client';
-
-import Link from 'next/link';
+import Icon from '@/components/Icon';
+import SectionHeader from '@/components/ui/SectionHeader';
+import { ButtonLink } from '@/components/ui/Button';
+import { SparkMark } from '@/components/SparkMotif';
 
 const STEPS = [
   {
@@ -37,93 +38,54 @@ export default function Methodology() {
   return (
     <section
       id="methodology"
-      className="py-16 md:py-24 px-5 sm:px-6 md:px-12 relative overflow-hidden bg-gradient-to-br from-[#002618] via-[#043b2c] to-[#07304d] text-white"
+      className="section-pad relative bg-ink bg-grain text-white border-b border-line-dark"
     >
-      {/* Subtle Ambient Glows */}
-      <div className="absolute -top-24 left-1/4 w-[440px] h-[440px] bg-[#13AA70]/16 blur-[125px] pointer-events-none" />
-      <div className="absolute -bottom-24 right-1/5 w-[440px] h-[440px] bg-[#3b82f6]/15 blur-[125px] pointer-events-none" />
-
-      <div className="max-w-[1440px] mx-auto relative z-10 space-y-14">
-        {/* Clean Header (Zero Pill Badges) */}
+      <div className="container-page space-y-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-2.5 max-w-2xl">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
-              Our 4-Stage Methodology
-            </h2>
-            <p className="text-sm sm:text-lg text-emerald-50/80 leading-relaxed">
-              Clear plans, clickable previews before coding, and working software shared every Friday—never months in the dark.
-            </p>
-          </div>
+          <SectionHeader
+            dark
+            eyebrow="How We Deliver"
+            title="Our 4-Stage"
+            highlight="Methodology"
+            description="Clear plans, clickable previews before coding, and working software shared every Friday—never months in the dark."
+          />
 
-          <Link
+          <ButtonLink
             href="/methodology"
-            className="self-start md:self-auto px-6 py-3 bg-white hover:bg-[#d8e2ff] text-[#002618] text-xs sm:text-sm font-extrabold transition-colors inline-flex items-center gap-2 shrink-0 group shadow-lg"
-            style={{
-              clipPath: 'polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%)',
-            }}
+            variant="ghost"
+            icon="arrow_forward"
+            className="self-start md:self-auto shrink-0"
           >
-            <span>Explore Full Process</span>
-            <span className="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">
-              arrow_forward
-            </span>
-          </Link>
+            Explore Full Process
+          </ButtonLink>
         </div>
 
-        {/* Open 4-Stage Curved Wave Flow (Zero Boxes, Zero Circles, Zero Straight Lines) */}
-        <div className="relative pb-4">
-          {/* Flowing Curved SVG Spine Behind Gems (Desktop) */}
-          <svg
+        <div className="relative">
+          <div
             aria-hidden="true"
-            viewBox="0 0 1400 180"
-            preserveAspectRatio="none"
-            className="hidden md:block absolute inset-x-0 top-0 w-full h-36 pointer-events-none opacity-35"
-            fill="none"
-          >
-            <path
-              d="M 40 30 Q 240 95, 420 42 T 780 65 T 1140 36 T 1360 72"
-              stroke="#7dd3fc"
-              strokeWidth="2"
-              strokeDasharray="6 6"
-            />
-          </svg>
+            className="hidden md:block absolute top-5 left-6 right-6 border-t border-dashed border-line-dark"
+          />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-x-9 gap-y-10 relative z-10">
-            {STEPS.map((step, idx) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 relative z-10">
+            {STEPS.map((step) => (
               <div
                 key={step.num}
-                className={`space-y-4 group ${idx % 2 === 1 ? 'md:translate-y-5' : ''}`}
+                className="space-y-4 p-5 rounded-[16px] border border-line-dark bg-night/70"
               >
-                {/* Diamond-Cut Frosted Glass Gem */}
-                <div className="flex items-center gap-4">
-                  <div className="w-11 h-11 rotate-45 rounded-[7px] bg-white/15 backdrop-blur-md shadow-[0_10px_28px_-8px_rgba(0,0,0,0.45)] group-hover:bg-white transition-all duration-300 flex items-center justify-center shrink-0">
-                    <span className="-rotate-45 material-symbols-outlined text-[#9df5ba] group-hover:text-[#002618] text-xl transition-colors">
-                      {step.icon}
-                    </span>
-                  </div>
+                <div className="flex items-center justify-between">
+                  <span className="w-11 h-11 rounded-[10px] bg-ink border border-line-dark text-sage-soft flex items-center justify-center">
+                    <Icon name={step.icon} className="text-xl" />
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-cobalt-soft">
+                    <SparkMark className="w-3 h-3 shrink-0" />
+                    {step.num}
+                  </span>
                 </div>
 
-                {/* Title + Curved Micro-Wave Underline */}
-                <div className="space-y-1.5">
-                  <h3 className="text-xl font-extrabold text-white tracking-tight">
-                    {step.title}
-                  </h3>
-                  <svg
-                    viewBox="0 0 120 10"
-                    className="w-20 h-2 text-[#9df5ba]/65"
-                    fill="none"
-                  >
-                    <path
-                      d="M2 7 Q 32 1, 64 6 T 118 3"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                  </svg>
+                <div className="space-y-2">
+                  <h3 className="type-h3 text-white">{step.title}</h3>
+                  <p className="type-small text-ink-muted">{step.description}</p>
                 </div>
-
-                <p className="text-xs sm:text-sm text-emerald-50/80 leading-relaxed">
-                  {step.description}
-                </p>
               </div>
             ))}
           </div>

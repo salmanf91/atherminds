@@ -2,6 +2,9 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { usePathname, useSearchParams } from 'next/navigation';
+import { COMPANY } from '@/data/company';
+import Icon from '@/components/Icon';
 
 const PROCESS_STEPS = [
   {
@@ -31,7 +34,7 @@ const ENGAGEMENT_MODELS = [
     bestFor: 'Launching a clear V1 product or replacing a manual workflow fast.',
     cadence: '4–8 Weeks Typical',
     icon: 'bolt',
-    gradient: 'from-[#0a5bbe] to-[#0371D6]',
+    gradient: 'from-cobalt to-cobalt-deep',
     deliverables: [
       'Clickable screen previews approved before full build',
       'Weekly live test URL shared every Friday',
@@ -47,7 +50,7 @@ const ENGAGEMENT_MODELS = [
     bestFor: 'Growing companies evolving core products, APIs, and customer apps.',
     cadence: 'Weekly Releases',
     icon: 'groups',
-    gradient: 'from-[#004f2c] to-[#13AA70]',
+    gradient: 'from-ink to-sage-deep',
     deliverables: [
       'Direct collaboration with senior engineers—no middle layers',
       'Continuous feature sprints & automated quality checks',
@@ -63,7 +66,7 @@ const ENGAGEMENT_MODELS = [
     bestFor: 'Teams experiencing slow pages, scaling limits, or integration friction.',
     cadence: '1–2 Weeks',
     icon: 'troubleshoot',
-    gradient: 'from-[#0f1b33] to-[#0a5bbe]',
+    gradient: 'from-ink to-cobalt',
     deliverables: [
       'Bottleneck & database performance inspection report',
       'Cloud cost, reliability & security risk checklist',
@@ -73,22 +76,32 @@ const ENGAGEMENT_MODELS = [
 ];
 
 export default function ContactPageBody() {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const initialService = searchParams.get('service') || 'Custom Software & Systems';
+  const initialScope = searchParams.get('scope')
+    ? `Interested in estimating scope: ${searchParams.get('scope')}`
+    : '';
+
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
   const [phoneOrRole, setPhoneOrRole] = useState('');
-  const [brief, setBrief] = useState('');
+  const [selectedService, setSelectedService] = useState(initialService);
+  const [brief, setBrief] = useState(initialScope);
   const [ndaRequested, setNdaRequested] = useState(false);
+  const [websiteUrl, setWebsiteUrl] = useState('');
 
   const [activeField, setActiveField] = useState(null);
   const [activeModel, setActiveModel] = useState(0);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText('sales@atherminds.com');
+      await navigator.clipboard.writeText(COMPANY.email);
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 2200);
     } catch {
@@ -96,14 +109,55 @@ export default function ContactPageBody() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim()) {
-      setErrorMsg('Please enter your name and work email so our team can reach back.');
+    if (isSubmitting) return;
+
+    if (name.trim().length < 2) {
+      setErrorMsg('Please enter your full name (at least 2 characters).');
       return;
     }
+    if (!email.trim()) {
+      setErrorMsg('Please enter your work email so our team can reach back.');
+      return;
+    }
+    if (brief.trim().length < 10) {
+      setErrorMsg('Please describe your project requirements (at least 10 characters).');
+      return;
+    }
+
+    setIsSubmitting(true);
     setErrorMsg('');
-    setSubmitted(true);
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          company: company.trim(),
+          phoneOrRole: phoneOrRole.trim(),
+          service: selectedService,
+          message: brief.trim(),
+          ndaRequested,
+          sourcePage: pathname || '/contact',
+          websiteUrl,
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        setErrorMsg(data.error || 'Could not send your enquiry. Please retry.');
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setErrorMsg('Network error while sending your enquiry. Please check your connection and retry.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -169,10 +223,10 @@ export default function ContactPageBody() {
 
   return (
     <>
-      {/* SECTION 1: OPEN ARCHITECTURAL EDITORIAL CANVAS (ZERO BOXES) */}
+      {/* Contact overview and project enquiry form */}
       <section
         id="final-cta"
-        className="py-14 md:py-20 px-5 sm:px-6 md:px-12 bg-gradient-to-b from-[#ffffff] via-[#f7faff] to-[#eef4fb] relative overflow-hidden"
+        className="py-14 md:py-22 px-5 sm:px-6 md:px-12 bg-gradient-to-b from-white via-paper to-mist relative overflow-hidden"
       >
         {/* Flowing Kinetic Energy Line */}
         <svg
@@ -189,68 +243,64 @@ export default function ContactPageBody() {
           />
           <defs>
             <linearGradient id="contactFlowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#0a5bbe" stopOpacity="0.1" />
-              <stop offset="50%" stopColor="#0a5bbe" stopOpacity="0.65" />
-              <stop offset="100%" stopColor="#13AA70" stopOpacity="0.7" />
+              <stop offset="0%" stopColor="#2F6BCB" stopOpacity="0.1" />
+              <stop offset="50%" stopColor="#2F6BCB" stopOpacity="0.65" />
+              <stop offset="100%" stopColor="#4EA775" stopOpacity="0.7" />
             </linearGradient>
           </defs>
         </svg>
-        <div className="absolute -top-24 right-1/5 w-[440px] h-[440px] rounded-full bg-[#0a5bbe]/[0.05] blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-0 left-1/6 w-[400px] h-[400px] rounded-full bg-[#13AA70]/[0.06] blur-[120px] pointer-events-none" />
 
-        <div className="max-w-[1440px] mx-auto relative z-10">
-          {/* TOP MASTHEAD: OPEN HEADLINE + DIRECT EMAIL BAR (NO BOXES) */}
+        <div className="max-w-[1280px] mx-auto relative z-10">
+          {/* Header and direct email action */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-slate-200/90">
             <div className="space-y-3 max-w-2xl">
-              <div className="inline-flex items-center gap-2.5 text-xs font-mono font-bold uppercase tracking-[0.22em] text-[#004f2c]">
-                <span className="w-2 h-2 rounded-[9999px] bg-[#13AA70] animate-pulse" />
+              <div className="inline-flex items-center gap-2.5 text-xs font-mono font-bold uppercase tracking-[0.22em] text-sage-deep">
+                <span className="w-2 h-2 rounded-[9999px] bg-sage animate-pulse" />
                 <span>Direct Engineering Desk</span>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0f1b33] tracking-tight leading-[1.1]">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink tracking-tight leading-[1.1]">
                 Bring us the problem.{' '}
-                <span className="bg-gradient-to-r from-[#0a5bbe] to-[#0d8a60] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-cobalt to-sage-deep bg-clip-text text-transparent">
                   Leave with a blueprint.
                 </span>
               </h2>
             </div>
 
-            {/* Minimal Direct Email + Single Copy Button */}
+            {/* Direct email copy control */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 lg:pb-1">
               <div>
                 <span className="block text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-slate-400">
                   Direct Email
                 </span>
                 <a
-                  href="mailto:sales@atherminds.com"
-                  className="text-xl sm:text-2xl font-extrabold text-[#0f1b33] hover:text-[#0a5bbe] transition-colors tracking-tight"
+                  href={`mailto:${COMPANY.email}`}
+                  className="text-xl sm:text-2xl font-extrabold text-ink hover:text-cobalt-deep transition-colors tracking-tight"
                 >
-                  sales@atherminds.com
+                  {COMPANY.email}
                 </a>
               </div>
 
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="self-start sm:self-center px-4 py-2 rounded-full bg-[#0f1b33] hover:bg-[#0a5bbe] text-white text-xs font-mono font-bold cursor-pointer transition-colors inline-flex items-center gap-1.5 shrink-0"
+                className="self-start sm:self-center px-4 py-2 rounded-full bg-ink hover:bg-cobalt-deep text-white text-xs font-mono font-bold cursor-pointer transition-colors inline-flex items-center gap-1.5 shrink-0"
               >
-                <span className="material-symbols-outlined text-sm">
-                  {copiedEmail ? 'check' : 'content_copy'}
-                </span>
+                <Icon name={copiedEmail ? 'check' : 'content_copy'} className="text-sm" />
                 <span>{copiedEmail ? 'Copied ✓' : 'Copy Email'}</span>
               </button>
             </div>
           </div>
 
-          {/* MAIN ASYMMETRICAL SPLIT: LEFT PROCESS RAIL + RIGHT SPECIFICATION LEDGER */}
+          {/* Consultation steps and intake form */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pt-12 items-start">
-            {/* LEFT COLUMN (5 cols): EDITORIAL CONSULTATION FLOW */}
+            {/* Consultation steps */}
             <div className="lg:col-span-5 lg:pr-10 lg:border-r lg:border-slate-200/80 space-y-10">
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                 Share your product vision, workflow bottleneck, or system upgrade directly with our senior engineering team. No sales intermediaries—just clear technical conversation.
               </p>
 
-              {/* Open 3-Step Vertical Rail (No Boxes) */}
+              {/* Three-step intake overview */}
               <div className="space-y-4">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-slate-500 block">
                   How Consultation Works
@@ -259,12 +309,12 @@ export default function ContactPageBody() {
                 <div className="relative pl-6 border-l border-slate-300 space-y-6">
                   {PROCESS_STEPS.map((step) => (
                     <div key={step.num} className="relative">
-                      <span className="absolute -left-[29px] top-1 w-2.5 h-2.5 rounded-[9999px] bg-[#0a5bbe] ring-4 ring-[#f7faff]" />
+                      <span className="absolute -left-[29px] top-1 w-2.5 h-2.5 rounded-[9999px] bg-cobalt ring-4 ring-paper" />
                       <div className="flex items-baseline gap-2.5">
-                        <span className="text-[11px] font-mono font-extrabold text-[#0a5bbe]">
+                        <span className="text-[11px] font-mono font-extrabold text-cobalt">
                           {step.num}
                         </span>
-                        <h3 className="text-sm font-bold text-[#0f1b33]">{step.title}</h3>
+                        <h3 className="text-sm font-bold text-ink">{step.title}</h3>
                       </div>
                       <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-0.5">
                         {step.desc}
@@ -274,7 +324,7 @@ export default function ContactPageBody() {
                 </div>
               </div>
 
-              {/* Live Dispatch Readiness Telemetry (Unboxed) */}
+              {/* Response time summary */}
               <div className="space-y-3 pt-2">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-slate-400 block">
                   Dispatch Status
@@ -284,12 +334,12 @@ export default function ContactPageBody() {
                     <span
                       key={item.label}
                       className={`inline-flex items-center gap-1.5 font-bold transition-colors ${
-                        item.ready ? 'text-[#004f2c]' : 'text-slate-400'
+                        item.ready ? 'text-sage-deep' : 'text-slate-400'
                       }`}
                     >
                       <span
                         className={`w-2 h-2 rounded-[9999px] transition-colors ${
-                          item.ready ? 'bg-[#13AA70]' : 'bg-slate-300'
+                          item.ready ? 'bg-sage' : 'bg-slate-300'
                         }`}
                       />
                       <span>{item.label}</span>
@@ -301,36 +351,36 @@ export default function ContactPageBody() {
               {/* Clean Inline Trust Strip */}
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-4 border-t border-slate-200/80 text-xs font-medium text-slate-600">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-base text-[#13AA70]">verified_user</span>
+                  <Icon name="verified_user" className="text-base text-sage-deep" />
                   Mutual NDA Ready
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-base text-[#0a5bbe]">code</span>
+                  <Icon name="code" className="text-base text-cobalt" />
                   100% IP Ownership
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-base text-[#004f2c]">public</span>
+                  <Icon name="public" className="text-base text-sage-deep" />
                   Global Delivery
                 </span>
               </div>
             </div>
 
-            {/* RIGHT COLUMN (7 cols): INTERACTIVE SPECIFICATION LEDGER FORM (ZERO BOXES, ZERO PLACEHOLDERS) */}
+            {/* Project enquiry form */}
             <div className="lg:col-span-7">
               {submitted ? (
                 <div className="py-4 space-y-8">
-                  <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#004f2c]">
-                    <span className="material-symbols-outlined text-lg text-[#13AA70]">check_circle</span>
-                    <span>Dispatch Logged for Engineering Review</span>
+                  <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.2em] text-sage-deep">
+                    <Icon name="check_circle" className="text-lg text-sage-deep" />
+                    <span>Request Received</span>
                   </div>
 
                   <div className="space-y-3">
-                    <h3 className="text-3xl sm:text-4xl font-extrabold text-[#0f1b33] tracking-tight leading-tight">
+                    <h3 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight leading-tight">
                       Thank you, {name}.
                     </h3>
                     <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
                       Your project note has been routed to our engineering leads. We will follow up at{' '}
-                      <strong className="text-[#0f1b33]">{email}</strong> with next steps.
+                      <strong className="text-ink">{email}</strong> with next steps.
                     </p>
                   </div>
 
@@ -339,13 +389,13 @@ export default function ContactPageBody() {
                       <span className="block text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-1">
                         Organization
                       </span>
-                      <span className="font-bold text-[#0f1b33]">{company.trim() || 'Not specified'}</span>
+                      <span className="font-bold text-ink">{company.trim() || 'Not specified'}</span>
                     </div>
                     <div>
                       <span className="block text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-1">
                         Confidentiality
                       </span>
-                      <span className="font-bold text-[#004f2c]">
+                      <span className="font-bold text-sage-deep">
                         {ndaRequested ? 'Mutual NDA Requested' : 'Standard Confidential Review'}
                       </span>
                     </div>
@@ -355,167 +405,138 @@ export default function ContactPageBody() {
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="px-7 py-3.5 rounded-full bg-[#0f1b33] hover:bg-[#0a5bbe] text-white text-xs sm:text-sm font-bold cursor-pointer transition-colors"
+                      className="px-7 py-3.5 rounded-full bg-ink hover:bg-cobalt-deep text-white text-xs sm:text-sm font-bold cursor-pointer transition-colors"
                     >
                       Send Another Note
                     </button>
                     <Link
                       href="/methodology"
-                      className="text-xs sm:text-sm font-bold text-[#0a5bbe] hover:text-[#0f1b33] underline decoration-[#0a5bbe]/35 underline-offset-4 transition-colors"
+                      className="text-xs sm:text-sm font-bold text-cobalt hover:text-ink underline decoration-cobalt/35 underline-offset-4 transition-colors"
                     >
                       Explore Our 4-Stage Process →
                     </Link>
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-8">
+                <form onSubmit={handleSubmit} noValidate className="space-y-6">
+                  {/* Honeypot */}
+                  <input
+                    type="text"
+                    name="websiteUrl"
+                    value={websiteUrl}
+                    onChange={(e) => setWebsiteUrl(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="sr-only"
+                  />
+
                   {/* Ledger Header */}
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <span className="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-slate-500">
+                    <span className="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-slate-ink">
                       Project Dispatch Sheet
                     </span>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#004f2c]">
-                      <span className="material-symbols-outlined text-sm text-[#13AA70]">lock</span>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-sage-deep">
+                      <Icon name="lock" className="text-sm text-sage-deep" />
                       NDA Confidential
                     </span>
                   </div>
 
-                  {/* Interactive Hairline Specification Rows */}
-                  <div className="border-y border-slate-200/90 divide-y divide-slate-200/75">
+                  {/* Floating Label Specification Inputs */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {ledgerFields.map((field) => {
                       const isFocused = activeField === field.id;
                       const isFilled = Boolean(field.value.trim());
                       return (
-                        <div key={field.id} className="py-3.5 sm:py-4">
+                        <div key={field.id} className="relative">
+                          <input
+                            id={field.inputId}
+                            name={field.id}
+                            type={field.type}
+                            required={field.required}
+                            placeholder=" "
+                            value={field.value}
+                            onFocus={() => setActiveField(field.id)}
+                            onBlur={() => setActiveField((prev) => (prev === field.id ? null : prev))}
+                            onChange={(e) => field.onChange(e.target.value)}
+                            className={`peer w-full rounded-xl bg-white border px-4 pt-6 pb-2.5 text-sm sm:text-base font-semibold text-ink placeholder-transparent transition-all focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 outline-none ${
+                              isFocused
+                                ? 'border-cobalt'
+                                : isFilled
+                                ? 'border-sage-deep/50'
+                                : 'border-line hover:border-cobalt/40'
+                            }`}
+                          />
                           <label
                             htmlFor={field.inputId}
-                            className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 cursor-pointer"
+                            className="pointer-events-none absolute left-4 top-2 text-[11px] font-mono font-bold text-cobalt transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-placeholder-shown:font-sans peer-placeholder-shown:font-medium peer-placeholder-shown:text-slate-ink peer-focus:top-2 peer-focus:text-[11px] peer-focus:font-mono peer-focus:text-cobalt"
                           >
-                            <div className="sm:w-44 shrink-0 flex items-center gap-2.5">
-                              <span
-                                className={`text-[11px] font-mono font-extrabold transition-colors ${
-                                  isFocused
-                                    ? 'text-[#0a5bbe]'
-                                    : isFilled
-                                    ? 'text-[#0d8a60]'
-                                    : 'text-slate-400'
-                                }`}
-                              >
-                                {field.num}
-                              </span>
-                              <span className="text-xs sm:text-sm font-bold text-[#0f1b33]">
-                                {field.label}
-                                {field.required && <span className="text-[#0a5bbe] ml-0.5">*</span>}
-                              </span>
-                            </div>
-
-                            <div
-                              className={`flex-1 flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white border border-b-2 transition-all duration-200 shadow-[0_1px_3px_rgba(15,27,51,0.03)] cursor-text ${
-                                isFocused
-                                  ? 'border-[#0a5bbe] border-b-[#0a5bbe] ring-2 ring-[#0a5bbe]/15'
-                                  : isFilled
-                                  ? 'border-slate-200 border-b-[#13AA70]'
-                                  : 'border-slate-200/90 border-b-slate-300 hover:border-slate-300'
-                              }`}
-                            >
-                              <input
-                                id={field.inputId}
-                                type={field.type}
-                                required={field.required}
-                                value={field.value}
-                                onFocus={() => setActiveField(field.id)}
-                                onBlur={() => setActiveField((prev) => (prev === field.id ? null : prev))}
-                                onChange={(e) => field.onChange(e.target.value)}
-                                className="w-full border-0 bg-transparent p-0 text-sm sm:text-base font-semibold text-[#0f1b33] focus:ring-0 outline-none"
-                              />
-
-                              <span className="shrink-0 w-5 flex justify-end">
-                                {isFilled ? (
-                                  <span className="material-symbols-outlined text-base text-[#13AA70]">
-                                    check
-                                  </span>
-                                ) : isFocused ? (
-                                  <span className="w-2 h-2 rounded-[9999px] bg-[#0a5bbe] animate-pulse" />
-                                ) : (
-                                  <span className="material-symbols-outlined text-sm text-slate-300">
-                                    edit
-                                  </span>
-                                )}
-                              </span>
-                            </div>
+                            {field.num} • {field.label}
+                            {field.required ? ' *' : ''}
                           </label>
                         </div>
                       );
                     })}
+                  </div>
 
-                    {/* Row 05: Open Project Note */}
-                    <div className="py-3.5 sm:py-4">
-                      <label
-                        htmlFor="contact-brief"
-                        className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6 cursor-pointer"
-                      >
-                        <div className="sm:w-44 shrink-0 flex items-center gap-2.5 sm:pt-2.5">
-                          <span
-                            className={`text-[11px] font-mono font-extrabold transition-colors ${
-                              activeField === 'brief'
-                                ? 'text-[#0a5bbe]'
-                                : brief.trim()
-                                ? 'text-[#0d8a60]'
-                                : 'text-slate-400'
-                            }`}
-                          >
-                            05
-                          </span>
-                          <span className="text-xs sm:text-sm font-bold text-[#0f1b33]">
-                            Project Details
-                          </span>
-                        </div>
+                  {/* Service Selection */}
+                  <div className="relative">
+                    <select
+                      id="contact-service"
+                      name="service"
+                      value={selectedService}
+                      onChange={(e) => setSelectedService(e.target.value)}
+                      className="w-full rounded-xl bg-white border border-line hover:border-cobalt/40 px-4 pt-6 pb-2.5 text-sm sm:text-base font-semibold text-ink focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 outline-none"
+                    >
+                      <option value="Custom Software & Systems">Custom Software &amp; Systems</option>
+                      <option value="ERPNext Implementation & Tally Sync">ERPNext Implementation &amp; Tally Sync</option>
+                      <option value="Web Application / Portal">Web Application / Portal</option>
+                      <option value="Mobile App (iOS & Android)">Mobile App (iOS &amp; Android)</option>
+                      <option value="API Integration & Automation">API Integration &amp; Automation</option>
+                      <option value="Cloud & Infrastructure">Cloud &amp; Infrastructure</option>
+                      <option value="Product Engineering">Product Engineering</option>
+                    </select>
+                    <label
+                      htmlFor="contact-service"
+                      className="pointer-events-none absolute left-4 top-2 text-[11px] font-mono font-bold text-cobalt"
+                    >
+                      05 • Focus Area
+                    </label>
+                  </div>
 
-                        <div
-                          className={`flex-1 flex items-start gap-3 px-4 py-3 rounded-xl bg-white border border-b-2 transition-all duration-200 shadow-[0_1px_3px_rgba(15,27,51,0.03)] cursor-text ${
-                            activeField === 'brief'
-                              ? 'border-[#0a5bbe] border-b-[#0a5bbe] ring-2 ring-[#0a5bbe]/15'
-                              : brief.trim()
-                              ? 'border-slate-200 border-b-[#13AA70]'
-                              : 'border-slate-200/90 border-b-slate-300 hover:border-slate-300'
-                          }`}
-                        >
-                          <textarea
-                            id="contact-brief"
-                            rows={4}
-                            value={brief}
-                            onFocus={() => setActiveField('brief')}
-                            onBlur={() => setActiveField((prev) => (prev === 'brief' ? null : prev))}
-                            onChange={(e) => setBrief(e.target.value)}
-                            className="w-full border-0 bg-transparent p-0 text-sm sm:text-base font-medium text-[#0f1b33] focus:ring-0 outline-none resize-y leading-relaxed"
-                          />
-
-                          <span className="shrink-0 w-5 flex justify-end pt-0.5">
-                            {brief.trim() ? (
-                              <span className="material-symbols-outlined text-base text-[#13AA70]">
-                                check
-                              </span>
-                            ) : activeField === 'brief' ? (
-                              <span className="w-2 h-2 rounded-[9999px] bg-[#0a5bbe] animate-pulse" />
-                            ) : (
-                              <span className="material-symbols-outlined text-sm text-slate-300">
-                                edit
-                              </span>
-                            )}
-                          </span>
-                        </div>
-                      </label>
-                    </div>
+                  {/* Row 06: Open Project Note */}
+                  <div className="relative">
+                    <textarea
+                      id="contact-brief"
+                      name="brief"
+                      rows={4}
+                      required
+                      placeholder=" "
+                      value={brief}
+                      onFocus={() => setActiveField('brief')}
+                      onBlur={() => setActiveField((prev) => (prev === 'brief' ? null : prev))}
+                      onChange={(e) => setBrief(e.target.value)}
+                      className={`peer w-full rounded-xl bg-white border px-4 pt-7 pb-3 text-sm sm:text-base font-medium text-ink placeholder-transparent focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 outline-none resize-y leading-relaxed ${
+                        brief.trim() ? 'border-sage-deep/50' : 'border-line hover:border-cobalt/40'
+                      }`}
+                    />
+                    <label
+                      htmlFor="contact-brief"
+                      className="pointer-events-none absolute left-4 top-2 text-[11px] font-mono font-bold text-cobalt transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-placeholder-shown:font-sans peer-placeholder-shown:font-medium peer-placeholder-shown:text-slate-ink peer-focus:top-2 peer-focus:text-[11px] peer-focus:font-mono peer-focus:text-cobalt"
+                    >
+                      06 • Project Details (workflows, goals, or tools you use) *
+                    </label>
                   </div>
 
                   {/* Mutual NDA Toggle + Validation */}
                   <div className="space-y-4">
-                    <label className="inline-flex items-center gap-3 cursor-pointer text-xs sm:text-sm text-slate-700 select-none">
+                    <label className="inline-flex items-center gap-3 cursor-pointer text-xs sm:text-sm text-slate-ink select-none">
                       <input
                         type="checkbox"
+                        name="ndaRequested"
                         checked={ndaRequested}
                         onChange={(e) => setNdaRequested(e.target.checked)}
-                        className="w-4 h-4 rounded border-slate-300 text-[#0a5bbe] focus:ring-[#0a5bbe]"
+                        className="w-4 h-4 rounded border-line text-cobalt focus:ring-cobalt"
                       />
                       <span>Send a mutual NDA before we discuss detailed specifications</span>
                     </label>
@@ -523,27 +544,51 @@ export default function ContactPageBody() {
                     {errorMsg && (
                       <div
                         role="alert"
-                        className="pl-3.5 border-l-2 border-red-600 py-1 text-xs sm:text-sm font-semibold text-red-700 flex items-center gap-2"
+                        className="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-xs sm:text-sm font-semibold text-red-700 flex items-center justify-between gap-3"
                       >
-                        <span className="material-symbols-outlined text-base">error</span>
-                        <span>{errorMsg}</span>
+                        <span className="inline-flex items-center gap-2">
+                          <Icon name="error" className="text-base shrink-0" />
+                          <span>{errorMsg}</span>
+                        </span>
+                        <button
+                          type="submit"
+                          disabled={isSubmitting}
+                          className="text-xs font-bold underline cursor-pointer shrink-0"
+                        >
+                          Retry
+                        </button>
                       </div>
                     )}
                   </div>
 
-                  {/* Editorial Submit Action Bar */}
-                  <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-                    <button
-                      type="submit"
-                      className="px-9 py-4 rounded-full bg-gradient-to-r from-[#0a5bbe] to-[#0d8a60] hover:from-[#0f1b33] hover:to-[#0a5bbe] text-white font-bold text-sm sm:text-base tracking-wide shadow-[0_18px_40px_-12px_rgba(10,91,190,0.45)] cursor-pointer transition-all inline-flex items-center justify-center gap-2.5 self-start"
-                    >
-                      <span>Send Project Brief</span>
-                      <span className="material-symbols-outlined text-lg">arrow_forward</span>
-                    </button>
+                  {/* Submit Action Bar + Consent */}
+                  <div className="pt-1 space-y-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="min-h-[48px] px-8 py-3.5 rounded-xl bg-cobalt hover:bg-cobalt-deep disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-sm sm:text-base tracking-wide shadow-sm cursor-pointer transition-colors inline-flex items-center justify-center gap-2.5 self-start"
+                      >
+                        <span>{isSubmitting ? 'Sending Brief...' : 'Send Project Brief'}</span>
+                        <Icon name="arrow_forward" className="text-lg" />
+                      </button>
 
-                    <span className="text-xs font-mono text-slate-500">
-                      Direct to engineering leads • Zero automated spam
-                    </span>
+                      <span className="text-xs font-mono text-slate-ink">
+                        Direct to engineering leads • No automated spam
+                      </span>
+                    </div>
+
+                    <p className="text-xs text-slate-ink">
+                      By submitting this form, you agree to our{' '}
+                      <Link href="/privacy" className="underline text-cobalt hover:text-cobalt-deep font-medium">
+                        Privacy Policy
+                      </Link>{' '}
+                      and{' '}
+                      <Link href="/terms" className="underline text-cobalt hover:text-cobalt-deep font-medium">
+                        Terms of Service
+                      </Link>
+                      .
+                    </p>
                   </div>
                 </form>
               )}
@@ -552,11 +597,8 @@ export default function ContactPageBody() {
         </div>
       </section>
 
-      {/* SECTION 2: SCULPTURAL TYPOGRAPHY & MORPHING ORGANIC BLOB STAGE (ZERO BOXES, ZERO STRAIGHT LINES) */}
-      <section className="py-16 md:py-24 px-5 sm:px-6 md:px-12 bg-gradient-to-br from-[#14161b] via-[#1b1e26] to-[#121922] text-white relative overflow-hidden">
-        {/* Soft Ambient Blurs */}
-        <div className="absolute -top-24 right-1/6 w-[440px] h-[440px] rounded-[9999px] bg-[#5e97fd]/[0.14] blur-[120px] pointer-events-none" />
-        <div className="absolute -bottom-24 left-1/6 w-[440px] h-[440px] rounded-[9999px] bg-[#13AA70]/[0.14] blur-[120px] pointer-events-none" />
+      {/* Engagement models section */}
+      <section className="py-20 md:py-26 px-5 sm:px-6 md:px-12 bg-night bg-grain border-t border-line-dark text-white relative overflow-hidden">
 
         {/* Flowing Curved Background Ribbon */}
         <svg
@@ -572,19 +614,19 @@ export default function ContactPageBody() {
           />
           <defs>
             <linearGradient id="sculptRibbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#5e97fd" stopOpacity="0.18" />
-              <stop offset="50%" stopColor="#5e97fd" stopOpacity="0.65" />
-              <stop offset="100%" stopColor="#9df5ba" stopOpacity="0.7" />
+              <stop offset="0%" stopColor="#4AA3BA" stopOpacity="0.18" />
+              <stop offset="50%" stopColor="#4AA3BA" stopOpacity="0.65" />
+              <stop offset="100%" stopColor="#4EA775" stopOpacity="0.7" />
             </linearGradient>
           </defs>
         </svg>
 
-        <div className="max-w-[1440px] mx-auto relative z-10 space-y-14">
+        <div className="max-w-[1280px] mx-auto relative z-10 space-y-14">
           {/* Open Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <span className="inline-flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-[#9df5ba]">
-                <span className="w-2 h-2 rounded-[9999px] bg-[#9df5ba] animate-pulse" />
+              <span className="inline-flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-sage-soft">
+                <span className="w-2 h-2 rounded-[9999px] bg-sage-soft animate-pulse" />
                 <span>Flexible Engagement Models</span>
               </span>
               <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
@@ -595,22 +637,22 @@ export default function ContactPageBody() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/company"
-                className="px-5 py-2.5 rounded-[9999px] bg-white/10 hover:bg-white/20 text-xs font-bold text-white backdrop-blur-md transition-all"
+                className="px-5 py-2.5 rounded-[10px] border border-line-dark bg-ink/80 hover:bg-white/15 text-xs font-bold text-white transition-all"
               >
                 About Company
               </Link>
               <Link
                 href="/methodology"
-                className="px-5 py-2.5 rounded-[9999px] bg-[#9df5ba] hover:bg-white text-xs font-bold text-[#14161b] transition-all"
+                className="px-5 py-2.5 rounded-[9999px] bg-sage-soft hover:bg-white text-xs font-bold text-night transition-all"
               >
                 4-Stage Methodology →
               </Link>
             </div>
           </div>
 
-          {/* Sculptural Display Selector (Left) + Morphing Fluid Shape (Right) */}
+          {/* Model selector and details panel */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-            {/* LEFT (6 cols): Oversized Staggered Typographic Selector */}
+            {/* Engagement model options */}
             <div className="lg:col-span-6 space-y-7 sm:space-y-9">
               {ENGAGEMENT_MODELS.map((model, idx) => {
                 const isSelected = activeModel === idx;
@@ -641,7 +683,7 @@ export default function ContactPageBody() {
                           <span
                             className={`text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight transition-all duration-300 ${
                               isSelected
-                                ? 'bg-gradient-to-r from-[#9df5ba] via-[#7dd3fc] to-[#5e97fd] bg-clip-text text-transparent'
+                                ? 'bg-gradient-to-r from-sage-soft via-cobalt-soft to-cobalt-soft bg-clip-text text-transparent'
                                 : 'text-white/35 group-hover:text-white/80'
                             }`}
                           >
@@ -649,7 +691,7 @@ export default function ContactPageBody() {
                           </span>
 
                           {isSelected && (
-                            <span className="px-3 py-1 rounded-[9999px] bg-white/10 text-[11px] font-mono font-bold text-[#9df5ba]">
+                            <span className="px-3 py-1 rounded-[9999px] bg-white/10 text-[11px] font-mono font-bold text-sage-soft">
                               {model.cadence}
                             </span>
                           )}
@@ -669,30 +711,22 @@ export default function ContactPageBody() {
               })}
             </div>
 
-            {/* RIGHT (6 cols): Morphing Organic Blob Canvas */}
+            {/* Selected model details */}
             {(() => {
               const current = ENGAGEMENT_MODELS[activeModel] || ENGAGEMENT_MODELS[0];
-              const blobShape =
-                activeModel === 0
-                  ? 'rounded-[56%_44%_62%_38%/46%_54%_46%_54%]'
-                  : activeModel === 1
-                  ? 'rounded-[44%_56%_42%_58%/58%_42%_58%_42%]'
-                  : 'rounded-[60%_40%_50%_50%/42%_58%_42%_58%]';
               return (
                 <div className="lg:col-span-6 relative">
-                  <div
-                    className={`relative p-8 sm:p-12 bg-white/[0.06] backdrop-blur-2xl shadow-[0_30px_80px_-24px_rgba(0,0,0,0.55)] transition-all duration-700 ${blobShape}`}
-                  >
+                  <div className="relative p-8 sm:p-10 rounded-[16px] border border-line-dark bg-ink shadow-[var(--shadow-soft)]">
                     <div className="space-y-6">
                       <div className="flex items-center justify-between gap-4">
                         <div className="flex items-center gap-3">
                           <span
                             className={`w-12 h-12 rounded-[9999px] bg-gradient-to-br ${current.gradient} text-white flex items-center justify-center shadow-md`}
                           >
-                            <span className="material-symbols-outlined text-2xl">{current.icon}</span>
+                            <Icon name={current.icon} className="text-2xl" />
                           </span>
                           <div>
-                            <span className="block text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#9df5ba]">
+                            <span className="block text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-sage-soft">
                               {current.num} · {current.tag}
                             </span>
                             <span className="block text-sm font-extrabold text-white">
@@ -712,9 +746,7 @@ export default function ContactPageBody() {
                             key={item}
                             className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[9999px] bg-white/10 text-xs font-semibold text-slate-100"
                           >
-                            <span className="material-symbols-outlined text-sm text-[#9df5ba]">
-                              check_circle
-                            </span>
+                            <Icon name="check_circle" className="text-sm text-sage-soft" />
                             <span>{item}</span>
                           </span>
                         ))}

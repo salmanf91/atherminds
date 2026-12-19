@@ -1,6 +1,6 @@
-import ServiceNavbar from '@/components/ServiceNavbar';
-import ServiceFooter from '@/components/ServiceFooter';
-import ServiceKineticBanner from '@/components/ServiceKineticBanner';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import ServiceBanner from '@/components/ServiceBanner';
 import CaseStudiesPageBody from '@/components/CaseStudiesPageBody';
 
 export const metadata = {
@@ -46,16 +46,16 @@ export default function CaseStudiesPage() {
   };
 
   return (
-    <div className="relative w-full overflow-hidden flex flex-col min-h-screen bg-[#f7f9fb]">
+    <div className="relative w-full overflow-hidden flex flex-col min-h-screen bg-paper">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <ServiceNavbar />
+      <Navbar overDarkHero />
 
-      <main className="flex-1 flex flex-col">
-        <ServiceKineticBanner
+      <main id="main-content" className="flex-1 flex flex-col">
+        <ServiceBanner
           order="CASE STUDIES"
           title="Real Client Work"
           subtitle="ERPNext systems, Tally accounting sync, AI planning tools, CRM dashboards, and SEO-ready e-commerce."
@@ -71,7 +71,7 @@ export default function CaseStudiesPage() {
         <CaseStudiesPageBody />
       </main>
 
-      <ServiceFooter />
+      <Footer />
     </div>
   );
 }

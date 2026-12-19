@@ -1,110 +1,86 @@
-'use client';
-
-import Link from 'next/link';
-
-const DIRECT_PROMISES = [
-  {
-    icon: 'engineering',
-    title: 'Direct Engineer Access',
-    desc: 'Speak directly with the architects designing and shipping your build—no sales layers.',
-  },
-  {
-    icon: 'event_repeat',
-    title: 'Weekly Friday Previews',
-    desc: 'Test real working software every week instead of waiting months in the dark.',
-  },
-  {
-    icon: 'verified_user',
-    title: 'Your Cloud & Source Code',
-    desc: 'Deployed in your own AWS, Google Cloud, or server accounts with zero lock-in.',
-  },
-];
+import { MessageCircle } from 'lucide-react';
+import SectionHeader from '@/components/ui/SectionHeader';
+import { ButtonLink } from '@/components/ui/Button';
+import { SparkMark } from '@/components/SparkMotif';
+import { COMPANY, getWhatsAppHref } from '@/data/company';
 
 export default function FinalCta() {
+  const whatsappHref = getWhatsAppHref();
+  const isExternalWhatsapp = Boolean(COMPANY.whatsappNumber);
+
   return (
     <section
       id="final-cta"
-      className="py-16 md:py-24 px-5 sm:px-6 md:px-12 relative overflow-hidden bg-gradient-to-br from-[#011c40] via-[#06396b] to-[#04473b] text-white"
+      className="section-pad relative overflow-hidden bg-night bg-grain text-white"
     >
-      {/* Subtle Ambient Light Glows */}
-      <div className="absolute -top-24 left-1/4 w-[480px] h-[480px] bg-[#3b82f6]/18 blur-[130px] pointer-events-none" />
-      <div className="absolute -bottom-24 right-1/5 w-[440px] h-[440px] bg-[#13AA70]/16 blur-[130px] pointer-events-none" />
-
-      {/* Flowing Curved SVG Contour Arcs */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1440 320"
-        preserveAspectRatio="none"
-        className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none opacity-25"
-        fill="none"
-      >
-        <path
-          d="M-60,240 C260,70 620,300 980,120 C1220,10 1360,160 1500,70"
-          stroke="#7dd3fc"
-          strokeWidth="2"
-        />
-        <path
-          d="M-60,290 C320,140 680,330 1040,170 C1260,70 1380,200 1500,120"
-          stroke="#9df5ba"
-          strokeWidth="1.5"
-        />
-      </svg>
-
-      <div className="max-w-[1440px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        {/* LEFT (7 cols): Open Editorial Headline & CTAs */}
+      <div className="container-page grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         <div className="lg:col-span-7 space-y-6">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.12]">
-            Ready to build software your business actually owns?
-          </h2>
+          <SectionHeader
+            dark
+            eyebrow="Start Your Build"
+            title="Ready to build software your business"
+            highlight="actually owns?"
+            description="Talk directly with our engineers in Mangaluru. You will leave the call with a clear scope, realistic timeline, and INR quote—no sales layers."
+          />
 
-          <p className="text-base sm:text-lg text-blue-100/85 max-w-2xl leading-relaxed">
-            Whether you need custom software, ERPNext implementation, Tally sync, a lead follow-up dashboard, or an SEO-ready storefront—talk directly with our engineering team.
-          </p>
+          <div className="flex flex-wrap items-center gap-4 pt-2">
+            <ButtonLink href="/contact" variant="primary" icon="arrow_forward">
+              Book Free Architecture Audit
+            </ButtonLink>
 
-          <div className="flex flex-wrap items-center gap-5 pt-2">
-            <Link
-              href="/contact"
-              className="px-8 py-4 bg-white hover:bg-[#d8e2ff] text-[#011c40] font-extrabold text-sm sm:text-base transition-colors inline-flex items-center gap-2.5 shadow-lg group"
-              style={{
-                clipPath: 'polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%)',
-              }}
+            <a
+              href={whatsappHref}
+              target={isExternalWhatsapp ? '_blank' : undefined}
+              rel={isExternalWhatsapp ? 'noopener noreferrer' : undefined}
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-[10px] border border-line-dark bg-ink hover:border-sage-soft text-white font-semibold text-sm transition-colors"
             >
-              <span>Contact Engineering</span>
-              <span className="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform">
-                arrow_forward
-              </span>
-            </Link>
-
-            <Link
-              href="/case-studies"
-              className="text-sm sm:text-base font-bold text-[#7dd3fc] hover:text-white underline decoration-[#7dd3fc]/40 underline-offset-4 transition-colors inline-flex items-center gap-1.5"
-            >
-              <span>View Case Studies</span>
-              <span className="material-symbols-outlined text-base">arrow_outward</span>
-            </Link>
+              <MessageCircle className="w-4 h-4 text-sage-soft" aria-hidden="true" />
+              <span>Chat on WhatsApp</span>
+            </a>
           </div>
         </div>
 
-        {/* RIGHT (5 cols): Open 3-Item Guarantee Stream (Zero Boxes, Zero Circles) */}
-        <div className="lg:col-span-5 space-y-7">
-          {DIRECT_PROMISES.map((item, idx) => (
-            <div
-              key={item.title}
-              className={`flex items-start gap-4 ${idx === 1 ? 'sm:pl-6' : ''}`}
-            >
-              <div className="flex items-center gap-2.5 pt-1 shrink-0">
-                <span className="w-2 h-2 rotate-45 bg-[#7dd3fc]" />
-                <span className="material-symbols-outlined text-[#7dd3fc] text-2xl">
-                  {item.icon}
-                </span>
+        <div className="lg:col-span-5">
+          <div className="p-6 sm:p-8 rounded-[16px] border border-line-dark bg-ink space-y-4">
+            <div className="flex items-center gap-2 type-mono-label text-sage-soft">
+              <SparkMark className="w-3.5 h-3.5 shrink-0" />
+              <span>Direct Contact</span>
+            </div>
+
+            <div className="space-y-3 text-sm">
+              <div>
+                <span className="block font-mono text-[11px] uppercase text-ink-muted">Email</span>
+                <a
+                  href={`mailto:${COMPANY.email}`}
+                  className="text-white font-semibold hover:text-sage-soft transition-colors"
+                >
+                  {COMPANY.email}
+                </a>
               </div>
 
-              <div className="space-y-1">
-                <h3 className="text-base sm:text-lg font-bold text-white">{item.title}</h3>
-                <p className="text-xs sm:text-sm text-blue-100/75 leading-relaxed">{item.desc}</p>
+              {COMPANY.phone && COMPANY.phoneHref && (
+                <div>
+                  <span className="block font-mono text-[11px] uppercase text-ink-muted">
+                    Phone / WhatsApp
+                  </span>
+                  <a
+                    href={COMPANY.phoneHref}
+                    className="text-white font-semibold hover:text-sage-soft transition-colors"
+                  >
+                    {COMPANY.phone}
+                  </a>
+                </div>
+              )}
+
+              <div>
+                <span className="block font-mono text-[11px] uppercase text-ink-muted">Office</span>
+                <p className="text-white/90">
+                  {COMPANY.streetAddress ? `${COMPANY.streetAddress}, ` : ''}
+                  {COMPANY.displayLocation}
+                </p>
               </div>
             </div>
-          ))}
+          </div>
         </div>
       </div>
     </section>

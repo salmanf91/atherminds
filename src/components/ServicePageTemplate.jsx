@@ -1,12 +1,11 @@
-import ServiceNavbar from '@/components/ServiceNavbar';
-import ServiceFooter from '@/components/ServiceFooter';
-import ServiceKineticBanner from '@/components/ServiceKineticBanner';
-import ServiceWaveFaqAndCta from '@/components/ServiceWaveFaqAndCta';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import ServiceBanner from '@/components/ServiceBanner';
+import ServiceFaqAndCta from '@/components/ServiceFaqAndCta';
 import { servicesList } from '@/data/servicesData';
 
 /**
- * Common inner-page shell (Header + Royal Ocean Blue Banner + Organic Wave FAQ + #131b2e CTA + Footer)
- * wrapping unique, service-specific interactive sections passed via `children`.
+ * Shared layout shell for inner service pages.
  */
 export default function ServicePageTemplate({
   service,
@@ -38,7 +37,8 @@ export default function ServicePageTemplate({
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://atherminds.com' },
-      { '@type': 'ListItem', position: 2, name: service.name, item: canonicalUrl },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://atherminds.com/services' },
+      { '@type': 'ListItem', position: 3, name: service.name, item: canonicalUrl },
     ],
   };
 
@@ -56,7 +56,7 @@ export default function ServicePageTemplate({
   };
 
   return (
-    <div className="relative w-full overflow-hidden flex flex-col min-h-screen bg-[#f7f9fb]">
+    <div className="relative w-full overflow-hidden flex flex-col min-h-screen bg-paper">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
@@ -70,27 +70,28 @@ export default function ServicePageTemplate({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      <ServiceNavbar />
+      <Navbar overDarkHero />
 
-      <main className="flex-1 flex flex-col">
-        {/* COMMON ROYAL OCEAN BLUE COMPACT BANNER */}
-        <ServiceKineticBanner
+      <main id="main-content" className="flex-1 flex flex-col">
+        {/* Service header banner */}
+        <ServiceBanner
           order={service.order}
           title={service.name}
           subtitle={service.shortDesc}
           icon={service.icon}
           codeLabel={service.slug.replace(/-/g, '_').slice(0, 12).toUpperCase()}
-          metricLabel="RELIABILITY"
-          metricValue="99.99% ONLINE"
+          metricLabel={service.bannerMetric?.label || 'DELIVERY'}
+          metricValue={service.bannerMetric?.value || 'WEEKLY DEMOS'}
           ctaLabel="Get Estimate"
+          parentHref="/services"
           theme="ocean"
         />
 
-        {/* SERVICE-SPECIFIC INTERACTIVE SECTIONS */}
+        {/* Service-specific body content */}
         {children}
 
-        {/* UNIFIED ORGANIC WAVE FAQ + #131b2e CTA BAND */}
-        <ServiceWaveFaqAndCta
+        {/* Service FAQ and bottom CTA band */}
+        <ServiceFaqAndCta
           faqHeading={faqHeading}
           serviceName={service.name}
           ctaHeading={ctaHeading}
@@ -102,7 +103,7 @@ export default function ServicePageTemplate({
         />
       </main>
 
-      <ServiceFooter />
+      <Footer />
     </div>
   );
 }

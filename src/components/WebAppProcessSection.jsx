@@ -1,11 +1,12 @@
 import Link from 'next/link';
+import Icon from '@/components/Icon';
 
 const LAUNCH_STAGES = [
   {
     step: '01',
     week: 'Week 1',
     stepUp: 'lg:mt-14',
-    pillBg: 'bg-[#162442] text-white',
+    pillBg: 'bg-ink text-white',
     title: 'Plan Screens & User Flows',
     detail: 'We map client logins, booking slots, or quote calculators so every step feels simple and natural.',
   },
@@ -13,7 +14,7 @@ const LAUNCH_STAGES = [
     step: '02',
     week: 'Weeks 2–4',
     stepUp: 'lg:mt-9',
-    pillBg: 'bg-[#0a5bbe] text-white',
+    pillBg: 'bg-cobalt text-white',
     title: 'Build Your Interactive Web App',
     detail: 'We build customer dashboards, online payments, and link everything cleanly with your office tools.',
   },
@@ -21,7 +22,7 @@ const LAUNCH_STAGES = [
     step: '03',
     week: 'Week 5',
     stepUp: 'lg:mt-4',
-    pillBg: 'bg-gradient-to-r from-[#0a5bbe] to-[#0d8a60] text-white',
+    pillBg: 'bg-gradient-to-r from-cobalt to-sage-deep text-white',
     title: 'Speed, Security & Search Setup',
     detail: 'We test sub-second mobile speed, encrypted user logins, and clean Google indexing for public tools.',
   },
@@ -29,7 +30,7 @@ const LAUNCH_STAGES = [
     step: '04',
     week: 'Week 6',
     stepUp: 'lg:mt-0',
-    pillBg: 'bg-[#0d8a60] text-white',
+    pillBg: 'bg-sage-deep text-white',
     title: 'Safe Launch & Team Training',
     detail: 'Your web app goes live cleanly across phones and laptops, with hands-on training and full ownership.',
   },
@@ -37,14 +38,14 @@ const LAUNCH_STAGES = [
 
 export default function WebAppProcessSection() {
   return (
-    <section className="py-16 md:py-20 px-5 sm:px-6 md:px-12 bg-gradient-to-b from-[#eef3fa] via-[#f3f6fc] to-[#f7f9fb] relative overflow-hidden">
-      <div className="max-w-[1440px] mx-auto relative z-10 space-y-12">
+    <section className="py-16 md:py-22 px-5 sm:px-6 md:px-12 bg-gradient-to-b from-mist via-paper to-paper relative overflow-hidden">
+      <div className="max-w-[1280px] mx-auto relative z-10 space-y-12">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#0a5bbe] block mb-1">
+            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-cobalt block mb-1">
               How We Launch in 6 Weeks
             </span>
-            <h2 className="text-2xl md:text-4xl font-extrabold text-[#0f1b33] tracking-tight">
+            <h2 className="text-2xl md:text-4xl font-extrabold text-ink tracking-tight">
               Simple Step-by-Step Web App Rollout
             </h2>
             <p className="text-sm text-slate-600 mt-2">
@@ -54,14 +55,14 @@ export default function WebAppProcessSection() {
 
           <Link
             href="/#case-studies"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/95 hover:bg-[#162442] text-[#0a5bbe] hover:text-white border border-[#0a5bbe]/20 text-xs font-bold shadow-xs transition-all self-start shrink-0"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/95 hover:bg-ink text-cobalt hover:text-white border border-cobalt/20 text-xs font-bold shadow-xs transition-all self-start shrink-0"
           >
             <span>See Real Client Work</span>
-            <span className="material-symbols-outlined text-base">arrow_forward</span>
+            <Icon name="arrow_forward" className="text-base" />
           </Link>
         </div>
 
-        {/* Ascending Architectural Staircase (Unique to Web Applications, Zero Boxes) */}
+        {/* 4-stage delivery timeline */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 items-start pt-2">
           {LAUNCH_STAGES.map((st) => (
             <div key={st.step} className={`${st.stepUp} flex flex-col gap-4`}>
@@ -72,13 +73,13 @@ export default function WebAppProcessSection() {
                 >
                   {st.week}
                 </span>
-                <span className="text-xs font-mono font-extrabold text-[#0a5bbe]/60">
+                <span className="text-xs font-mono font-extrabold text-cobalt/60">
                   #{st.step}
                 </span>
               </div>
 
-              <div className="pl-4 border-l-2 border-dashed border-[#0a5bbe]/25 space-y-2 py-1">
-                <h3 className="text-lg font-bold text-[#0f1b33] leading-snug">{st.title}</h3>
+              <div className="pl-4 border-l-2 border-dashed border-cobalt/25 space-y-2 py-1">
+                <h3 className="text-lg font-bold text-ink leading-snug">{st.title}</h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{st.detail}</p>
               </div>
             </div>
