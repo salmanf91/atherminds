@@ -54,7 +54,7 @@ export default function CaseStudiesPage() {
 
       <Navbar overDarkHero />
 
-      <main className="flex-1 flex flex-col">
+      <main id="main-content" className="flex-1 flex flex-col">
         <ServiceBanner
           order="CASE STUDIES"
           title="Real Client Work"

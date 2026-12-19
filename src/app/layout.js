@@ -24,8 +24,10 @@ const jetbrainsMono = JetBrains_Mono({
   variable: '--font-mono',
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://atherminds.com';
+
 export const metadata = {
-  metadataBase: new URL('https://atherminds.com'),
+  metadataBase: new URL(SITE_URL),
   title: 'Atherminds - Engineering Intelligence at Scale',
   description:
     'Architecting robust, high-performance infrastructure for the modern enterprise. We translate complex data challenges into streamlined, resilient software ecosystems.',
@@ -77,7 +79,7 @@ export default function RootLayout({ children }) {
     '@type': 'Organization',
     name: COMPANY.name,
     legalName: COMPANY.legalName,
-    url: 'https://atherminds.com',
+    url: SITE_URL,
     email: COMPANY.email,
     description: COMPANY.tagline,
     address: {
@@ -103,6 +105,12 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className="antialiased min-h-screen flex flex-col relative overflow-x-hidden font-sans bg-paper text-ink m-0 p-0">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-[10px] focus:bg-cobalt focus:text-white focus:text-sm focus:font-semibold focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
         {children}
       </body>
     </html>

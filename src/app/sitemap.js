@@ -1,8 +1,8 @@
 import { servicesList } from '@/data/servicesData';
 
 export default function sitemap() {
-  const baseUrl = 'https://atherminds.com';
-  const currentDate = '2026-12-16T00:00:00.000Z';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://atherminds.com';
+  const currentDate = '2026-12-19T00:00:00.000Z';
 
   return [
     {

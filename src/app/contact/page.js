@@ -53,7 +53,7 @@ export default function ContactPage() {
 
       <Navbar overDarkHero />
 
-      <main className="flex-1 flex flex-col">
+      <main id="main-content" className="flex-1 flex flex-col">
         {/* Page banner */}
         <ServiceBanner
           order="CONTACT"

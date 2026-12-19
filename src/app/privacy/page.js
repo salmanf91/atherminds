@@ -19,7 +19,7 @@ export default function PrivacyPolicyPage() {
     <div className="relative w-full overflow-hidden flex flex-col min-h-screen bg-paper">
       <Navbar overDarkHero />
 
-      <main className="flex-1 flex flex-col">
+      <main id="main-content" className="flex-1 flex flex-col">
         <ServiceBanner
           order="LEGAL"
           title="Privacy Policy"

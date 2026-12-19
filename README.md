@@ -4,7 +4,7 @@ Marketing and service architecture website for **Atherminds** — a custom-softw
 
 ## Tech Stack
 
-- **Framework:** Next.js 16.4.3 (App Router, Turbopack, `cacheComponents`, `partialPrefetching`)
+- **Framework:** Next.js 16.5.3 (App Router, `cacheComponents`, `partialPrefetching`)
 - **UI:** React 19.3, JavaScript
 - **Styling:** Tailwind CSS (build-time PostCSS) + custom CSS tokens
 - **Icons:** `lucide-react`
@@ -16,7 +16,7 @@ Copy `.env.example` to `.env.local` and configure:
 
 ```env
 RESEND_API_KEY=
-CONTACT_FROM_EMAIL=website@atherminds.com
+CONTACT_FROM_EMAIL=sales@atherminds.com
 CONTACT_TO_EMAIL=sales@atherminds.com
 NEXT_PUBLIC_SITE_URL=https://atherminds.com
 ```
