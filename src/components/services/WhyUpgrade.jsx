@@ -159,7 +159,7 @@ function AfterDiagram({ id }) {
 export default function WhyUpgrade() {
   return (
     <section
-      className="py-16 md:py-22 lg:pb-28 px-4 md:px-12 bg-mist border-y border-line relative overflow-hidden"
+      className="py-16 md:py-22 lg:pb-28 px-5 sm:px-6 md:px-12 bg-mist border-y border-line relative overflow-hidden"
       style={{
         backgroundImage: 'radial-gradient(#d6d0c6 1px, transparent 1px)',
         backgroundSize: '26px 26px',

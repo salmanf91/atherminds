@@ -155,7 +155,7 @@ export default function CaseStudiesPageBody() {
   return (
     <>
       {/* Interactive case study showcase */}
-      <section className="py-16 md:py-24 px-4 md:px-12 bg-white relative overflow-hidden">
+      <section className="py-16 md:py-24 px-5 sm:px-6 md:px-12 bg-white relative overflow-hidden">
         <div className="max-w-[1280px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Project selector list */}
           <div className="lg:col-span-5 space-y-6">
@@ -179,7 +179,7 @@ export default function CaseStudiesPageBody() {
                     onClick={() => setActiveIdx(idx)}
                     aria-pressed={isSelected}
                     style={{ outline: 'none', boxShadow: isSelected ? undefined : 'none' }}
-                    className={`w-full text-left px-4 py-3.5 rounded-[9999px] cursor-pointer transition-all duration-300 flex items-center justify-between gap-4 border-0 outline-none focus:outline-none focus-visible:outline-none focus:ring-0 ${
+                    className={`w-full text-left px-4 py-3.5 rounded-2xl sm:rounded-[9999px] cursor-pointer transition-all duration-300 flex items-center justify-between gap-4 border-0 outline-none focus:outline-none focus-visible:outline-none focus:ring-0 ${
                       isSelected
                         ? `bg-gradient-to-r ${cs.gradient} text-white shadow-[0_16px_38px_-12px_rgba(10,91,190,0.4)]`
                         : 'bg-mist hover:bg-mist text-ink'
@@ -280,7 +280,7 @@ export default function CaseStudiesPageBody() {
 
             {/* Floating Impact & SEO/Marketing Pills */}
             <div className="flex flex-col sm:flex-row gap-3 pt-1">
-              <div className="flex-1 px-5 py-3.5 rounded-[9999px] bg-sage-mist text-xs sm:text-sm font-semibold text-sage-deep flex items-center gap-2.5">
+              <div className="flex-1 px-5 py-3.5 rounded-2xl sm:rounded-[9999px] bg-sage-mist text-xs sm:text-sm font-semibold text-sage-deep flex items-center gap-2.5">
                 <Icon name="check_circle" className="text-base text-sage-deep shrink-0" />
                 <span>{active.impact}</span>
               </div>
@@ -305,7 +305,7 @@ export default function CaseStudiesPageBody() {
       </section>
 
       {/* Project summary grid */}
-      <section className="py-18 md:py-24 px-4 md:px-12 bg-gradient-to-br from-ink via-ink to-night text-white relative overflow-hidden">
+      <section className="py-18 md:py-24 px-5 sm:px-6 md:px-12 bg-gradient-to-br from-ink via-ink to-night text-white relative overflow-hidden">
         <svg
           aria-hidden="true"
           className="hidden lg:block absolute inset-x-0 top-16 w-full h-56 pointer-events-none opacity-25"
@@ -378,7 +378,7 @@ export default function CaseStudiesPageBody() {
       {/* Bottom call to action */}
       <section
         id="final-cta"
-        className="py-16 md:py-20 px-4 md:px-12 bg-gradient-to-b from-mist via-paper to-white"
+        className="py-16 md:py-20 px-5 sm:px-6 md:px-12 bg-gradient-to-b from-mist via-paper to-white"
       >
         <div className="max-w-4xl mx-auto text-center space-y-6">
           <span className="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-sage-deep block">

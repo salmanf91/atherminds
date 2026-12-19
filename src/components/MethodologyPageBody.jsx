@@ -179,7 +179,7 @@ export default function MethodologyPageBody() {
   return (
     <>
       {/* Four-stage delivery timeline */}
-      <section className="py-16 md:py-24 px-4 md:px-12 bg-white relative">
+      <section className="py-16 md:py-24 px-5 sm:px-6 md:px-12 bg-white relative">
         <div className="max-w-6xl mx-auto space-y-14">
           <div className="text-center max-w-2xl mx-auto space-y-2.5">
             <span className="text-[11px] font-mono font-bold uppercase tracking-[0.24em] text-cobalt">
@@ -272,7 +272,7 @@ export default function MethodologyPageBody() {
       </section>
 
       {/* Client code and cloud custody overview */}
-      <section className="py-16 md:py-22 px-4 md:px-12 bg-ink bg-grain text-white border-y border-line-dark relative overflow-hidden">
+      <section className="py-16 md:py-22 px-5 sm:px-6 md:px-12 bg-ink bg-grain text-white border-y border-line-dark relative overflow-hidden">
 
         <div className="max-w-[1280px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           {/* LEFT (6 cols): Interactive SVG Client Custody Diagram */}
@@ -463,7 +463,7 @@ export default function MethodologyPageBody() {
       </section>
 
       {/* Agency comparison and roadmap request CTA */}
-      <section className="py-16 md:py-22 px-4 md:px-12 bg-mist">
+      <section className="py-16 md:py-22 px-5 sm:px-6 md:px-12 bg-mist">
         <div className="max-w-[1280px] mx-auto space-y-16">
           {/* Open Ruled Comparison Ledger */}
           <div className="space-y-8">

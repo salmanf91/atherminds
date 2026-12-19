@@ -83,7 +83,7 @@ export default function WebAppCreativeShowcase() {
   return (
     <>
       {/* Animated process guide and interactive browser preview */}
-      <section className="py-14 md:py-20 px-4 md:px-12 bg-gradient-to-b from-white to-paper">
+      <section className="py-14 md:py-20 px-5 sm:px-6 md:px-12 bg-gradient-to-b from-white to-paper">
         <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           {/* 4-step interactive explainer */}
           <div className="lg:col-span-5">
@@ -291,7 +291,7 @@ export default function WebAppCreativeShowcase() {
 
       {/* Interactive web apps vs. static websites comparison */}
       <section
-        className="py-16 md:py-22 px-4 md:px-12 bg-mist border-y border-line relative overflow-hidden"
+        className="py-16 md:py-22 px-5 sm:px-6 md:px-12 bg-mist border-y border-line relative overflow-hidden"
         style={{
           backgroundImage: 'radial-gradient(#d6d0c6 1px, transparent 1px)',
           backgroundSize: '26px 26px',

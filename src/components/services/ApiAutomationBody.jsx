@@ -92,7 +92,7 @@ export default function ApiAutomationBody() {
   return (
     <>
       {/* API sync pipeline diagram and 4-step guide */}
-      <section className="py-14 md:py-20 px-4 md:px-12 bg-gradient-to-b from-white to-paper">
+      <section className="py-14 md:py-20 px-5 sm:px-6 md:px-12 bg-gradient-to-b from-white to-paper">
         <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* Interactive API data flow diagram */}
           <div className="lg:col-span-7 flex flex-col justify-between gap-7 py-2">
@@ -222,7 +222,7 @@ export default function ApiAutomationBody() {
 
       {/* Core automation benefits */}
       <section
-        className="py-14 md:py-18 px-4 md:px-12 bg-mist border-y border-line relative overflow-hidden"
+        className="py-14 md:py-18 px-5 sm:px-6 md:px-12 bg-mist border-y border-line relative overflow-hidden"
         style={{
           backgroundImage: 'radial-gradient(#d6d0c6 1px, transparent 1px)',
           backgroundSize: '26px 26px',
@@ -282,7 +282,7 @@ export default function ApiAutomationBody() {
       </section>
 
       {/* Zero-downtime rollout timeline */}
-      <section className="py-16 md:py-22 px-4 md:px-12 bg-gradient-to-b from-mist via-paper to-paper">
+      <section className="py-16 md:py-22 px-5 sm:px-6 md:px-12 bg-gradient-to-b from-mist via-paper to-paper">
         <div className="max-w-[1280px] mx-auto space-y-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl">

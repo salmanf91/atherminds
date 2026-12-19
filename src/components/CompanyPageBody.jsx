@@ -172,7 +172,7 @@ export default function CompanyPageBody() {
   return (
     <>
       {/* Company overview and core engineering principles */}
-      <section className="py-16 md:py-24 px-4 md:px-12 bg-white relative overflow-hidden">
+      <section className="py-16 md:py-24 px-5 sm:px-6 md:px-12 bg-white relative overflow-hidden">
         <div
           className="absolute inset-0 opacity-[0.035] pointer-events-none"
           style={{
@@ -308,7 +308,7 @@ export default function CompanyPageBody() {
       </section>
 
       {/* Engineering comparison section */}
-      <section className="py-18 md:py-24 px-4 md:px-12 bg-gradient-to-br from-ink via-ink to-night text-white relative overflow-hidden">
+      <section className="py-18 md:py-24 px-5 sm:px-6 md:px-12 bg-gradient-to-br from-ink via-ink to-night text-white relative overflow-hidden">
         <svg
           aria-hidden="true"
           className="hidden lg:block absolute inset-x-0 top-12 w-full h-64 pointer-events-none opacity-25"
@@ -368,7 +368,7 @@ export default function CompanyPageBody() {
                     <span>{item.typical}</span>
                   </div>
 
-                  <div className="px-5 py-4 rounded-[9999px] bg-white text-xs sm:text-sm font-bold text-ink shadow-[0_18px_38px_-14px_rgba(0,0,0,0.38)] flex items-center gap-2.5">
+                  <div className="px-5 py-4 rounded-2xl sm:rounded-[9999px] bg-white text-xs sm:text-sm font-bold text-ink shadow-[0_18px_38px_-14px_rgba(0,0,0,0.38)] flex items-center gap-2.5">
                     <span className="text-sage-deep font-extrabold shrink-0">✓</span>
                     <span>{item.atherminds}</span>
                   </div>
@@ -380,7 +380,7 @@ export default function CompanyPageBody() {
       </section>
 
       {/* Security and reliability guarantees */}
-      <section className="py-18 md:py-24 px-4 md:px-12 bg-mist border-y border-line relative overflow-hidden">
+      <section className="py-18 md:py-24 px-5 sm:px-6 md:px-12 bg-mist border-y border-line relative overflow-hidden">
 
         <div className="max-w-[1280px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Reliability metric highlights */}
@@ -448,7 +448,7 @@ export default function CompanyPageBody() {
               {TRUST_GUARANTEES.map((item) => (
                 <div
                   key={item.title}
-                  className={`flex items-start gap-4 px-5 sm:px-6 py-4 rounded-[9999px] bg-white shadow-[0_14px_34px_-16px_rgba(15,27,51,0.16)] ${item.stagger}`}
+                  className={`flex items-start gap-4 px-5 sm:px-6 py-4 rounded-2xl sm:rounded-[9999px] bg-white shadow-[0_14px_34px_-16px_rgba(15,27,51,0.16)] ${item.stagger}`}
                 >
                   <span className="w-10 h-10 rounded-[9999px] bg-gradient-to-br from-cobalt to-sage-deep text-white flex items-center justify-center shrink-0 mt-0.5">
                     <Icon name={item.icon} className="text-lg" />
@@ -471,7 +471,7 @@ export default function CompanyPageBody() {
       {/* Global delivery and expertise links */}
       <section
         id="final-cta"
-        className="py-18 md:py-24 px-4 md:px-12 bg-night bg-grain text-white relative overflow-hidden"
+        className="py-18 md:py-24 px-5 sm:px-6 md:px-12 bg-night bg-grain text-white relative overflow-hidden"
       >
 
         <div className="max-w-[1280px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">

@@ -226,7 +226,7 @@ export default function ContactPageBody() {
       {/* Contact overview and project enquiry form */}
       <section
         id="final-cta"
-        className="py-14 md:py-22 px-4 md:px-12 bg-gradient-to-b from-white via-paper to-mist relative overflow-hidden"
+        className="py-14 md:py-22 px-5 sm:px-6 md:px-12 bg-gradient-to-b from-white via-paper to-mist relative overflow-hidden"
       >
         {/* Flowing Kinetic Energy Line */}
         <svg
@@ -598,7 +598,7 @@ export default function ContactPageBody() {
       </section>
 
       {/* Engagement models section */}
-      <section className="py-20 md:py-26 px-4 md:px-12 bg-night bg-grain border-t border-line-dark text-white relative overflow-hidden">
+      <section className="py-20 md:py-26 px-5 sm:px-6 md:px-12 bg-night bg-grain border-t border-line-dark text-white relative overflow-hidden">
 
         {/* Flowing Curved Background Ribbon */}
         <svg

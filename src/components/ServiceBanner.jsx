@@ -98,7 +98,7 @@ export default function ServiceBanner({
   const accentWord = words[words.length - 1];
 
   return (
-    <section className={`py-10 md:py-13 px-4 md:px-12 relative overflow-hidden ${t.sectionBg}`}>
+    <section className={`py-10 md:py-13 px-5 sm:px-6 md:px-12 relative overflow-hidden ${t.sectionBg}`}>
       {/* Background grid overlay */}
       <div
         className="absolute inset-0 opacity-25 pointer-events-none"

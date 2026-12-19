@@ -96,7 +96,7 @@ export default function ServiceFaqAndCta({
   return (
     <>
       {/* Interactive FAQ section */}
-      <section className="py-16 md:py-22 px-4 md:px-12 bg-mist border-y border-line relative overflow-hidden">
+      <section className="py-16 md:py-22 px-5 sm:px-6 md:px-12 bg-mist border-y border-line relative overflow-hidden">
 
         {/* Decorative SVG connector wave */}
         <svg
@@ -202,7 +202,7 @@ export default function ServiceFaqAndCta({
       {/* Bottom CTA section */}
       <section
         id="final-cta"
-        className="py-16 md:py-20 px-4 md:px-12 bg-night bg-grain text-white relative overflow-hidden"
+        className="py-16 md:py-20 px-5 sm:px-6 md:px-12 bg-night bg-grain text-white relative overflow-hidden"
       >
 
         <div className="max-w-3xl mx-auto relative z-10 text-center space-y-6">
