@@ -1,11 +1,13 @@
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
-import Capabilities from '@/components/Capabilities';
-import Blueprint from '@/components/Blueprint';
-import Metrics from '@/components/Metrics';
+import PlatformTrustStrip from '@/components/PlatformTrustStrip';
+import ServicesBento from '@/components/ServicesBento';
+import WhyCustomSoftware from '@/components/WhyCustomSoftware';
+import OwnedVsRented from '@/components/OwnedVsRented';
 import Methodology from '@/components/Methodology';
-import SocialProof from '@/components/SocialProof';
 import CaseStudies from '@/components/CaseStudies';
+import Estimator from '@/components/Estimator';
+import HomeFaq from '@/components/HomeFaq';
 import FinalCta from '@/components/FinalCta';
 import Footer from '@/components/Footer';
 
@@ -16,12 +18,14 @@ export default function Home() {
 
       <main className="flex-1 flex flex-col m-0 p-0" id="main-content">
         <Hero />
-        <Capabilities />
-        <Blueprint />
-        <Metrics />
+        <PlatformTrustStrip />
+        <ServicesBento />
+        <WhyCustomSoftware />
+        <OwnedVsRented />
         <Methodology />
-        <SocialProof />
         <CaseStudies />
+        <Estimator />
+        <HomeFaq />
         <FinalCta />
       </main>
 
