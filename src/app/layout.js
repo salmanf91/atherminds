@@ -28,37 +28,39 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://atherminds.com';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Atherminds - Engineering Intelligence at Scale',
+  title: 'Atherminds | Custom Software, ERPNext & Tally Sync in Mangaluru, India',
   description:
-    'Architecting robust, high-performance infrastructure for the modern enterprise. We translate complex data challenges into streamlined, resilient software ecosystems.',
+    'Custom software studio in Mangaluru, Karnataka building ERPNext implementations, Tally ERP sync, web portals, mobile apps, and cloud automation—100% client-owned.',
   keywords: [
+    'ERPNext Implementation India',
+    'Tally ERP Sync',
+    'Custom Software Development Mangaluru',
+    'Web Applications Karnataka',
+    'Mobile App Development India',
+    'API Integration Automation',
+    'Cloud Solutions AWS GCP',
     'Atherminds',
-    'Engineering Intelligence',
-    'Generative AI Integration',
-    'Custom Software Architecture',
-    'Big Data Engineering',
-    'Enterprise Data Lakes',
-    'Zero-Trust Security',
-    'High Availability Infrastructure',
   ],
-  authors: [{ name: 'Atherminds Engineering' }],
+  authors: [{ name: 'Atherminds' }],
   creator: 'Atherminds',
   publisher: 'Atherminds',
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: 'Atherminds - Engineering Intelligence at Scale',
-    description: 'Architecting robust, high-performance infrastructure for the modern enterprise.',
-    url: 'https://atherminds.com',
+    title: 'Atherminds | Custom Software, ERPNext & Tally Sync',
+    description:
+      'Custom software, ERPNext implementation, Tally sync, and web & mobile apps built in Mangaluru, India—100% client-owned.',
+    url: SITE_URL,
     siteName: 'Atherminds',
-    locale: 'en_US',
+    locale: 'en_IN',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Atherminds - Engineering Intelligence at Scale',
-    description: 'Architecting robust, high-performance infrastructure for the modern enterprise.',
+    title: 'Atherminds | Custom Software, ERPNext & Tally Sync',
+    description:
+      'Custom software, ERPNext implementation, Tally sync, and web & mobile apps built in Mangaluru, India—100% client-owned.',
     creator: '@atherminds',
   },
   robots: {
@@ -74,7 +76,7 @@ export const viewport = {
 };
 
 export default function RootLayout({ children }) {
-  const jsonLd = {
+  const organizationJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: COMPANY.name,
@@ -93,6 +95,40 @@ export default function RootLayout({ children }) {
     ...(COMPANY.sameAs.length > 0 ? { sameAs: COMPANY.sameAs } : {}),
   };
 
+  const localBusinessJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: COMPANY.name,
+    url: SITE_URL,
+    email: COMPANY.email,
+    ...(COMPANY.phone ? { telephone: COMPANY.phone } : {}),
+    description: COMPANY.tagline,
+    address: {
+      '@type': 'PostalAddress',
+      ...(COMPANY.streetAddress ? { streetAddress: COMPANY.streetAddress } : {}),
+      addressLocality: COMPANY.city,
+      addressRegion: COMPANY.state,
+      addressCountry: 'IN',
+    },
+    ...(COMPANY.geo.latitude && COMPANY.geo.longitude
+      ? {
+          geo: {
+            '@type': 'GeoCoordinates',
+            latitude: COMPANY.geo.latitude,
+            longitude: COMPANY.geo.longitude,
+          },
+        }
+      : {}),
+    areaServed: 'India',
+  };
+
+  const websiteJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: COMPANY.name,
+    url: SITE_URL,
+  };
+
   return (
     <html
       lang="en"
@@ -101,7 +137,15 @@ export default function RootLayout({ children }) {
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
       <body className="antialiased min-h-screen flex flex-col relative overflow-x-hidden font-sans bg-paper text-ink m-0 p-0">
