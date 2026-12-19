@@ -154,7 +154,7 @@ function AfterSketch({ id }) {
 export default function WhyUpgradePencilSketch() {
   return (
     <section
-      className="py-16 md:py-22 lg:pb-28 px-4 md:px-12 bg-[#faf8f5] border-y border-[#e7e2da] relative overflow-hidden"
+      className="py-16 md:py-20 lg:pb-28 px-5 sm:px-6 md:px-12 bg-[#faf8f5] border-y border-[#e7e2da] relative overflow-hidden"
       style={{
         backgroundImage: 'radial-gradient(#d6d0c6 1px, transparent 1px)',
         backgroundSize: '26px 26px',
@@ -217,7 +217,7 @@ export default function WhyUpgradePencilSketch() {
             />
           </svg>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-x-10 lg:gap-y-12 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-x-10 lg:gap-y-12 relative z-10 mt-4">
             {COMPARISON_PAIRS.map((pair) => (
               <div
                 key={pair.id}

@@ -131,7 +131,7 @@ export default function MethodologyPageBody() {
   return (
     <>
       {/* SECTION 1: VERTICAL CENTER-SPINE CHRONOLOGICAL STORYBOARD */}
-      <section className="py-16 md:py-24 px-4 md:px-12 bg-white relative">
+      <section className="py-16 md:py-24 px-5 sm:px-6 md:px-12 bg-white relative">
         <div className="max-w-6xl mx-auto space-y-14">
           <div className="text-center max-w-2xl mx-auto space-y-2.5">
             <span className="text-[11px] font-mono font-bold uppercase tracking-[0.24em] text-[#0a5bbe]">
@@ -224,7 +224,7 @@ export default function MethodologyPageBody() {
       </section>
 
       {/* SECTION 2: INTERACTIVE CLIENT CUSTODY VAULT & OWNERSHIP MAP */}
-      <section className="py-16 md:py-22 px-4 md:px-12 bg-gradient-to-br from-[#0b1528] via-[#102347] to-[#092b36] text-white relative overflow-hidden">
+      <section className="py-16 md:py-20 px-5 sm:px-6 md:px-12 bg-gradient-to-br from-[#0b1528] via-[#102347] to-[#092b36] text-white relative overflow-hidden">
         <div
           className="absolute inset-0 opacity-[0.06] pointer-events-none"
           style={{
@@ -424,7 +424,7 @@ export default function MethodologyPageBody() {
       </section>
 
       {/* SECTION 3: SPECIFICATION LEDGER COMPARISON + OPEN ROADMAP INVITE (#final-cta) */}
-      <section className="py-16 md:py-22 px-4 md:px-12 bg-[#f4f7fc]">
+      <section className="py-16 md:py-20 px-5 sm:px-6 md:px-12 bg-[#f4f7fc]">
         <div className="max-w-[1440px] mx-auto space-y-16">
           {/* Open Ruled Comparison Ledger */}
           <div className="space-y-8">

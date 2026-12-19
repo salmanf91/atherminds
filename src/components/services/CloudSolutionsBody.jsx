@@ -120,7 +120,7 @@ export default function CloudSolutionsBody() {
   return (
     <>
       {/* BAND 1 (SILK PORCELAIN): LIGHT INTERACTIVE TRAFFIC RUSH SIMULATOR (LHS) + VIDEO (RHS) */}
-      <section className="py-14 md:py-20 px-4 md:px-12 bg-gradient-to-b from-[#ffffff] to-[#f6f8fb]">
+      <section className="py-14 md:py-20 px-5 sm:px-6 md:px-12 bg-gradient-to-b from-[#ffffff] to-[#f6f8fb]">
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* LHS (7 cols): Light Borderless Interactive Auto-Scaling Simulator */}
           <div className="lg:col-span-7 flex flex-col justify-between gap-7 py-2">
@@ -225,7 +225,7 @@ export default function CloudSolutionsBody() {
 
       {/* BAND 2 (WARM VELLUM DRAFTING CANVAS): 3 OPEN CLOUD SKETCH PILLARS (ZERO BOXES) */}
       <section
-        className="py-14 md:py-18 px-4 md:px-12 bg-[#faf8f5] border-y border-[#e7e2da] relative overflow-hidden"
+        className="py-14 md:py-20 px-5 sm:px-6 md:px-12 bg-[#faf8f5] border-y border-[#e7e2da] relative overflow-hidden"
         style={{
           backgroundImage: 'radial-gradient(#d6d0c6 1px, transparent 1px)',
           backgroundSize: '26px 26px',
@@ -285,7 +285,7 @@ export default function CloudSolutionsBody() {
       </section>
 
       {/* BAND 3 (ANIMATED CLOUD SWITCHOVER BRIDGE): ZERO BOXES */}
-      <section className="py-16 md:py-22 px-4 md:px-12 bg-gradient-to-b from-[#eef3fa] via-[#f3f6fc] to-[#f7f9fb] relative overflow-hidden">
+      <section className="py-16 md:py-20 px-5 sm:px-6 md:px-12 bg-gradient-to-b from-[#eef3fa] via-[#f3f6fc] to-[#f7f9fb] relative overflow-hidden">
         <div className="max-w-[1440px] mx-auto relative z-10 space-y-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl">

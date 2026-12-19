@@ -82,7 +82,7 @@ export default function WebAppCreativeShowcase() {
   return (
     <>
       {/* BAND 1 (SILK PORCELAIN): STEP-BY-STEP VIDEO (LHS) + LIVE MORPHING WEB APP PREVIEW (RHS) */}
-      <section className="py-14 md:py-20 px-4 md:px-12 bg-gradient-to-b from-[#ffffff] to-[#f6f8fb]">
+      <section className="py-14 md:py-20 px-5 sm:px-6 md:px-12 bg-gradient-to-b from-[#ffffff] to-[#f6f8fb]">
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           {/* LHS (5 cols): Self-Explaining Step-by-Step Video */}
           <div className="lg:col-span-5">
@@ -290,7 +290,7 @@ export default function WebAppCreativeShowcase() {
 
       {/* BAND 2 (WARM VELLUM DRAFTING CANVAS): WHY INTERACTIVE WEB APPS BEAT STATIC WEBSITES (ZERO BOXES) */}
       <section
-        className="py-16 md:py-22 px-4 md:px-12 bg-[#faf8f5] border-y border-[#e7e2da] relative overflow-hidden"
+        className="py-16 md:py-20 px-5 sm:px-6 md:px-12 bg-[#faf8f5] border-y border-[#e7e2da] relative overflow-hidden"
         style={{
           backgroundImage: 'radial-gradient(#d6d0c6 1px, transparent 1px)',
           backgroundSize: '26px 26px',

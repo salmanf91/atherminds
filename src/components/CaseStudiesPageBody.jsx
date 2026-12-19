@@ -154,7 +154,7 @@ export default function CaseStudiesPageBody() {
   return (
     <>
       {/* SECTION 1: INTERACTIVE PROJECT DOSSIER STAGE (CRISP STUDIO WHITE, ZERO BOXES) */}
-      <section className="py-16 md:py-24 px-4 md:px-12 bg-white relative overflow-hidden">
+      <section className="py-16 md:py-24 px-5 sm:px-6 md:px-12 bg-white relative overflow-hidden">
         <div className="max-w-[1440px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* LEFT (5 cols): Open Project Selector Rail */}
           <div className="lg:col-span-5 space-y-6">
@@ -178,7 +178,7 @@ export default function CaseStudiesPageBody() {
                     onClick={() => setActiveIdx(idx)}
                     aria-pressed={isSelected}
                     style={{ outline: 'none', boxShadow: isSelected ? undefined : 'none' }}
-                    className={`w-full text-left px-4 py-3.5 rounded-[9999px] cursor-pointer transition-all duration-300 flex items-center justify-between gap-4 border-0 outline-none focus:outline-none focus-visible:outline-none focus:ring-0 ${
+                    className={`w-full text-left px-4 py-3.5 rounded-2xl sm:rounded-[9999px] cursor-pointer transition-all duration-300 flex items-center justify-between gap-4 border-0 outline-none focus:outline-none focus-visible:outline-none focus:ring-0 ${
                       isSelected
                         ? `bg-gradient-to-r ${cs.gradient} text-white shadow-[0_16px_38px_-12px_rgba(10,91,190,0.4)]`
                         : 'bg-[#f4f7fb] hover:bg-[#e8f0fa] text-[#0f1b33]'
@@ -280,7 +280,7 @@ export default function CaseStudiesPageBody() {
 
             {/* Floating Impact & SEO/Marketing Pills */}
             <div className="flex flex-col sm:flex-row gap-3 pt-1">
-              <div className="flex-1 px-5 py-3.5 rounded-[9999px] bg-[#ebf7f2] text-xs sm:text-sm font-semibold text-[#004f2c] flex items-center gap-2.5">
+              <div className="flex-1 px-5 py-3.5 rounded-2xl sm:rounded-[9999px] bg-[#ebf7f2] text-xs sm:text-sm font-semibold text-[#004f2c] flex items-center gap-2.5">
                 <span className="material-symbols-outlined text-base text-[#13AA70] shrink-0">
                   check_circle
                 </span>
@@ -307,7 +307,7 @@ export default function CaseStudiesPageBody() {
       </section>
 
       {/* SECTION 2: ALL 5 PROJECTS AT A GLANCE — DEEP TEAL-OCEAN STAGGERED STREAM (ZERO BOXES) */}
-      <section className="py-18 md:py-24 px-4 md:px-12 bg-gradient-to-br from-[#033249] via-[#064a63] to-[#0b5c4b] text-white relative overflow-hidden">
+      <section className="py-16 md:py-24 px-5 sm:px-6 md:px-12 bg-gradient-to-br from-[#033249] via-[#064a63] to-[#0b5c4b] text-white relative overflow-hidden">
         <svg
           aria-hidden="true"
           className="hidden lg:block absolute inset-x-0 top-16 w-full h-56 pointer-events-none opacity-25"
@@ -380,7 +380,7 @@ export default function CaseStudiesPageBody() {
       {/* SECTION 3: CONVERSION HORIZON */}
       <section
         id="final-cta"
-        className="py-16 md:py-20 px-4 md:px-12 bg-gradient-to-b from-[#d8f1e5] via-[#eef6fc] to-[#ffffff]"
+        className="py-16 md:py-20 px-5 sm:px-6 md:px-12 bg-gradient-to-b from-[#d8f1e5] via-[#eef6fc] to-[#ffffff]"
       >
         <div className="max-w-4xl mx-auto text-center space-y-6">
           <span className="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-[#004f2c] block">

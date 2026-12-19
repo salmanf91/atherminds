@@ -49,7 +49,7 @@ export default function ServiceWaveFaqAndCta({
   return (
     <>
       {/* SECTION A: ORGANIC KINETIC WAVE FAQ */}
-      <section className="py-16 md:py-22 px-4 md:px-12 bg-gradient-to-b from-[#f7f9fb] via-[#eef6ff] to-[#f4f8fc] relative overflow-hidden">
+      <section className="py-16 md:py-20 px-5 sm:px-6 md:px-12 bg-gradient-to-b from-[#f7f9fb] via-[#eef6ff] to-[#f4f8fc] relative overflow-hidden">
         {/* Organic Floating Ambient Blobs */}
         <div className="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-[#0371D6]/10 blur-[100px] pointer-events-none" />
         <div className="absolute bottom-0 right-1/5 w-96 h-96 rounded-full bg-[#13AA70]/12 blur-[110px] pointer-events-none" />
@@ -158,7 +158,7 @@ export default function ServiceWaveFaqAndCta({
       {/* SECTION B: SEPARATED CTA BAND IN DISTINCT STITCH SLATE-INK CONTRAST (#131b2e) */}
       <section
         id="final-cta"
-        className="py-16 md:py-20 px-4 md:px-12 bg-[#131b2e] text-white relative overflow-hidden"
+        className="py-16 md:py-20 px-5 sm:px-6 md:px-12 bg-[#131b2e] text-white relative overflow-hidden"
       >
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[360px] bg-[#13AA70]/12 rounded-full blur-[120px] pointer-events-none" />
         <div

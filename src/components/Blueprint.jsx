@@ -4,7 +4,7 @@ export default function Blueprint() {
   return (
     <section
       id="architecture"
-      className="py-24 px-4 md:px-12 relative border-y border-white/20 bg-white overflow-hidden"
+      className="py-16 md:py-24 px-5 sm:px-6 md:px-12 relative border-y border-white/20 bg-white overflow-hidden"
     >
       {/* Technical Grid Background */}
       <div
@@ -92,7 +92,7 @@ export default function Blueprint() {
 
           {/* Right Column: Interactive Diagram Card */}
           <div className="w-full md:w-1/2">
-            <div className="glass-card p-6 md:p-8 rounded-2xl border border-black/10 shadow-xl relative bg-white/80 hover:shadow-2xl transition-all duration-300">
+            <div className="glass-card mx-2 sm:mx-0 p-6 md:p-8 rounded-2xl border border-black/10 shadow-xl relative bg-white/80 hover:shadow-2xl transition-all duration-300">
               {/* Decorative Corner UI Nodes */}
               <div className="absolute -top-3 -left-3 w-6 h-6 border border-[#004f2c]/40 bg-white flex items-center justify-center text-[10px] text-[#004f2c] font-mono shadow-sm">
                 +

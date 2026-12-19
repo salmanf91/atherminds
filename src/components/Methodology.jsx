@@ -37,7 +37,7 @@ export default function Methodology() {
   return (
     <section
       id="methodology"
-      className="py-20 md:py-24 px-4 md:px-12 relative overflow-hidden bg-gradient-to-br from-[#002618] via-[#043b2c] to-[#07304d] text-white"
+      className="py-16 md:py-24 px-5 sm:px-6 md:px-12 relative overflow-hidden bg-gradient-to-br from-[#002618] via-[#043b2c] to-[#07304d] text-white"
     >
       {/* Subtle Ambient Glows */}
       <div className="absolute -top-24 left-1/4 w-[440px] h-[440px] bg-[#13AA70]/16 blur-[125px] pointer-events-none" />

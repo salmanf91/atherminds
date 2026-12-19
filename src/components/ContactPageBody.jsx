@@ -172,7 +172,7 @@ export default function ContactPageBody() {
       {/* SECTION 1: OPEN ARCHITECTURAL EDITORIAL CANVAS (ZERO BOXES) */}
       <section
         id="final-cta"
-        className="py-14 md:py-22 px-4 md:px-12 bg-gradient-to-b from-[#ffffff] via-[#f7faff] to-[#eef4fb] relative overflow-hidden"
+        className="py-14 md:py-20 px-5 sm:px-6 md:px-12 bg-gradient-to-b from-[#ffffff] via-[#f7faff] to-[#eef4fb] relative overflow-hidden"
       >
         {/* Flowing Kinetic Energy Line */}
         <svg
@@ -553,7 +553,7 @@ export default function ContactPageBody() {
       </section>
 
       {/* SECTION 2: SCULPTURAL TYPOGRAPHY & MORPHING ORGANIC BLOB STAGE (ZERO BOXES, ZERO STRAIGHT LINES) */}
-      <section className="py-20 md:py-26 px-4 md:px-12 bg-gradient-to-br from-[#14161b] via-[#1b1e26] to-[#121922] text-white relative overflow-hidden">
+      <section className="py-16 md:py-24 px-5 sm:px-6 md:px-12 bg-gradient-to-br from-[#14161b] via-[#1b1e26] to-[#121922] text-white relative overflow-hidden">
         {/* Soft Ambient Blurs */}
         <div className="absolute -top-24 right-1/6 w-[440px] h-[440px] rounded-[9999px] bg-[#5e97fd]/[0.14] blur-[120px] pointer-events-none" />
         <div className="absolute -bottom-24 left-1/6 w-[440px] h-[440px] rounded-[9999px] bg-[#13AA70]/[0.14] blur-[120px] pointer-events-none" />

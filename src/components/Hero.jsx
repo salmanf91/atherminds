@@ -188,7 +188,7 @@ export default function Hero() {
 
   return (
     <section
-      className="relative pt-20 pb-28 px-4 md:px-12 overflow-hidden min-h-[85vh] flex items-center justify-center"
+      className="relative pt-16 pb-20 sm:pt-20 sm:pb-28 px-5 sm:px-6 md:px-12 overflow-hidden min-h-[85vh] flex items-center justify-center"
       style={{
         backgroundColor: '#f8fbff',
         backgroundImage:

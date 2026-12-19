@@ -170,7 +170,7 @@ export default function CompanyPageBody() {
   return (
     <>
       {/* SECTION 1: MANIFESTO & CURVED PILLAR STREAM (CRISP STUDIO WHITE) */}
-      <section className="py-16 md:py-24 px-4 md:px-12 bg-white relative overflow-hidden">
+      <section className="py-16 md:py-24 px-5 sm:px-6 md:px-12 bg-white relative overflow-hidden">
         <div
           className="absolute inset-0 opacity-[0.035] pointer-events-none"
           style={{
@@ -309,7 +309,7 @@ export default function CompanyPageBody() {
       </section>
 
       {/* SECTION 2: HOW WE WORK VS TYPICAL AGENCIES (VIBRANT DEEP TEAL-OCEAN) */}
-      <section className="py-18 md:py-24 px-4 md:px-12 bg-gradient-to-br from-[#033249] via-[#064a63] to-[#0b5c4b] text-white relative overflow-hidden">
+      <section className="py-16 md:py-24 px-5 sm:px-6 md:px-12 bg-gradient-to-br from-[#033249] via-[#064a63] to-[#0b5c4b] text-white relative overflow-hidden">
         <svg
           aria-hidden="true"
           className="hidden lg:block absolute inset-x-0 top-12 w-full h-64 pointer-events-none opacity-25"
@@ -364,12 +364,12 @@ export default function CompanyPageBody() {
                 <ContrastArcSvg id={item.id} />
 
                 <div className="space-y-3">
-                  <div className="px-5 py-3.5 rounded-[9999px] bg-white/10 backdrop-blur-sm text-xs sm:text-sm text-slate-200 flex items-center gap-2.5">
+                  <div className="px-5 py-3.5 rounded-2xl sm:rounded-[9999px] bg-white/10 backdrop-blur-sm text-xs sm:text-sm text-slate-200 flex items-center gap-2.5">
                     <span className="text-amber-300 font-bold shrink-0">✕</span>
                     <span>{item.typical}</span>
                   </div>
 
-                  <div className="px-5 py-4 rounded-[9999px] bg-white text-xs sm:text-sm font-bold text-[#0f1b33] shadow-[0_18px_38px_-14px_rgba(0,0,0,0.38)] flex items-center gap-2.5">
+                  <div className="px-5 py-4 rounded-2xl sm:rounded-[9999px] bg-white text-xs sm:text-sm font-bold text-[#0f1b33] shadow-[0_18px_38px_-14px_rgba(0,0,0,0.38)] flex items-center gap-2.5">
                     <span className="text-[#0d8a60] font-extrabold shrink-0">✓</span>
                     <span>{item.atherminds}</span>
                   </div>
@@ -381,7 +381,7 @@ export default function CompanyPageBody() {
       </section>
 
       {/* SECTION 3: SECURITY & RELIABILITY STANDARDS (SATURATED SOFT MINT-TO-SKY CANVAS) */}
-      <section className="py-18 md:py-24 px-4 md:px-12 bg-gradient-to-br from-[#d5f0e3] via-[#e2effc] to-[#d7e8ff] relative overflow-hidden">
+      <section className="py-16 md:py-24 px-5 sm:px-6 md:px-12 bg-gradient-to-br from-[#d5f0e3] via-[#e2effc] to-[#d7e8ff] relative overflow-hidden">
         <div className="absolute -top-20 left-1/4 w-[400px] h-[400px] rounded-[9999px] bg-[#0a5bbe]/[0.1] blur-[110px] pointer-events-none" />
         <div className="absolute -bottom-24 right-1/5 w-[420px] h-[420px] rounded-[9999px] bg-[#13AA70]/[0.12] blur-[110px] pointer-events-none" />
 
@@ -451,7 +451,7 @@ export default function CompanyPageBody() {
               {TRUST_GUARANTEES.map((item) => (
                 <div
                   key={item.title}
-                  className={`flex items-start gap-4 px-5 sm:px-6 py-4 rounded-[9999px] bg-white shadow-[0_14px_34px_-16px_rgba(15,27,51,0.16)] ${item.stagger}`}
+                  className={`flex items-start gap-4 px-5 sm:px-6 py-4 rounded-2xl sm:rounded-[9999px] bg-white shadow-[0_14px_34px_-16px_rgba(15,27,51,0.16)] ${item.stagger}`}
                 >
                   <span className="w-10 h-10 rounded-[9999px] bg-gradient-to-br from-[#0a5bbe] to-[#0d8a60] text-white flex items-center justify-center shrink-0 mt-0.5">
                     <span className="material-symbols-outlined text-lg">{item.icon}</span>
@@ -474,7 +474,7 @@ export default function CompanyPageBody() {
       {/* SECTION 4: CAPABILITIES & GLOBAL DELIVERY CONVERSION BAND (SLEEK CHARCOAL-SLATE) */}
       <section
         id="final-cta"
-        className="py-18 md:py-24 px-4 md:px-12 bg-gradient-to-br from-[#161922] via-[#1d2432] to-[#122b33] text-white relative overflow-hidden"
+        className="py-16 md:py-24 px-5 sm:px-6 md:px-12 bg-gradient-to-br from-[#161922] via-[#1d2432] to-[#122b33] text-white relative overflow-hidden"
       >
         <div className="absolute -top-24 -left-16 w-[440px] h-[440px] rounded-[9999px] bg-[#13AA70]/16 blur-[120px] pointer-events-none" />
         <div className="absolute -bottom-24 right-0 w-[440px] h-[440px] rounded-[9999px] bg-[#5e97fd]/16 blur-[120px] pointer-events-none" />
@@ -511,7 +511,7 @@ export default function CompanyPageBody() {
 
           {/* Right: Open Organic CTA Blob */}
           <div className="lg:col-span-5">
-            <div className="p-8 sm:p-11 rounded-[54%_46%_58%_42%/44%_56%_44%_56%] bg-white/[0.08] backdrop-blur-xl shadow-[0_30px_80px_-24px_rgba(0,0,0,0.45)] space-y-6">
+            <div className="p-6 sm:p-11 rounded-3xl sm:rounded-[54%_46%_58%_42%/44%_56%_44%_56%] bg-white/[0.08] backdrop-blur-xl shadow-[0_30px_80px_-24px_rgba(0,0,0,0.45)] space-y-6">
               <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#9df5ba] block">
                 Ready to Start?
               </span>

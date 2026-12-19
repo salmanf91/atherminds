@@ -46,7 +46,7 @@ export default function Navbar({ onContactClick }) {
         scrolled ? 'nav-scrolled bg-white/90 backdrop-blur-xl shadow-sm' : 'bg-white/80 backdrop-blur-md'
       }`}
     >
-      <div className="flex justify-between items-center w-full max-w-[1440px] mx-auto h-20 px-4 md:px-12">
+      <div className="flex justify-between items-center w-full max-w-[1440px] mx-auto h-20 px-5 sm:px-6 md:px-12">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-2 group">
           {!imageError ? (
