@@ -9,16 +9,13 @@ export const COMPANY = {
   city: 'Mangaluru',
   state: 'Karnataka',
   country: 'India',
-  // TODO(owner): Add full office street address and PIN code in Mangaluru.
+  // TODO(owner): Add PIN code if you want it shown publicly with the office address.
   streetAddress: 'Milestone 25, Balmatta',
   displayLocation: 'Mangaluru, Karnataka, India',
-  // TODO(owner): Add verified business phone number (e.g., '+91 824 XXXX XXX').
-  phone: '8748077464',
-  // TODO(owner): Add tel:+91... link once verified phone is set.
+  phone: '+91 87480 77464',
   phoneHref: 'tel:+918748077464',
   email: 'sales@atherminds.com',
-  // TODO(owner): Add verified WhatsApp number without '+' (e.g., '9198XXXXXXXX') to activate direct wa.me links.
-  whatsappNumber: '8748077464',
+  whatsappNumber: '918748077464',
   whatsappPrefill: 'Hi Atherminds, I would like to discuss a software project.',
   // TODO(owner): Confirm exact office latitude and longitude once street address is finalized.
   geo: {

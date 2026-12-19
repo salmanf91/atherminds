@@ -22,6 +22,13 @@ export const metadata = {
     locale: 'en_US',
     type: 'website',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Engineering Services | Atherminds',
+    description:
+      'Custom software, ERPNext implementation, Tally sync, web & mobile apps, and cloud automation.',
+    creator: '@atherminds',
+  },
   robots: { index: true, follow: true },
 };
 
@@ -49,7 +56,7 @@ export default function ServicesIndexPage() {
           order="SERVICES"
           title="Engineering Services"
           subtitle="Custom software, ERPNext systems, Tally sync, fast web & mobile apps, and cloud infrastructure—100% client-owned."
-          icon="apps"
+          icon="layers"
           metricLabel="CAPABILITIES"
           metricValue="7 CORE SERVICES"
           ctaLabel="Start a Project"

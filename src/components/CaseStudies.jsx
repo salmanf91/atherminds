@@ -13,7 +13,7 @@ const FEATURED_CASES = [
     tag: 'ERP & Operations',
     title: 'ERPNext Implementation',
     teaser: 'Unified sales, warehouse stock, purchasing, and GST billing with zero per-seat SaaS rent.',
-    icon: 'inventory_2',
+    icon: 'inventory',
     badgeClass: 'bg-sage-deep text-white',
     textAccent: 'text-sage-deep',
     href: '/services/erpnext-implementation',
