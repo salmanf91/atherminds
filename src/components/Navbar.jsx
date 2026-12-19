@@ -1,19 +1,21 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { MessageCircle } from 'lucide-react';
 import Icon from '@/components/Icon';
+import Logo from '@/components/Logo';
+import { SparkMark } from '@/components/SparkMotif';
 import { servicesList } from '@/data/servicesData';
 import { COMPANY, getWhatsAppHref } from '@/data/company';
 
 /**
- * Shared sticky site header used across Home and all inner pages.
- * Transparent over dark heroes when unscrolled, solid paper on scroll.
+ * Shared dark navbar (NAV_STYLE = "dark").
+ * Transparent over dark heroes when unscrolled; ink/85 + backdrop blur after 24px scroll.
+ * Pages starting with a light section can pass overDarkHero={false} for a light header.
  */
-export default function Navbar({ overDarkHero = false }) {
+export default function Navbar({ overDarkHero = true }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -21,65 +23,69 @@ export default function Navbar({ overDarkHero = false }) {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 32);
+      setScrolled(window.scrollY > 24);
     };
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const isDarkBar = overDarkHero && !scrolled && !mobileMenuOpen;
+  const useDarkSurface = overDarkHero || mobileMenuOpen;
   const whatsappHref = getWhatsAppHref();
   const isExternalWhatsapp = Boolean(COMPANY.whatsappNumber);
 
+  const headerClass = useDarkSurface
+    ? scrolled || mobileMenuOpen
+      ? 'bg-ink/85 backdrop-blur-md border-b border-white/10 text-white shadow-[0_10px_28px_-14px_rgba(0,0,0,0.45)]'
+      : 'bg-transparent border-b border-white/10 text-white'
+    : scrolled
+      ? 'bg-paper/95 backdrop-blur-md border-b border-line text-ink shadow-[0_6px_20px_-10px_rgba(14,26,51,0.1)]'
+      : 'bg-paper border-b border-line text-ink';
+
   const navLinkClass = (active) => {
-    if (isDarkBar) {
+    if (useDarkSurface) {
       return active
         ? 'text-sage-soft'
-        : 'text-paper/90 hover:text-white';
+        : 'text-white/80 hover:text-white';
     }
-    return active ? 'text-cobalt' : 'text-ink hover:text-cobalt';
+    return active ? 'text-cobalt' : 'text-ink/80 hover:text-cobalt';
   };
+
+  const renderNavLink = (href, label, active) => (
+    <Link
+      href={href}
+      className={`inline-flex items-center gap-1.5 transition-colors text-xs font-semibold tracking-wider uppercase py-2 ${navLinkClass(
+        active
+      )}`}
+    >
+      {active && useDarkSurface && <SparkMark className="w-3 h-3 shrink-0" />}
+      <span>{label}</span>
+    </Link>
+  );
 
   return (
     <header
       id="main-nav"
-      className={`sticky top-0 z-50 w-full transition-colors duration-200 ${
-        isDarkBar
-          ? 'bg-ink/95 border-b border-line-dark text-white'
-          : 'bg-paper/95 border-b border-line text-ink shadow-[0_6px_20px_-10px_rgba(14,26,51,0.1)]'
-      }`}
+      className={`fixed top-0 inset-x-0 z-50 h-20 w-full transition-[background-color,box-shadow,border-color] duration-200 ${headerClass}`}
     >
       <div className="flex justify-between items-center w-full max-w-[1280px] mx-auto h-20 px-5 sm:px-6 md:px-12 gap-4">
-        {/* Brand logo */}
-        {/* TODO(owner): provide vector logo (public/logo.svg), transparent PNG, and white/light logo for dark backgrounds */}
+        {/* Brand logo — transparent PNG directly on surface, zero box/pill */}
         <Link
           href="/"
           onClick={() => setMobileMenuOpen(false)}
-          className={`flex items-center shrink-0 rounded-md transition-colors ${
-            isDarkBar ? 'bg-white/95 px-2.5 py-1' : 'py-1'
-          }`}
+          className="flex items-center shrink-0 py-1 focus-visible:rounded-md"
+          aria-label="Atherminds home"
         >
-          <Image
-            src="/logo.png"
-            alt="Atherminds"
-            width={512}
-            height={107}
+          <Logo
+            surface={useDarkSurface ? 'dark' : 'light'}
             priority
-            className="h-7 w-auto object-contain"
+            className="h-7 sm:h-8 w-auto transition-opacity duration-200"
           />
         </Link>
 
         {/* Desktop navigation */}
         <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
-          <Link
-            href="/"
-            className={`transition-colors text-xs font-semibold tracking-wider uppercase py-2 ${navLinkClass(
-              pathname === '/'
-            )}`}
-          >
-            Home
-          </Link>
+          {renderNavLink('/', 'Home', pathname === '/')}
 
           {/* Services mega-menu */}
           <div
@@ -91,10 +97,13 @@ export default function Navbar({ overDarkHero = false }) {
               type="button"
               onClick={() => setServicesOpen((prev) => !prev)}
               aria-expanded={servicesOpen}
-              className={`inline-flex items-center gap-1 transition-colors text-xs font-semibold tracking-wider uppercase py-2 bg-transparent border-0 cursor-pointer ${navLinkClass(
+              className={`inline-flex items-center gap-1.5 transition-colors text-xs font-semibold tracking-wider uppercase py-2 bg-transparent border-0 cursor-pointer ${navLinkClass(
                 pathname?.startsWith('/services')
               )}`}
             >
+              {pathname?.startsWith('/services') && useDarkSurface && (
+                <SparkMark className="w-3 h-3 shrink-0" />
+              )}
               <span>Services</span>
               <Icon name="expand_more" className="text-base" />
             </button>
@@ -145,32 +154,9 @@ export default function Navbar({ overDarkHero = false }) {
             )}
           </div>
 
-          <Link
-            href="/methodology"
-            className={`transition-colors text-xs font-semibold tracking-wider uppercase py-2 ${navLinkClass(
-              pathname === '/methodology'
-            )}`}
-          >
-            Methodology
-          </Link>
-
-          <Link
-            href="/case-studies"
-            className={`transition-colors text-xs font-semibold tracking-wider uppercase py-2 ${navLinkClass(
-              pathname === '/case-studies'
-            )}`}
-          >
-            Case Studies
-          </Link>
-
-          <Link
-            href="/company"
-            className={`transition-colors text-xs font-semibold tracking-wider uppercase py-2 ${navLinkClass(
-              pathname === '/company'
-            )}`}
-          >
-            Company
-          </Link>
+          {renderNavLink('/methodology', 'Methodology', pathname === '/methodology')}
+          {renderNavLink('/case-studies', 'Case Studies', pathname === '/case-studies')}
+          {renderNavLink('/company', 'Company', pathname === '/company')}
         </nav>
 
         {/* Desktop actions */}
@@ -183,8 +169,8 @@ export default function Navbar({ overDarkHero = false }) {
               aria-label="Chat on WhatsApp"
               title="Chat on WhatsApp"
               className={`w-11 h-11 rounded-[10px] border flex items-center justify-center transition-colors ${
-                isDarkBar
-                  ? 'border-line-dark text-sage-soft hover:bg-white/10'
+                useDarkSurface
+                  ? 'border-white/20 text-sage-soft hover:bg-white/10 hover:border-sage-soft/60'
                   : 'border-line text-sage-deep hover:border-sage-deep hover:bg-sage-mist'
               }`}
             >
@@ -196,8 +182,8 @@ export default function Navbar({ overDarkHero = false }) {
               aria-label="WhatsApp or direct inquiry"
               title="Message us on WhatsApp or via Contact"
               className={`w-11 h-11 rounded-[10px] border flex items-center justify-center transition-colors ${
-                isDarkBar
-                  ? 'border-line-dark text-sage-soft hover:bg-white/10'
+                useDarkSurface
+                  ? 'border-white/20 text-sage-soft hover:bg-white/10 hover:border-sage-soft/60'
                   : 'border-line text-sage-deep hover:border-sage-deep hover:bg-sage-mist'
               }`}
             >
@@ -207,34 +193,41 @@ export default function Navbar({ overDarkHero = false }) {
 
           <Link
             href="/contact"
-            className="min-h-[44px] bg-cobalt hover:bg-cobalt-deep text-white px-5 py-2.5 rounded-[10px] font-semibold text-xs tracking-wide transition-colors inline-flex items-center gap-2"
+            className="group relative overflow-hidden min-h-[44px] bg-cobalt hover:bg-cobalt-deep text-white px-5 py-2.5 rounded-[10px] font-semibold text-xs tracking-wide transition-colors inline-flex items-center gap-2"
           >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+              style={{
+                background: 'linear-gradient(135deg, #2F6BCB 0%, #4AA3BA 52%, #4EA775 100%)',
+              }}
+            />
             <span>Book Free Architecture Audit</span>
-            <Icon name="arrow_forward" className="text-sm" />
+            <Icon name="arrow_forward" className="text-sm transition-transform duration-200 group-hover:translate-x-0.5" />
           </Link>
         </div>
 
-        {/* Mobile menu button */}
+        {/* Mobile menu actions */}
         <div className="flex lg:hidden items-center gap-2">
-          <Link
+          <a
             href={whatsappHref}
             target={isExternalWhatsapp ? '_blank' : undefined}
             rel={isExternalWhatsapp ? 'noopener noreferrer' : undefined}
             aria-label="WhatsApp Inquiry"
-            className={`w-12 h-12 rounded-[10px] border flex items-center justify-center ${
-              isDarkBar
-                ? 'border-line-dark text-sage-soft'
+            className={`w-11 h-11 rounded-[10px] border flex items-center justify-center ${
+              useDarkSurface
+                ? 'border-white/20 text-sage-soft'
                 : 'border-line text-sage-deep'
             }`}
           >
             <MessageCircle className="w-5 h-5" aria-hidden="true" />
-          </Link>
+          </a>
 
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className={`w-12 h-12 rounded-[10px] flex items-center justify-center transition-colors ${
-              isDarkBar ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-mist'
+            className={`w-11 h-11 rounded-[10px] flex items-center justify-center transition-colors ${
+              useDarkSurface ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-mist'
             }`}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
@@ -244,20 +237,25 @@ export default function Navbar({ overDarkHero = false }) {
         </div>
       </div>
 
-      {/* Full-screen mobile drawer */}
+      {/* Full-screen dark mobile drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-20 bottom-0 z-50 bg-paper text-ink overflow-y-auto px-5 py-6 flex flex-col gap-2 border-t border-line">
+        <div className="lg:hidden fixed inset-x-0 top-20 bottom-0 z-50 bg-ink text-white overflow-y-auto px-5 py-6 flex flex-col gap-2 border-t border-white/10">
           <Link
             href="/"
             onClick={() => setMobileMenuOpen(false)}
-            className="min-h-[48px] flex items-center justify-between px-3 rounded-lg text-sm font-bold border-b border-line"
+            className={`min-h-[48px] flex items-center justify-between px-3 rounded-lg text-sm font-bold border-b border-white/10 ${
+              pathname === '/' ? 'text-sage-soft' : 'text-white'
+            }`}
           >
-            <span>Home</span>
-            <Icon name="arrow_forward" className="text-sm text-cobalt" />
+            <span className="inline-flex items-center gap-2">
+              {pathname === '/' && <SparkMark className="w-3 h-3 shrink-0" />}
+              <span>Home</span>
+            </span>
+            <Icon name="arrow_forward" className="text-sm text-cobalt-soft" />
           </Link>
 
           <div className="pt-2 pb-1">
-            <span className="type-mono-label text-sage-deep px-3 block mb-2">Services</span>
+            <span className="type-mono-label text-sage-soft px-3 block mb-2">Services</span>
             <div className="space-y-1">
               {servicesList.map((srv) => (
                 <Link
@@ -266,11 +264,11 @@ export default function Navbar({ overDarkHero = false }) {
                   onClick={() => setMobileMenuOpen(false)}
                   className={`min-h-[48px] flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold ${
                     pathname === `/services/${srv.slug}`
-                      ? 'bg-cobalt-mist text-cobalt'
-                      : 'text-ink hover:bg-mist'
+                      ? 'bg-white/10 text-sage-soft'
+                      : 'text-white/85 hover:bg-white/5 hover:text-white'
                   }`}
                 >
-                  <Icon name={srv.icon} className="text-base text-cobalt shrink-0" />
+                  <Icon name={srv.icon} className="text-base text-cobalt-soft shrink-0" />
                   <span>{srv.name}</span>
                 </Link>
               ))}
@@ -280,26 +278,32 @@ export default function Navbar({ overDarkHero = false }) {
           <Link
             href="/methodology"
             onClick={() => setMobileMenuOpen(false)}
-            className="min-h-[48px] flex items-center justify-between px-3 rounded-lg text-sm font-bold border-t border-line"
+            className={`min-h-[48px] flex items-center justify-between px-3 rounded-lg text-sm font-bold border-t border-white/10 ${
+              pathname === '/methodology' ? 'text-sage-soft' : 'text-white'
+            }`}
           >
             <span>Methodology</span>
-            <Icon name="arrow_forward" className="text-sm text-cobalt" />
+            <Icon name="arrow_forward" className="text-sm text-cobalt-soft" />
           </Link>
           <Link
             href="/case-studies"
             onClick={() => setMobileMenuOpen(false)}
-            className="min-h-[48px] flex items-center justify-between px-3 rounded-lg text-sm font-bold border-t border-line"
+            className={`min-h-[48px] flex items-center justify-between px-3 rounded-lg text-sm font-bold border-t border-white/10 ${
+              pathname === '/case-studies' ? 'text-sage-soft' : 'text-white'
+            }`}
           >
             <span>Case Studies</span>
-            <Icon name="arrow_forward" className="text-sm text-cobalt" />
+            <Icon name="arrow_forward" className="text-sm text-cobalt-soft" />
           </Link>
           <Link
             href="/company"
             onClick={() => setMobileMenuOpen(false)}
-            className="min-h-[48px] flex items-center justify-between px-3 rounded-lg text-sm font-bold border-t border-b border-line"
+            className={`min-h-[48px] flex items-center justify-between px-3 rounded-lg text-sm font-bold border-t border-b border-white/10 ${
+              pathname === '/company' ? 'text-sage-soft' : 'text-white'
+            }`}
           >
             <span>Company</span>
-            <Icon name="arrow_forward" className="text-sm text-cobalt" />
+            <Icon name="arrow_forward" className="text-sm text-cobalt-soft" />
           </Link>
 
           <div className="pt-4 space-y-3 mt-auto">
