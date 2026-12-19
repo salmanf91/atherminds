@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import Icon from '@/components/Icon';
 
 const TIMELINE_CHAPTERS = [
@@ -117,16 +118,62 @@ const LEDGER_ROWS = [
 ];
 
 export default function MethodologyPageBody() {
+  const pathname = usePathname();
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+  const [websiteUrl, setWebsiteUrl] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
   const [sent, setSent] = useState(false);
   const [activeRule, setActiveRule] = useState(0);
 
   const selectedRule = OWNERSHIP_RULES[activeRule];
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!email.trim()) return;
-    setSent(true);
+    if (isSubmitting) return;
+
+    if (name.trim().length < 2) {
+      setErrorMsg('Please enter your name (at least 2 characters).');
+      return;
+    }
+    if (!email.trim()) {
+      setErrorMsg('Please enter your work email address.');
+      return;
+    }
+    if (message.trim().length < 10) {
+      setErrorMsg('Please share a short workflow note (at least 10 characters).');
+      return;
+    }
+
+    setIsSubmitting(true);
+    setErrorMsg('');
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          message: message.trim(),
+          service: 'Methodology & Roadmap Consultation',
+          sourcePage: pathname || '/methodology',
+          websiteUrl,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        setErrorMsg(data.error || 'Could not send your request. Please retry.');
+        return;
+      }
+      setSent(true);
+    } catch {
+      setErrorMsg('Network error while sending your request. Please retry.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -482,31 +529,122 @@ export default function MethodologyPageBody() {
 
             <div className="lg:col-span-6 space-y-3">
               {sent ? (
-                <div className="inline-flex items-center gap-2 text-sm font-bold px-5 py-3 rounded-full text-sage-deep bg-sage-mist border border-sage/30">
+                <div className="inline-flex items-center gap-2 text-sm font-bold px-5 py-3.5 rounded-2xl text-sage-deep bg-sage-mist border border-sage/30">
                   <Icon name="check_circle" className="text-lg" />
-                  <span>Received — we will reply to {email} within 24 hours.</span>
+                  <span>Request Received — we will reply to {email} within one business day.</span>
                 </div>
               ) : (
                 <form
                   onSubmit={handleSubmit}
-                  className="w-full flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-white p-1.5 rounded-2xl sm:rounded-full border border-slate-200 shadow-sm"
+                  noValidate
+                  className="w-full bg-white p-5 rounded-2xl border border-line shadow-sm space-y-3.5"
                 >
                   <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Your work email *"
-                    aria-label="Work email"
-                    className="flex-1 bg-transparent border-0 px-4 py-2.5 text-sm text-ink placeholder:text-slate-400 outline-none"
+                    type="text"
+                    name="websiteUrl"
+                    value={websiteUrl}
+                    onChange={(e) => setWebsiteUrl(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="sr-only"
                   />
-                  <button
-                    type="submit"
-                    className="bg-cobalt hover:bg-ink text-white px-6 py-2.5 rounded-xl sm:rounded-full font-bold text-xs sm:text-sm cursor-pointer transition-colors shrink-0 inline-flex items-center justify-center gap-1.5"
-                  >
-                    <span>Send Me a Roadmap</span>
-                    <Icon name="arrow_forward" className="text-base" />
-                  </button>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="relative">
+                      <input
+                        id="method-name"
+                        name="name"
+                        type="text"
+                        required
+                        placeholder=" "
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        className="peer w-full rounded-xl bg-paper border border-line px-4 pt-6 pb-2 text-sm text-ink placeholder-transparent focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 outline-none"
+                      />
+                      <label
+                        htmlFor="method-name"
+                        className="pointer-events-none absolute left-4 top-2 text-[11px] font-mono font-semibold text-cobalt transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-placeholder-shown:font-sans peer-placeholder-shown:text-slate-ink peer-focus:top-2 peer-focus:text-[11px] peer-focus:font-mono peer-focus:text-cobalt"
+                      >
+                        Your Name *
+                      </label>
+                    </div>
+
+                    <div className="relative">
+                      <input
+                        id="method-email"
+                        name="email"
+                        type="email"
+                        required
+                        placeholder=" "
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        className="peer w-full rounded-xl bg-paper border border-line px-4 pt-6 pb-2 text-sm text-ink placeholder-transparent focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 outline-none"
+                      />
+                      <label
+                        htmlFor="method-email"
+                        className="pointer-events-none absolute left-4 top-2 text-[11px] font-mono font-semibold text-cobalt transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-placeholder-shown:font-sans peer-placeholder-shown:text-slate-ink peer-focus:top-2 peer-focus:text-[11px] peer-focus:font-mono peer-focus:text-cobalt"
+                      >
+                        Work Email *
+                      </label>
+                    </div>
+                  </div>
+
+                  <div className="relative">
+                    <input
+                      id="method-note"
+                      name="message"
+                      type="text"
+                      required
+                      placeholder=" "
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      className="peer w-full rounded-xl bg-paper border border-line px-4 pt-6 pb-2 text-sm text-ink placeholder-transparent focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 outline-none"
+                    />
+                    <label
+                      htmlFor="method-note"
+                      className="pointer-events-none absolute left-4 top-2 text-[11px] font-mono font-semibold text-cobalt transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-placeholder-shown:font-sans peer-placeholder-shown:text-slate-ink peer-focus:top-2 peer-focus:text-[11px] peer-focus:font-mono peer-focus:text-cobalt"
+                    >
+                      What do you want to build or streamline? *
+                    </label>
+                  </div>
+
+                  {errorMsg && (
+                    <div
+                      role="alert"
+                      className="rounded-lg bg-red-50 border border-red-200 px-3.5 py-2 text-xs font-semibold text-red-700 flex items-center justify-between gap-2"
+                    >
+                      <span className="inline-flex items-center gap-1.5">
+                        <Icon name="error" className="text-sm shrink-0" />
+                        <span>{errorMsg}</span>
+                      </span>
+                      <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="underline font-bold cursor-pointer shrink-0"
+                      >
+                        Retry
+                      </button>
+                    </div>
+                  )}
+
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <p className="text-xs text-slate-ink">
+                      By submitting, you agree to our{' '}
+                      <Link href="/privacy" className="underline text-cobalt hover:text-cobalt-deep">
+                        Privacy Policy
+                      </Link>
+                      .
+                    </p>
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="min-h-[48px] bg-cobalt hover:bg-cobalt-deep disabled:opacity-60 disabled:cursor-not-allowed text-white px-6 py-3 rounded-xl font-bold text-xs sm:text-sm cursor-pointer transition-colors shrink-0 inline-flex items-center justify-center gap-1.5"
+                    >
+                      <span>{isSubmitting ? 'Sending...' : 'Send Me a Roadmap'}</span>
+                      <Icon name="arrow_forward" className="text-base" />
+                    </button>
+                  </div>
                 </form>
               )}
 

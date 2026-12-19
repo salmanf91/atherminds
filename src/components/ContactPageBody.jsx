@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { usePathname, useSearchParams } from 'next/navigation';
 import Icon from '@/components/Icon';
 
 const PROCESS_STEPS = [
@@ -74,15 +75,25 @@ const ENGAGEMENT_MODELS = [
 ];
 
 export default function ContactPageBody() {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const initialService = searchParams.get('service') || 'Custom Software & Systems';
+  const initialScope = searchParams.get('scope')
+    ? `Interested in estimating scope: ${searchParams.get('scope')}`
+    : '';
+
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
   const [phoneOrRole, setPhoneOrRole] = useState('');
-  const [brief, setBrief] = useState('');
+  const [selectedService, setSelectedService] = useState(initialService);
+  const [brief, setBrief] = useState(initialScope);
   const [ndaRequested, setNdaRequested] = useState(false);
+  const [websiteUrl, setWebsiteUrl] = useState('');
 
   const [activeField, setActiveField] = useState(null);
   const [activeModel, setActiveModel] = useState(0);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -97,14 +108,55 @@ export default function ContactPageBody() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim()) {
-      setErrorMsg('Please enter your name and work email so our team can reach back.');
+    if (isSubmitting) return;
+
+    if (name.trim().length < 2) {
+      setErrorMsg('Please enter your full name (at least 2 characters).');
       return;
     }
+    if (!email.trim()) {
+      setErrorMsg('Please enter your work email so our team can reach back.');
+      return;
+    }
+    if (brief.trim().length < 10) {
+      setErrorMsg('Please describe your project requirements (at least 10 characters).');
+      return;
+    }
+
+    setIsSubmitting(true);
     setErrorMsg('');
-    setSubmitted(true);
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          company: company.trim(),
+          phoneOrRole: phoneOrRole.trim(),
+          service: selectedService,
+          message: brief.trim(),
+          ndaRequested,
+          sourcePage: pathname || '/contact',
+          websiteUrl,
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        setErrorMsg(data.error || 'Could not send your enquiry. Please retry.');
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setErrorMsg('Network error while sending your enquiry. Please check your connection and retry.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -320,7 +372,7 @@ export default function ContactPageBody() {
                 <div className="py-4 space-y-8">
                   <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.2em] text-sage-deep">
                     <Icon name="check_circle" className="text-lg text-sage-deep" />
-                    <span>Dispatch Logged for Engineering Review</span>
+                    <span>Request Received</span>
                   </div>
 
                   <div className="space-y-3">
@@ -367,10 +419,22 @@ export default function ContactPageBody() {
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-8">
+                <form onSubmit={handleSubmit} noValidate className="space-y-6">
+                  {/* Honeypot */}
+                  <input
+                    type="text"
+                    name="websiteUrl"
+                    value={websiteUrl}
+                    onChange={(e) => setWebsiteUrl(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="sr-only"
+                  />
+
                   {/* Ledger Header */}
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <span className="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-slate-500">
+                    <span className="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-slate-ink">
                       Project Dispatch Sheet
                     </span>
                     <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-sage-deep">
@@ -379,134 +443,101 @@ export default function ContactPageBody() {
                     </span>
                   </div>
 
-                  {/* Interactive Hairline Specification Rows */}
-                  <div className="border-y border-slate-200/90 divide-y divide-slate-200/75">
+                  {/* Floating Label Specification Inputs */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {ledgerFields.map((field) => {
                       const isFocused = activeField === field.id;
                       const isFilled = Boolean(field.value.trim());
                       return (
-                        <div key={field.id} className="py-3.5 sm:py-4">
+                        <div key={field.id} className="relative">
+                          <input
+                            id={field.inputId}
+                            name={field.id}
+                            type={field.type}
+                            required={field.required}
+                            placeholder=" "
+                            value={field.value}
+                            onFocus={() => setActiveField(field.id)}
+                            onBlur={() => setActiveField((prev) => (prev === field.id ? null : prev))}
+                            onChange={(e) => field.onChange(e.target.value)}
+                            className={`peer w-full rounded-xl bg-white border px-4 pt-6 pb-2.5 text-sm sm:text-base font-semibold text-ink placeholder-transparent transition-all focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 outline-none ${
+                              isFocused
+                                ? 'border-cobalt'
+                                : isFilled
+                                ? 'border-sage-deep/50'
+                                : 'border-line hover:border-cobalt/40'
+                            }`}
+                          />
                           <label
                             htmlFor={field.inputId}
-                            className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 cursor-pointer"
+                            className="pointer-events-none absolute left-4 top-2 text-[11px] font-mono font-bold text-cobalt transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-placeholder-shown:font-sans peer-placeholder-shown:font-medium peer-placeholder-shown:text-slate-ink peer-focus:top-2 peer-focus:text-[11px] peer-focus:font-mono peer-focus:text-cobalt"
                           >
-                            <div className="sm:w-44 shrink-0 flex items-center gap-2.5">
-                              <span
-                                className={`text-[11px] font-mono font-extrabold transition-colors ${
-                                  isFocused
-                                    ? 'text-cobalt'
-                                    : isFilled
-                                    ? 'text-sage-deep'
-                                    : 'text-slate-400'
-                                }`}
-                              >
-                                {field.num}
-                              </span>
-                              <span className="text-xs sm:text-sm font-bold text-ink">
-                                {field.label}
-                                {field.required && <span className="text-cobalt ml-0.5">*</span>}
-                              </span>
-                            </div>
-
-                            <div
-                              className={`flex-1 flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white border border-b-2 transition-all duration-200 shadow-[0_1px_3px_rgba(15,27,51,0.03)] cursor-text ${
-                                isFocused
-                                  ? 'border-cobalt border-b-cobalt ring-2 ring-cobalt/15'
-                                  : isFilled
-                                  ? 'border-slate-200 border-b-sage'
-                                  : 'border-slate-200/90 border-b-slate-300 hover:border-slate-300'
-                              }`}
-                            >
-                              <input
-                                id={field.inputId}
-                                type={field.type}
-                                required={field.required}
-                                value={field.value}
-                                onFocus={() => setActiveField(field.id)}
-                                onBlur={() => setActiveField((prev) => (prev === field.id ? null : prev))}
-                                onChange={(e) => field.onChange(e.target.value)}
-                                className="w-full border-0 bg-transparent p-0 text-sm sm:text-base font-semibold text-ink focus:ring-0 outline-none"
-                              />
-
-                              <span className="shrink-0 w-5 flex justify-end">
-                                {isFilled ? (
-                                  <Icon name="check" className="text-base text-sage-deep" />
-                                ) : isFocused ? (
-                                  <span className="w-2 h-2 rounded-[9999px] bg-cobalt animate-pulse" />
-                                ) : (
-                                  <Icon name="edit" className="text-sm text-slate-300" />
-                                )}
-                              </span>
-                            </div>
+                            {field.num} • {field.label}
+                            {field.required ? ' *' : ''}
                           </label>
                         </div>
                       );
                     })}
+                  </div>
 
-                    {/* Row 05: Open Project Note */}
-                    <div className="py-3.5 sm:py-4">
-                      <label
-                        htmlFor="contact-brief"
-                        className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6 cursor-pointer"
-                      >
-                        <div className="sm:w-44 shrink-0 flex items-center gap-2.5 sm:pt-2.5">
-                          <span
-                            className={`text-[11px] font-mono font-extrabold transition-colors ${
-                              activeField === 'brief'
-                                ? 'text-cobalt'
-                                : brief.trim()
-                                ? 'text-sage-deep'
-                                : 'text-slate-400'
-                            }`}
-                          >
-                            05
-                          </span>
-                          <span className="text-xs sm:text-sm font-bold text-ink">
-                            Project Details
-                          </span>
-                        </div>
+                  {/* Service Selection */}
+                  <div className="relative">
+                    <select
+                      id="contact-service"
+                      name="service"
+                      value={selectedService}
+                      onChange={(e) => setSelectedService(e.target.value)}
+                      className="w-full rounded-xl bg-white border border-line hover:border-cobalt/40 px-4 pt-6 pb-2.5 text-sm sm:text-base font-semibold text-ink focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 outline-none"
+                    >
+                      <option value="Custom Software & Systems">Custom Software &amp; Systems</option>
+                      <option value="ERPNext Implementation & Tally Sync">ERPNext Implementation &amp; Tally Sync</option>
+                      <option value="Web Application / Portal">Web Application / Portal</option>
+                      <option value="Mobile App (iOS & Android)">Mobile App (iOS &amp; Android)</option>
+                      <option value="API Integration & Automation">API Integration &amp; Automation</option>
+                      <option value="Cloud & Infrastructure">Cloud &amp; Infrastructure</option>
+                      <option value="Product Engineering">Product Engineering</option>
+                    </select>
+                    <label
+                      htmlFor="contact-service"
+                      className="pointer-events-none absolute left-4 top-2 text-[11px] font-mono font-bold text-cobalt"
+                    >
+                      05 • Focus Area
+                    </label>
+                  </div>
 
-                        <div
-                          className={`flex-1 flex items-start gap-3 px-4 py-3 rounded-xl bg-white border border-b-2 transition-all duration-200 shadow-[0_1px_3px_rgba(15,27,51,0.03)] cursor-text ${
-                            activeField === 'brief'
-                              ? 'border-cobalt border-b-cobalt ring-2 ring-cobalt/15'
-                              : brief.trim()
-                              ? 'border-slate-200 border-b-sage'
-                              : 'border-slate-200/90 border-b-slate-300 hover:border-slate-300'
-                          }`}
-                        >
-                          <textarea
-                            id="contact-brief"
-                            rows={4}
-                            value={brief}
-                            onFocus={() => setActiveField('brief')}
-                            onBlur={() => setActiveField((prev) => (prev === 'brief' ? null : prev))}
-                            onChange={(e) => setBrief(e.target.value)}
-                            className="w-full border-0 bg-transparent p-0 text-sm sm:text-base font-medium text-ink focus:ring-0 outline-none resize-y leading-relaxed"
-                          />
-
-                          <span className="shrink-0 w-5 flex justify-end pt-0.5">
-                            {brief.trim() ? (
-                              <Icon name="check" className="text-base text-sage-deep" />
-                            ) : activeField === 'brief' ? (
-                              <span className="w-2 h-2 rounded-[9999px] bg-cobalt animate-pulse" />
-                            ) : (
-                              <Icon name="edit" className="text-sm text-slate-300" />
-                            )}
-                          </span>
-                        </div>
-                      </label>
-                    </div>
+                  {/* Row 06: Open Project Note */}
+                  <div className="relative">
+                    <textarea
+                      id="contact-brief"
+                      name="brief"
+                      rows={4}
+                      required
+                      placeholder=" "
+                      value={brief}
+                      onFocus={() => setActiveField('brief')}
+                      onBlur={() => setActiveField((prev) => (prev === 'brief' ? null : prev))}
+                      onChange={(e) => setBrief(e.target.value)}
+                      className={`peer w-full rounded-xl bg-white border px-4 pt-7 pb-3 text-sm sm:text-base font-medium text-ink placeholder-transparent focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 outline-none resize-y leading-relaxed ${
+                        brief.trim() ? 'border-sage-deep/50' : 'border-line hover:border-cobalt/40'
+                      }`}
+                    />
+                    <label
+                      htmlFor="contact-brief"
+                      className="pointer-events-none absolute left-4 top-2 text-[11px] font-mono font-bold text-cobalt transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-placeholder-shown:font-sans peer-placeholder-shown:font-medium peer-placeholder-shown:text-slate-ink peer-focus:top-2 peer-focus:text-[11px] peer-focus:font-mono peer-focus:text-cobalt"
+                    >
+                      06 • Project Details (workflows, goals, or tools you use) *
+                    </label>
                   </div>
 
                   {/* Mutual NDA Toggle + Validation */}
                   <div className="space-y-4">
-                    <label className="inline-flex items-center gap-3 cursor-pointer text-xs sm:text-sm text-slate-700 select-none">
+                    <label className="inline-flex items-center gap-3 cursor-pointer text-xs sm:text-sm text-slate-ink select-none">
                       <input
                         type="checkbox"
+                        name="ndaRequested"
                         checked={ndaRequested}
                         onChange={(e) => setNdaRequested(e.target.checked)}
-                        className="w-4 h-4 rounded border-slate-300 text-cobalt focus:ring-cobalt"
+                        className="w-4 h-4 rounded border-line text-cobalt focus:ring-cobalt"
                       />
                       <span>Send a mutual NDA before we discuss detailed specifications</span>
                     </label>
@@ -514,27 +545,51 @@ export default function ContactPageBody() {
                     {errorMsg && (
                       <div
                         role="alert"
-                        className="pl-3.5 border-l-2 border-red-600 py-1 text-xs sm:text-sm font-semibold text-red-700 flex items-center gap-2"
+                        className="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-xs sm:text-sm font-semibold text-red-700 flex items-center justify-between gap-3"
                       >
-                        <Icon name="error" className="text-base" />
-                        <span>{errorMsg}</span>
+                        <span className="inline-flex items-center gap-2">
+                          <Icon name="error" className="text-base shrink-0" />
+                          <span>{errorMsg}</span>
+                        </span>
+                        <button
+                          type="submit"
+                          disabled={isSubmitting}
+                          className="text-xs font-bold underline cursor-pointer shrink-0"
+                        >
+                          Retry
+                        </button>
                       </div>
                     )}
                   </div>
 
-                  {/* Editorial Submit Action Bar */}
-                  <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-                    <button
-                      type="submit"
-                      className="px-9 py-4 rounded-full bg-gradient-to-r from-cobalt to-sage-deep hover:from-ink hover:to-cobalt-deep text-white font-bold text-sm sm:text-base tracking-wide shadow-[0_18px_40px_-12px_rgba(10,91,190,0.45)] cursor-pointer transition-all inline-flex items-center justify-center gap-2.5 self-start"
-                    >
-                      <span>Send Project Brief</span>
-                      <Icon name="arrow_forward" className="text-lg" />
-                    </button>
+                  {/* Submit Action Bar + Consent */}
+                  <div className="pt-1 space-y-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="min-h-[48px] px-8 py-3.5 rounded-xl bg-cobalt hover:bg-cobalt-deep disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-sm sm:text-base tracking-wide shadow-sm cursor-pointer transition-colors inline-flex items-center justify-center gap-2.5 self-start"
+                      >
+                        <span>{isSubmitting ? 'Sending Brief...' : 'Send Project Brief'}</span>
+                        <Icon name="arrow_forward" className="text-lg" />
+                      </button>
 
-                    <span className="text-xs font-mono text-slate-500">
-                      Direct to engineering leads • Zero automated spam
-                    </span>
+                      <span className="text-xs font-mono text-slate-ink">
+                        Direct to engineering leads • No automated spam
+                      </span>
+                    </div>
+
+                    <p className="text-xs text-slate-ink">
+                      By submitting this form, you agree to our{' '}
+                      <Link href="/privacy" className="underline text-cobalt hover:text-cobalt-deep font-medium">
+                        Privacy Policy
+                      </Link>{' '}
+                      and{' '}
+                      <Link href="/terms" className="underline text-cobalt hover:text-cobalt-deep font-medium">
+                        Terms of Service
+                      </Link>
+                      .
+                    </p>
                   </div>
                 </form>
               )}

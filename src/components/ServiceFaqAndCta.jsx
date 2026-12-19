@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import Icon from '@/components/Icon';
 
 /**
@@ -17,9 +18,15 @@ export default function ServiceFaqAndCta({
   currentSlug,
   allServices,
 }) {
+  const pathname = usePathname();
   const [activeTab, setActiveTab] = useState(0);
   const [waveOffset, setWaveOffset] = useState(0);
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+  const [websiteUrl, setWebsiteUrl] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
   const [sent, setSent] = useState(false);
 
   const allFaqs = faqs || [];
@@ -40,10 +47,50 @@ export default function ServiceFaqAndCta({
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!email.trim()) return;
-    setSent(true);
+    if (isSubmitting) return;
+
+    if (name.trim().length < 2) {
+      setErrorMsg('Please enter your name (at least 2 characters).');
+      return;
+    }
+    if (!email.trim()) {
+      setErrorMsg('Please enter your work email address.');
+      return;
+    }
+    if (message.trim().length < 10) {
+      setErrorMsg('Please include a brief summary of what you need (at least 10 characters).');
+      return;
+    }
+
+    setIsSubmitting(true);
+    setErrorMsg('');
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          message: message.trim(),
+          service: serviceName || 'Service Inquiry',
+          sourcePage: pathname || '/',
+          websiteUrl,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        setErrorMsg(data.error || 'Could not send your request. Please try again.');
+        return;
+      }
+      setSent(true);
+    } catch {
+      setErrorMsg('Network error while sending your request. Please retry.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -179,33 +226,124 @@ export default function ServiceFaqAndCta({
             <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">{ctaSubtext}</p>
           </div>
 
-          <div className="max-w-xl mx-auto">
+          <div className="max-w-2xl mx-auto">
             {sent ? (
-              <div className="inline-flex items-center gap-2 text-sm font-bold px-5 py-3 rounded-full text-night bg-sage-soft">
+              <div className="inline-flex items-center gap-2.5 text-sm font-bold px-6 py-4 rounded-2xl text-night bg-sage-soft">
                 <Icon name="check_circle" className="text-lg" />
-                <span>Sent — we will reply to {email} within 24 hours.</span>
+                <span>Request Received — we will reply to {email} within one business day.</span>
               </div>
             ) : (
               <form
                 onSubmit={handleSubmit}
-                className="w-full flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-white p-1.5 rounded-2xl sm:rounded-full border border-cobalt/20 shadow-[0_12px_30px_-10px_rgba(0,0,0,0.22)]"
+                noValidate
+                className="w-full text-left bg-ink border border-line-dark p-5 sm:p-6 rounded-2xl space-y-4"
               >
                 <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Your email address *"
-                  aria-label="Work email"
-                  className="flex-1 bg-transparent border-0 px-4 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:ring-0 outline-none"
+                  type="text"
+                  name="websiteUrl"
+                  value={websiteUrl}
+                  onChange={(e) => setWebsiteUrl(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="sr-only"
                 />
-                <button
-                  type="submit"
-                  className="bg-cobalt hover:bg-cobalt-deep text-white px-5 py-2.5 rounded-xl sm:rounded-full font-bold text-xs sm:text-sm cursor-pointer transition-all shrink-0 inline-flex items-center justify-center gap-1.5"
-                >
-                  <span>{buttonText}</span>
-                  <Icon name="arrow_forward" className="text-base" />
-                </button>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div className="relative">
+                    <input
+                      id="service-cta-name"
+                      name="name"
+                      type="text"
+                      required
+                      placeholder=" "
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      className="peer w-full rounded-xl bg-white/10 border border-line-dark px-4 pt-6 pb-2 text-sm text-white placeholder-transparent focus:border-cobalt focus:ring-2 focus:ring-cobalt/35 outline-none"
+                    />
+                    <label
+                      htmlFor="service-cta-name"
+                      className="pointer-events-none absolute left-4 top-2 text-[11px] font-mono font-semibold text-sage-soft transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-placeholder-shown:font-sans peer-placeholder-shown:text-ink-muted peer-focus:top-2 peer-focus:text-[11px] peer-focus:font-mono peer-focus:text-sage-soft"
+                    >
+                      Full Name *
+                    </label>
+                  </div>
+
+                  <div className="relative">
+                    <input
+                      id="service-cta-email"
+                      name="email"
+                      type="email"
+                      required
+                      placeholder=" "
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="peer w-full rounded-xl bg-white/10 border border-line-dark px-4 pt-6 pb-2 text-sm text-white placeholder-transparent focus:border-cobalt focus:ring-2 focus:ring-cobalt/35 outline-none"
+                    />
+                    <label
+                      htmlFor="service-cta-email"
+                      className="pointer-events-none absolute left-4 top-2 text-[11px] font-mono font-semibold text-sage-soft transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-placeholder-shown:font-sans peer-placeholder-shown:text-ink-muted peer-focus:top-2 peer-focus:text-[11px] peer-focus:font-mono peer-focus:text-sage-soft"
+                    >
+                      Work Email *
+                    </label>
+                  </div>
+                </div>
+
+                <div className="relative">
+                  <textarea
+                    id="service-cta-message"
+                    name="message"
+                    rows={2}
+                    required
+                    placeholder=" "
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    className="peer w-full rounded-xl bg-white/10 border border-line-dark px-4 pt-6 pb-2.5 text-sm text-white placeholder-transparent focus:border-cobalt focus:ring-2 focus:ring-cobalt/35 outline-none resize-none"
+                  />
+                  <label
+                    htmlFor="service-cta-message"
+                    className="pointer-events-none absolute left-4 top-2 text-[11px] font-mono font-semibold text-sage-soft transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-placeholder-shown:font-sans peer-placeholder-shown:text-ink-muted peer-focus:top-2 peer-focus:text-[11px] peer-focus:font-mono peer-focus:text-sage-soft"
+                  >
+                    Brief Project Goal *
+                  </label>
+                </div>
+
+                {errorMsg && (
+                  <div
+                    role="alert"
+                    className="rounded-lg bg-red-950/70 border border-red-400/50 px-4 py-2.5 text-xs sm:text-sm text-red-100 flex items-center justify-between gap-3"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <Icon name="error" className="text-base shrink-0 text-red-300" />
+                      <span>{errorMsg}</span>
+                    </span>
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="text-xs font-bold underline text-white hover:text-sage-soft shrink-0 cursor-pointer"
+                    >
+                      Retry
+                    </button>
+                  </div>
+                )}
+
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                  <p className="text-xs text-ink-muted">
+                    By submitting, you agree to our{' '}
+                    <Link href="/privacy" className="underline text-white hover:text-sage-soft">
+                      Privacy Policy
+                    </Link>
+                    .
+                  </p>
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="min-h-[48px] bg-cobalt hover:bg-cobalt-deep disabled:opacity-60 disabled:cursor-not-allowed text-white px-6 py-3 rounded-xl font-bold text-xs sm:text-sm cursor-pointer transition-colors shrink-0 inline-flex items-center justify-center gap-2"
+                  >
+                    <span>{isSubmitting ? 'Sending...' : buttonText}</span>
+                    <Icon name="arrow_forward" className="text-base" />
+                  </button>
+                </div>
               </form>
             )}
           </div>

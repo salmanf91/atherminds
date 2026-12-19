@@ -100,6 +100,18 @@ export default function Footer() {
           >
             Contact Engineering
           </Link>
+          <Link
+            href="/privacy"
+            className="text-sm text-slate-ink hover:text-sage-deep transition-colors font-medium"
+          >
+            Privacy Policy
+          </Link>
+          <Link
+            href="/terms"
+            className="text-sm text-slate-ink hover:text-sage-deep transition-colors font-medium"
+          >
+            Terms of Service
+          </Link>
         </div>
       </div>
     </footer>

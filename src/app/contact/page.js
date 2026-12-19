@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import ServiceNavbar from '@/components/ServiceNavbar';
 import ServiceFooter from '@/components/ServiceFooter';
 import ServiceBanner from '@/components/ServiceBanner';
@@ -68,7 +69,9 @@ export default function ContactPage() {
         />
 
         {/* Contact intake workflow */}
-        <ContactPageBody />
+        <Suspense fallback={null}>
+          <ContactPageBody />
+        </Suspense>
       </main>
 
       <ServiceFooter />
