@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Icon from '@/components/Icon';
 
 const STEPS = [
   {
@@ -63,9 +64,7 @@ export default function Methodology() {
             }}
           >
             <span>Explore Full Process</span>
-            <span className="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">
-              arrow_forward
-            </span>
+            <Icon name="arrow_forward" className="text-base group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
 
@@ -96,9 +95,7 @@ export default function Methodology() {
                 {/* Stage icon badge */}
                 <div className="flex items-center gap-4">
                   <div className="w-11 h-11 rotate-45 rounded-[7px] bg-white/15 backdrop-blur-md shadow-[0_10px_28px_-8px_rgba(0,0,0,0.45)] group-hover:bg-white transition-all duration-300 flex items-center justify-center shrink-0">
-                    <span className="-rotate-45 material-symbols-outlined text-[#9df5ba] group-hover:text-[#002618] text-xl transition-colors">
-                      {step.icon}
-                    </span>
+                    <Icon name={step.icon} className="-rotate-45 text-[#9df5ba] group-hover:text-[#002618] text-xl transition-colors" />
                   </div>
                 </div>
 

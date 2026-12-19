@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import ProcessExplainer from '@/components/ProcessExplainer';
+import Icon from '@/components/Icon';
 
 const LOAD_TIERS = {
   '1x': {
@@ -177,7 +178,7 @@ export default function CloudSolutionsBody() {
                         : 'bg-slate-50 border-slate-200/70 text-slate-300'
                         }`}
                     >
-                      <span className="material-symbols-outlined text-lg">dns</span>
+                      <Icon name="dns" className="text-lg" />
                       <span className="text-[9px] font-mono font-bold mt-0.5">
                         {isOn ? 'ON' : 'IDLE'}
                       </span>
@@ -303,7 +304,7 @@ export default function CloudSolutionsBody() {
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/95 hover:bg-[#162442] text-[#0a5bbe] hover:text-white border border-[#0a5bbe]/20 text-xs font-bold shadow-xs transition-all self-start shrink-0"
             >
               <span>See Real Client Work</span>
-              <span className="material-symbols-outlined text-base">arrow_forward</span>
+              <Icon name="arrow_forward" className="text-base" />
             </Link>
           </div>
 
@@ -340,9 +341,7 @@ export default function CloudSolutionsBody() {
                       <div
                         className={`w-16 h-16 rounded-full flex items-center justify-center shrink-0 ${nodeStyles[idx]}`}
                       >
-                        <span className="material-symbols-outlined text-2xl">
-                          {badgeIcons[idx]}
-                        </span>
+                        <Icon name={badgeIcons[idx]} className="text-2xl" />
                       </div>
                       <div className="text-left">
                         <span className="text-[11px] font-mono font-bold text-[#0a5bbe] block">

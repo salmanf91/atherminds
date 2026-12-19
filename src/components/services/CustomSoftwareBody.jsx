@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import ProcessExplainer from '@/components/ProcessExplainer';
 import WhyUpgrade from '@/components/services/WhyUpgrade';
+import Icon from '@/components/Icon';
 
 const PROVIDED_PILLARS = {
   'Core Software': {
@@ -213,7 +214,7 @@ export default function CustomSoftwareBody() {
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/95 hover:bg-[#162442] text-[#0a5bbe] hover:text-white border border-[#0a5bbe]/20 text-xs font-bold shadow-xs transition-all self-start shrink-0"
             >
               <span>See Real Client Work</span>
-              <span className="material-symbols-outlined text-base">arrow_forward</span>
+              <Icon name="arrow_forward" className="text-base" />
             </Link>
           </div>
 
@@ -228,7 +229,7 @@ export default function CustomSoftwareBody() {
                     <div
                       className={`w-14 h-14 rounded-full bg-gradient-to-br ${item.accent} text-white flex items-center justify-center shadow-[0_12px_28px_-8px_rgba(15,27,51,0.28)] shrink-0`}
                     >
-                      <span className="material-symbols-outlined text-2xl">{item.icon}</span>
+                      <Icon name={item.icon} className="text-2xl" />
                     </div>
                     <div>
                       <span className="text-[11px] font-mono font-bold text-[#0a5bbe] block">

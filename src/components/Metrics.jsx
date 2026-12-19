@@ -1,5 +1,7 @@
 'use client';
 
+import Icon from '@/components/Icon';
+
 export default function Metrics() {
   const specs = [
     { label: 'Compute Nodes', value: '10,000+', icon: 'dns' },
@@ -109,9 +111,7 @@ export default function Metrics() {
                   }`}
                 >
                   <td className="py-4 px-3 text-sm text-on-surface-variant font-medium flex items-center gap-2">
-                    <span className="material-symbols-outlined text-gray-400 text-lg">
-                      {item.icon}
-                    </span>
+                    <Icon name={item.icon} className="text-gray-400 text-lg" />
                     {item.label}
                   </td>
                   <td className="py-4 px-3 text-base md:text-lg text-on-surface font-bold text-right tracking-tight font-mono">

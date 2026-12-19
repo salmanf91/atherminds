@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Icon from '@/components/Icon';
 
 const LAUNCH_STAGES = [
   {
@@ -57,7 +58,7 @@ export default function WebAppProcessSection() {
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/95 hover:bg-[#162442] text-[#0a5bbe] hover:text-white border border-[#0a5bbe]/20 text-xs font-bold shadow-xs transition-all self-start shrink-0"
           >
             <span>See Real Client Work</span>
-            <span className="material-symbols-outlined text-base">arrow_forward</span>
+            <Icon name="arrow_forward" className="text-base" />
           </Link>
         </div>
 

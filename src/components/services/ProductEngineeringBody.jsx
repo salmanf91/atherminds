@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import ProcessExplainer from '@/components/ProcessExplainer';
+import Icon from '@/components/Icon';
 
 const PRODUCT_MODULES = [
   {
@@ -154,12 +155,12 @@ export default function ProductEngineeringBody() {
                       }`}
                   >
                     <div className="flex items-start gap-3.5">
-                      <span
-                        className={`material-symbols-outlined text-xl mt-0.5 shrink-0 transition-colors ${active ? 'text-[#0d8a60]' : 'text-slate-400'
-                          }`}
-                      >
-                        {active ? 'check_circle' : 'add_circle_outline'}
-                      </span>
+                      <Icon
+                        name={active ? 'check_circle' : 'add_circle_outline'}
+                        className={`text-xl mt-0.5 shrink-0 transition-colors ${
+                          active ? 'text-[#0d8a60]' : 'text-slate-400'
+                        }`}
+                      />
                       <div>
                         <p className="text-base font-bold text-[#0f1b33]">{m.name}</p>
                         <p className="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">
@@ -237,9 +238,7 @@ export default function ProductEngineeringBody() {
             {/* CENTER (1 col): Floating Vellum Bridge Disk */}
             <div className="lg:col-span-1 flex justify-center">
               <div className="w-11 h-11 rounded-full bg-white border border-[#e2dcd2] shadow-sm flex items-center justify-center text-[#0a5bbe]">
-                <span className="material-symbols-outlined text-xl rotate-90 lg:rotate-0">
-                  arrow_forward
-                </span>
+                <Icon name="arrow_forward" className="text-xl rotate-90 lg:rotate-0" />
               </div>
             </div>
 
@@ -285,7 +284,7 @@ export default function ProductEngineeringBody() {
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/95 hover:bg-[#162442] text-[#0a5bbe] hover:text-white border border-[#0a5bbe]/20 text-xs font-bold shadow-xs transition-all self-start shrink-0"
             >
               <span>See Real Client Work</span>
-              <span className="material-symbols-outlined text-base">arrow_forward</span>
+              <Icon name="arrow_forward" className="text-base" />
             </Link>
           </div>
 
@@ -307,7 +306,7 @@ export default function ProductEngineeringBody() {
                 </div>
 
                 <p className="text-xs font-mono font-bold text-[#0c5d43] flex items-center gap-1.5 pt-2">
-                  <span className="material-symbols-outlined text-sm text-[#0d8a60]">check_circle</span>
+                  <Icon name="check_circle" className="text-sm text-[#0d8a60]" />
                   <span>{p.output}</span>
                 </p>
               </div>

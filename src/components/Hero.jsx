@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import Icon from '@/components/Icon';
 
 export default function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -76,9 +77,7 @@ export default function Hero() {
 
     const initThree = () => {
       if (typeof window === 'undefined' || !window.THREE) {
-        // Retry shortly if THREE is loading asynchronously
-        const retryTimer = setTimeout(initThree, 200);
-        return () => clearTimeout(retryTimer);
+        return undefined;
       }
 
       const THREE = window.THREE;
@@ -251,9 +250,7 @@ export default function Hero() {
                       className={`${slide.buttonColor} px-7 py-3.5 rounded font-medium text-sm tracking-wide transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-2 shadow-lg shadow-blue-500/15 cursor-pointer`}
                     >
                       {slide.primaryButtonText}
-                      <span className="material-symbols-outlined text-[18px]">
-                        arrow_forward
-                      </span>
+                      <Icon name="arrow_forward" className="text-[18px]" />
                     </a>
                   ) : (
                     <Link
@@ -261,9 +258,7 @@ export default function Hero() {
                       className={`${slide.buttonColor} px-7 py-3.5 rounded font-medium text-sm tracking-wide transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-2 shadow-lg shadow-blue-500/15 cursor-pointer`}
                     >
                       {slide.primaryButtonText}
-                      <span className="material-symbols-outlined text-[18px]">
-                        arrow_forward
-                      </span>
+                      <Icon name="arrow_forward" className="text-[18px]" />
                     </Link>
                   )}
 
@@ -272,9 +267,7 @@ export default function Hero() {
                     className="glass-card border border-white/70 bg-white/50 text-[#004493] px-6 py-3.5 rounded font-medium text-sm tracking-wide hover:bg-white/80 transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-2 shadow-sm cursor-pointer"
                   >
                     <span>{slide.secondaryButtonText}</span>
-                    <span className="material-symbols-outlined text-[18px] text-[#0371D6]">
-                      arrow_outward
-                    </span>
+                    <Icon name="arrow_outward" className="text-[18px] text-[#0371D6]" />
                   </Link>
                 </div>
               </div>

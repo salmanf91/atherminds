@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Icon from '@/components/Icon';
 
 /**
  * Interactive FAQ selector paired with the bottom email CTA band on service pages.
@@ -181,7 +182,7 @@ export default function ServiceFaqAndCta({
           <div className="max-w-xl mx-auto">
             {sent ? (
               <div className="inline-flex items-center gap-2 text-sm font-bold px-5 py-3 rounded-full text-[#00210f] bg-[#9df5ba]">
-                <span className="material-symbols-outlined text-lg">check_circle</span>
+                <Icon name="check_circle" className="text-lg" />
                 <span>Sent — we will reply to {email} within 24 hours.</span>
               </div>
             ) : (
@@ -203,7 +204,7 @@ export default function ServiceFaqAndCta({
                   className="bg-[#004f2c] hover:bg-[#13AA70] text-white px-5 py-2.5 rounded-xl sm:rounded-full font-bold text-xs sm:text-sm cursor-pointer transition-all shrink-0 inline-flex items-center justify-center gap-1.5"
                 >
                   <span>{buttonText}</span>
-                  <span className="material-symbols-outlined text-base">arrow_forward</span>
+                  <Icon name="arrow_forward" className="text-base" />
                 </button>
               </form>
             )}

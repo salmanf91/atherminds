@@ -1,5 +1,7 @@
 'use client';
 
+import Icon from '@/components/Icon';
+
 export default function Blueprint() {
   return (
     <section
@@ -40,9 +42,7 @@ export default function Blueprint() {
               {/* Item 1 */}
               <div className="flex items-start gap-4 p-3 rounded-xl hover:bg-slate-50 transition-colors">
                 <div className="w-10 h-10 rounded-full bg-[#004f2c]/10 flex items-center justify-center shrink-0 border border-[#004f2c]/20 bg-white shadow-sm">
-                  <span className="material-symbols-outlined text-[#004f2c] text-lg">
-                    hub
-                  </span>
+                  <Icon name="hub" className="text-[#004f2c] text-lg" />
                 </div>
                 <div>
                   <h4 className="text-base font-bold text-on-surface">
@@ -57,9 +57,7 @@ export default function Blueprint() {
               {/* Item 2 */}
               <div className="flex items-start gap-4 p-3 rounded-xl hover:bg-slate-50 transition-colors">
                 <div className="w-10 h-10 rounded-full bg-[#0a5bbe]/10 flex items-center justify-center shrink-0 border border-[#0a5bbe]/20 bg-white shadow-sm">
-                  <span className="material-symbols-outlined text-[#0a5bbe] text-lg">
-                    water_drop
-                  </span>
+                  <Icon name="water_drop" className="text-[#0a5bbe] text-lg" />
                 </div>
                 <div>
                   <h4 className="text-base font-bold text-on-surface">
@@ -74,9 +72,7 @@ export default function Blueprint() {
               {/* Item 3 */}
               <div className="flex items-start gap-4 p-3 rounded-xl hover:bg-slate-50 transition-colors">
                 <div className="w-10 h-10 rounded-full bg-[#006a3c]/10 flex items-center justify-center shrink-0 border border-[#006a3c]/20 bg-white shadow-sm">
-                  <span className="material-symbols-outlined text-[#006a3c] text-lg">
-                    security
-                  </span>
+                  <Icon name="security" className="text-[#006a3c] text-lg" />
                 </div>
                 <div>
                   <h4 className="text-base font-bold text-on-surface">
@@ -112,9 +108,7 @@ export default function Blueprint() {
                 {/* API Gateway */}
                 <div className="border border-black/10 rounded-xl p-5 bg-white backdrop-blur-sm flex flex-col items-center justify-center text-center gap-2 hover:border-[#13AA70] hover:shadow-md transition-all group cursor-default">
                   <div className="w-10 h-10 rounded-lg bg-slate-50 flex items-center justify-center group-hover:bg-[#13AA70]/10 transition-colors">
-                    <span className="material-symbols-outlined text-[#3c4459] group-hover:text-[#13AA70] text-xl">
-                      api
-                    </span>
+                    <Icon name="api" className="text-[#3c4459] group-hover:text-[#13AA70] text-xl" />
                   </div>
                   <span className="font-semibold text-xs tracking-wider uppercase text-on-surface">
                     API Gateway
@@ -125,9 +119,7 @@ export default function Blueprint() {
                 {/* Edge Compute */}
                 <div className="border border-black/10 rounded-xl p-5 bg-white backdrop-blur-sm flex flex-col items-center justify-center text-center gap-2 hover:border-[#0371D6] hover:shadow-md transition-all group cursor-default">
                   <div className="w-10 h-10 rounded-lg bg-slate-50 flex items-center justify-center group-hover:bg-blue-50 transition-colors">
-                    <span className="material-symbols-outlined text-[#0a5bbe] text-xl">
-                      cloud_done
-                    </span>
+                    <Icon name="cloud_done" className="text-[#0a5bbe] text-xl" />
                   </div>
                   <span className="font-semibold text-xs tracking-wider uppercase text-on-surface">
                     Edge Compute
@@ -139,9 +131,7 @@ export default function Blueprint() {
                 <div className="col-span-2 border border-black/10 rounded-xl p-5 bg-white backdrop-blur-sm flex items-center justify-center text-center gap-4 relative overflow-hidden group hover:border-[#13AA70] hover:shadow-md transition-all cursor-default">
                   <div className="absolute inset-0 bg-[#004f2c]/5 group-hover:bg-[#13AA70]/10 transition-colors" />
                   <div className="w-10 h-10 rounded-lg bg-[#13AA70]/15 flex items-center justify-center relative z-10">
-                    <span className="material-symbols-outlined text-[#004f2c] group-hover:text-[#13AA70] text-2xl transition-colors">
-                      memory
-                    </span>
+                    <Icon name="memory" className="text-[#004f2c] group-hover:text-[#13AA70] text-2xl transition-colors" />
                   </div>
                   <div className="text-left relative z-10">
                     <span className="font-bold text-sm tracking-wide text-on-surface block">
@@ -156,9 +146,7 @@ export default function Blueprint() {
                 {/* Cold Storage */}
                 <div className="border border-black/10 rounded-xl p-5 bg-white backdrop-blur-sm flex flex-col items-center justify-center text-center gap-2 hover:border-[#13AA70] hover:shadow-md transition-all group cursor-default">
                   <div className="w-10 h-10 rounded-lg bg-slate-50 flex items-center justify-center group-hover:bg-emerald-50 transition-colors">
-                    <span className="material-symbols-outlined text-on-surface-variant group-hover:text-[#13AA70] text-xl">
-                      storage
-                    </span>
+                    <Icon name="storage" className="text-on-surface-variant group-hover:text-[#13AA70] text-xl" />
                   </div>
                   <span className="font-semibold text-xs tracking-wider uppercase text-on-surface">
                     Cold Storage
@@ -169,9 +157,7 @@ export default function Blueprint() {
                 {/* In-Memory Cache */}
                 <div className="border border-black/10 rounded-xl p-5 bg-white backdrop-blur-sm flex flex-col items-center justify-center text-center gap-2 hover:border-[#0371D6] hover:shadow-md transition-all group cursor-default">
                   <div className="w-10 h-10 rounded-lg bg-slate-50 flex items-center justify-center group-hover:bg-blue-50 transition-colors">
-                    <span className="material-symbols-outlined text-[#006a3c] group-hover:text-[#0371D6] text-xl">
-                      speed
-                    </span>
+                    <Icon name="speed" className="text-[#006a3c] group-hover:text-[#0371D6] text-xl" />
                   </div>
                   <span className="font-semibold text-xs tracking-wider uppercase text-on-surface">
                     In-Memory Cache

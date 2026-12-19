@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import Icon from '@/components/Icon';
 
 const serviceLinks = [
   { slug: 'custom-software-development', label: 'Custom Software Development' },
@@ -100,7 +101,7 @@ export default function ServiceNavbar() {
               }`}
             >
               <span>Services</span>
-              <span className="material-symbols-outlined text-base">expand_more</span>
+              <Icon name="expand_more" className="text-base" />
             </button>
 
             {servicesOpen && (
@@ -179,9 +180,7 @@ export default function ServiceNavbar() {
           className="md:hidden text-on-surface p-2 rounded-lg hover:bg-black/5 transition-colors focus:outline-none"
           aria-label="Toggle navigation menu"
         >
-          <span className="material-symbols-outlined text-2xl">
-            {mobileMenuOpen ? 'close' : 'menu'}
-          </span>
+            <Icon name={mobileMenuOpen ? 'close' : 'menu'} className="text-2xl" />
         </button>
       </div>
 

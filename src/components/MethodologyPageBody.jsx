@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Icon from '@/components/Icon';
 
 const TIMELINE_CHAPTERS = [
   {
@@ -402,7 +403,7 @@ export default function MethodologyPageBody() {
                           active ? 'bg-[#0d8a60] text-white' : 'bg-white/10 text-[#9df5ba]'
                         }`}
                       >
-                        <span className="material-symbols-outlined text-lg">{rule.icon}</span>
+                        <Icon name={rule.icon} className="text-lg" />
                       </span>
                       <div>
                         <h3 className="text-base sm:text-lg font-bold text-white">{rule.title}</h3>
@@ -453,9 +454,7 @@ export default function MethodologyPageBody() {
                     <div className="col-span-5 font-bold text-[#0f1b33]">{row.question}</div>
                     <div className="col-span-3 text-slate-500">{row.typical}</div>
                     <div className="col-span-4 font-bold text-[#0a5bbe] flex items-center gap-2">
-                      <span className="material-symbols-outlined text-base text-[#0d8a60]">
-                        check_circle
-                      </span>
+                      <Icon name="check_circle" className="text-base text-[#0d8a60]" />
                       <span>{row.atherminds}</span>
                     </div>
                   </div>
@@ -484,7 +483,7 @@ export default function MethodologyPageBody() {
             <div className="lg:col-span-6 space-y-3">
               {sent ? (
                 <div className="inline-flex items-center gap-2 text-sm font-bold px-5 py-3 rounded-full text-[#0c5d43] bg-[#ebf7f2] border border-[#b7e4d3]">
-                  <span className="material-symbols-outlined text-lg">check_circle</span>
+                  <Icon name="check_circle" className="text-lg" />
                   <span>Received — we will reply to {email} within 24 hours.</span>
                 </div>
               ) : (
@@ -506,7 +505,7 @@ export default function MethodologyPageBody() {
                     className="bg-[#0a5bbe] hover:bg-[#162442] text-white px-6 py-2.5 rounded-xl sm:rounded-full font-bold text-xs sm:text-sm cursor-pointer transition-colors shrink-0 inline-flex items-center justify-center gap-1.5"
                   >
                     <span>Send Me a Roadmap</span>
-                    <span className="material-symbols-outlined text-base">arrow_forward</span>
+                    <Icon name="arrow_forward" className="text-base" />
                   </button>
                 </form>
               )}

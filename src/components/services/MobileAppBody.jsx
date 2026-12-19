@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import ProcessExplainer from '@/components/ProcessExplainer';
+import Icon from '@/components/Icon';
 
 const APP_CAPABILITIES = {
   'Customer Apps': {
@@ -202,9 +203,7 @@ export default function MobileAppBody() {
                           : 'text-slate-500 border-transparent hover:text-[#0f1b33]'
                       }`}
                     >
-                      <span className="material-symbols-outlined text-base">
-                        {APP_CAPABILITIES[tab].icon}
-                      </span>
+                      <Icon name={APP_CAPABILITIES[tab].icon} className="text-base" />
                       <span>{tab}</span>
                     </button>
                   );
@@ -341,12 +340,12 @@ export default function MobileAppBody() {
 
             <div className="flex flex-wrap items-center gap-3 self-start">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0f1b33]">
-                <span className="material-symbols-outlined text-base text-[#0a5bbe]">phone_iphone</span>
+                <Icon name="phone_iphone" className="text-base text-[#0a5bbe]" />
                 Apple App Store
               </span>
               <span className="text-slate-300">•</span>
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0f1b33]">
-                <span className="material-symbols-outlined text-base text-[#0d8a60]">android</span>
+                <Icon name="android" className="text-base text-[#0d8a60]" />
                 Google Play
               </span>
               <Link
@@ -354,7 +353,7 @@ export default function MobileAppBody() {
                 className="ml-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/95 hover:bg-[#162442] text-[#0a5bbe] hover:text-white border border-[#0a5bbe]/20 text-xs font-bold shadow-xs transition-all"
               >
                 <span>See Client Work</span>
-                <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                <Icon name="arrow_forward" className="text-sm" />
               </Link>
             </div>
           </div>
@@ -393,7 +392,7 @@ export default function MobileAppBody() {
                   </div>
 
                   <p className="text-[11px] font-mono font-semibold text-[#0a5bbe] flex items-center gap-1.5 pt-2 border-t border-[#dce5f2]">
-                    <span className="material-symbols-outlined text-sm text-[#0d8a60]">check</span>
+                    <Icon name="check" className="text-sm text-[#0d8a60]" />
                     <span>{st.deliverable}</span>
                   </p>
                 </div>

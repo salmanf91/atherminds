@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import ProcessExplainer from '@/components/ProcessExplainer';
+import Icon from '@/components/Icon';
 
 const API_ADVANTAGES = [
   {
@@ -114,9 +115,7 @@ export default function ApiAutomationBody() {
                     : 'bg-[#162442] hover:bg-[#0a5bbe] text-white'
                 }`}
               >
-                <span className="material-symbols-outlined text-base">
-                  {pulseActive ? 'check_circle' : 'play_arrow'}
-                </span>
+                <Icon name={pulseActive ? 'check_circle' : 'play_arrow'} className="text-base" />
                 <span>{pulseActive ? 'Reset Demo' : 'See Live Data Sync'}</span>
               </button>
             </div>
@@ -151,7 +150,7 @@ export default function ApiAutomationBody() {
                   2. Automatic Bridge
                 </span>
                 <div className="w-11 h-11 mx-auto rounded-2xl bg-white/12 border border-white/20 flex items-center justify-center">
-                  <span className="material-symbols-outlined text-[#9df5ba] text-2xl">sync_alt</span>
+                  <Icon name="sync_alt" className="text-[#9df5ba] text-2xl" />
                 </div>
                 <p className="text-xs sm:text-sm font-bold leading-snug">
                   {pulseActive ? 'Moving data in seconds...' : 'Shares data in seconds'}
@@ -300,7 +299,7 @@ export default function ApiAutomationBody() {
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/95 hover:bg-[#162442] text-[#0a5bbe] hover:text-white border border-[#0a5bbe]/20 text-xs font-bold shadow-xs transition-all self-start shrink-0"
             >
               <span>See Real Client Work</span>
-              <span className="material-symbols-outlined text-base">arrow_forward</span>
+              <Icon name="arrow_forward" className="text-base" />
             </Link>
           </div>
 

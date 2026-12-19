@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Icon from '@/components/Icon';
 
 export default function ServiceLeadForm({ defaultService = 'Custom Software Development' }) {
   const [name, setName] = useState('');
@@ -18,7 +19,7 @@ export default function ServiceLeadForm({ defaultService = 'Custom Software Deve
     return (
       <div className="p-8 rounded-2xl bg-white/10 border border-[#9df5ba]/30 backdrop-blur-md text-left flex flex-col gap-3">
         <div className="flex items-center gap-2 text-[#9df5ba] font-bold text-sm uppercase tracking-wider">
-          <span className="material-symbols-outlined text-xl">check_circle</span>
+          <Icon name="check_circle" className="text-xl" />
           <span>Request Received</span>
         </div>
         <p className="text-white text-lg font-semibold">
@@ -72,7 +73,7 @@ export default function ServiceLeadForm({ defaultService = 'Custom Software Deve
           className="bg-[#0371D6] hover:bg-[#0a5bbe] text-white px-7 py-3.5 rounded-xl font-bold text-sm tracking-wide transition-all duration-300 hover:shadow-[0_0_25px_rgba(3,113,214,0.4)] active:scale-95 cursor-pointer inline-flex items-center justify-center gap-2 shrink-0"
         >
           <span>Get Free Estimate</span>
-          <span className="material-symbols-outlined text-base">arrow_forward</span>
+          <Icon name="arrow_forward" className="text-base" />
         </button>
       </div>
     </form>

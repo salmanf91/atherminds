@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { servicesList } from '@/data/servicesData';
+import Icon from '@/components/Icon';
 
 const COMPANY_PILLARS = [
   {
@@ -287,7 +288,7 @@ export default function CompanyPageBody() {
                   <span
                     className={`w-12 h-12 rounded-[9999px] bg-gradient-to-br ${pillar.gradient} text-white flex items-center justify-center shrink-0 shadow-[0_12px_28px_-8px_rgba(10,91,190,0.35)] ring-4 ring-white`}
                   >
-                    <span className="material-symbols-outlined text-xl">{pillar.icon}</span>
+                    <Icon name={pillar.icon} className="text-xl" />
                   </span>
 
                   <div className="space-y-1 pt-0.5">
@@ -454,7 +455,7 @@ export default function CompanyPageBody() {
                   className={`flex items-start gap-4 px-5 sm:px-6 py-4 rounded-[9999px] bg-white shadow-[0_14px_34px_-16px_rgba(15,27,51,0.16)] ${item.stagger}`}
                 >
                   <span className="w-10 h-10 rounded-[9999px] bg-gradient-to-br from-[#0a5bbe] to-[#0d8a60] text-white flex items-center justify-center shrink-0 mt-0.5">
-                    <span className="material-symbols-outlined text-lg">{item.icon}</span>
+                    <Icon name={item.icon} className="text-lg" />
                   </span>
                   <div className="min-w-0">
                     <h3 className="text-sm sm:text-base font-extrabold text-[#0f1b33]">
@@ -502,7 +503,7 @@ export default function CompanyPageBody() {
                   href={`/services/${srv.slug}`}
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-[9999px] bg-white/10 hover:bg-[#9df5ba] text-xs font-bold text-white hover:text-[#00210f] backdrop-blur-md transition-all"
                 >
-                  <span className="material-symbols-outlined text-sm">{srv.icon}</span>
+                  <Icon name={srv.icon} className="text-sm" />
                   <span>{srv.name}</span>
                 </Link>
               ))}
@@ -535,7 +536,7 @@ export default function CompanyPageBody() {
                   className="px-7 py-3.5 rounded-[9999px] bg-[#9df5ba] hover:bg-white text-[#00210f] font-bold text-xs sm:text-sm transition-all inline-flex items-center gap-2 shadow-md"
                 >
                   <span>Contact Engineering</span>
-                  <span className="material-symbols-outlined text-base">arrow_forward</span>
+                  <Icon name="arrow_forward" className="text-base" />
                 </Link>
 
                 <Link

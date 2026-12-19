@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { servicesList } from '@/data/servicesData';
+import Icon from '@/components/Icon';
 
 const WAVE_OFFSETS = [
   'lg:translate-y-0',
@@ -130,9 +131,7 @@ export default function Capabilities() {
                 {/* Service icon badge */}
                 <div className="relative flex items-center gap-4">
                   <div className="w-11 h-11 rotate-45 rounded-[7px] bg-gradient-to-br from-white/25 to-white/[0.06] backdrop-blur-md shadow-[0_10px_28px_-6px_rgba(0,0,0,0.4)] group-hover:from-[#7dd3fc] group-hover:to-white group-hover:shadow-[0_0_28px_rgba(125,211,252,0.55)] transition-all duration-300 flex items-center justify-center shrink-0">
-                    <span className="-rotate-45 material-symbols-outlined text-white group-hover:text-[#002f69] text-xl transition-colors">
-                      {srv.icon}
-                    </span>
+                    <Icon name={srv.icon} className="-rotate-45 text-white group-hover:text-[#002f69] text-xl transition-colors" />
                   </div>
                 </div>
 
@@ -161,9 +160,7 @@ export default function Capabilities() {
 
                 <span className="relative inline-flex items-center gap-1.5 text-xs font-bold text-[#d8e2ff] group-hover:text-white transition-colors pt-0.5">
                   <span>Explore</span>
-                  <span className="material-symbols-outlined text-sm group-hover:translate-x-1.5 transition-transform">
-                    arrow_forward
-                  </span>
+                  <Icon name="arrow_forward" className="text-sm group-hover:translate-x-1.5 transition-transform" />
                 </span>
               </Link>
             ))}
@@ -184,9 +181,7 @@ export default function Capabilities() {
 
               <div className="relative flex items-center gap-4">
                 <div className="w-11 h-11 rotate-45 rounded-[7px] bg-white shadow-[0_0_30px_rgba(255,255,255,0.4)] group-hover:bg-[#7dd3fc] transition-all duration-300 flex items-center justify-center shrink-0">
-                  <span className="-rotate-45 material-symbols-outlined text-[#002f69] text-xl">
-                    chat
-                  </span>
+                  <Icon name="chat" className="-rotate-45 text-[#002f69] text-xl" />
                 </div>
               </div>
 
@@ -220,9 +215,7 @@ export default function Capabilities() {
                   }}
                 >
                   <span>Talk to Engineering</span>
-                  <span className="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">
-                    arrow_forward
-                  </span>
+                  <Icon name="arrow_forward" className="text-sm group-hover:translate-x-1 transition-transform" />
                 </span>
               </div>
             </Link>

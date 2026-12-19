@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import ProcessExplainer from '@/components/ProcessExplainer';
+import Icon from '@/components/Icon';
 
 const WEB_APP_ADVANTAGES = [
   {
@@ -115,7 +116,7 @@ export default function WebAppCreativeShowcase() {
                           : 'text-slate-500 border-transparent hover:text-[#0f1b33]'
                       }`}
                     >
-                      <span className="material-symbols-outlined text-sm">{m.icon}</span>
+                      <Icon name={m.icon} className="text-sm" />
                       <span>{m.label}</span>
                     </button>
                   );
@@ -152,7 +153,7 @@ export default function WebAppCreativeShowcase() {
                         viewport === 'desktop' ? 'bg-white text-[#0a5bbe] shadow-xs' : 'text-slate-500'
                       }`}
                     >
-                      <span className="material-symbols-outlined text-base block">desktop_windows</span>
+                      <Icon name="desktop_windows" className="text-base block" />
                     </button>
                     <button
                       type="button"
@@ -162,7 +163,7 @@ export default function WebAppCreativeShowcase() {
                         viewport === 'mobile' ? 'bg-white text-[#0a5bbe] shadow-xs' : 'text-slate-500'
                       }`}
                     >
-                      <span className="material-symbols-outlined text-base block">smartphone</span>
+                      <Icon name="smartphone" className="text-base block" />
                     </button>
                   </div>
                 </div>
@@ -240,7 +241,7 @@ export default function WebAppCreativeShowcase() {
                             key={card.title}
                             className="p-3.5 rounded-xl bg-white border border-slate-200/75 space-y-1"
                           >
-                            <span className="material-symbols-outlined text-[#0a5bbe] text-xl">{card.icon}</span>
+                            <Icon name={card.icon} className="text-[#0a5bbe] text-xl" />
                             <p className="text-xs font-bold text-[#0f1b33]">{card.title}</p>
                             <p className="text-[11px] text-slate-500">{card.sub}</p>
                           </div>
@@ -253,7 +254,7 @@ export default function WebAppCreativeShowcase() {
                     <div className="space-y-5">
                       <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs space-y-1.5">
                         <div className="flex items-center gap-2 text-[11px] text-slate-500">
-                          <span className="material-symbols-outlined text-sm text-[#0d8a60]">public</span>
+                          <Icon name="public" className="text-sm text-[#0d8a60]" />
                           <span>https://yourbusiness.com › instant-quote</span>
                         </div>
                         <p className="text-base sm:text-lg font-bold text-[#0a5bbe]">
@@ -273,7 +274,7 @@ export default function WebAppCreativeShowcase() {
                         </div>
                         <div className="flex items-center gap-2 text-xs font-mono">
                           <span className="px-3 py-1.5 rounded-lg bg-white/10">Google Search</span>
-                          <span className="material-symbols-outlined text-[#9df5ba]">arrow_forward</span>
+                          <Icon name="arrow_forward" className="text-[#9df5ba]" />
                           <span className="px-3 py-1.5 rounded-lg bg-[#0d8a60] text-white font-bold">
                             Booked Online
                           </span>

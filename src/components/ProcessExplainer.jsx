@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { EXPLAINER_CONFIGS } from '@/components/explainer/serviceExplainerData';
 import ServiceExplainerScenes from '@/components/explainer/ServiceExplainerScenes';
+import Icon from '@/components/Icon';
 
 /**
  * Interactive 4-step animated explainer covering each service workflow.
@@ -72,9 +73,7 @@ export default function ProcessExplainer({ serviceSlug = 'api-integration-automa
           aria-label={isPlaying ? 'Pause step-by-step guide' : 'Play step-by-step guide'}
           className="w-8 h-8 rounded-full bg-[#0371D6] hover:bg-[#0a5bbe] text-white flex items-center justify-center cursor-pointer transition-colors shrink-0"
         >
-          <span className="material-symbols-outlined text-base">
-            {isPlaying ? 'pause' : 'play_arrow'}
-          </span>
+          <Icon name={isPlaying ? 'pause' : 'play_arrow'} className="text-base" />
         </button>
 
         <div className="flex-1 grid grid-cols-4 gap-1.5">

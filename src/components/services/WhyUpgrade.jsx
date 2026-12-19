@@ -1,3 +1,5 @@
+import Icon from '@/components/Icon';
+
 const COMPARISON_PAIRS = [
   {
     id: 'time',
@@ -241,9 +243,7 @@ export default function WhyUpgrade() {
                   </div>
 
                   <div className="hidden sm:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white border border-slate-200/90 shadow-md items-center justify-center z-10">
-                    <span className="material-symbols-outlined text-[#0a5bbe] text-base font-bold">
-                      arrow_forward
-                    </span>
+                    <Icon name="arrow_forward" className="text-[#0a5bbe] text-base font-bold" />
                   </div>
 
                   {/* Custom software */}

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Icon from '@/components/Icon';
 
 const BANNER_THEMES = {
   // Deep forest green theme
@@ -170,7 +171,7 @@ export default function ServiceBanner({
               <div
                 className={`absolute w-7 h-7 rounded-lg border shadow-xs flex items-center justify-center backdrop-blur-md ${t.radarIconWrap}`}
               >
-                <span className={`material-symbols-outlined text-base ${t.radarIcon}`}>{icon}</span>
+                <Icon name={icon} className={`text-base ${t.radarIcon}`} />
               </div>
             </div>
 
@@ -185,9 +186,7 @@ export default function ServiceBanner({
             className={`group px-5 py-3 rounded-full font-bold text-xs sm:text-sm tracking-wide transition-all duration-300 inline-flex items-center gap-2 shrink-0 ${t.ctaClass}`}
           >
             <span>{ctaLabel}</span>
-            <span className="material-symbols-outlined text-base group-hover:translate-x-0.5 transition-transform">
-              arrow_forward
-            </span>
+            <Icon name="arrow_forward" className="text-base group-hover:translate-x-0.5 transition-transform" />
           </a>
         </div>
       </div>

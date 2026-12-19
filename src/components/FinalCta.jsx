@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Icon from '@/components/Icon';
 
 const DIRECT_PROMISES = [
   {
@@ -70,9 +71,7 @@ export default function FinalCta() {
               }}
             >
               <span>Contact Engineering</span>
-              <span className="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform">
-                arrow_forward
-              </span>
+              <Icon name="arrow_forward" className="text-lg group-hover:translate-x-1 transition-transform" />
             </Link>
 
             <Link
@@ -80,7 +79,7 @@ export default function FinalCta() {
               className="text-sm sm:text-base font-bold text-[#7dd3fc] hover:text-white underline decoration-[#7dd3fc]/40 underline-offset-4 transition-colors inline-flex items-center gap-1.5"
             >
               <span>View Case Studies</span>
-              <span className="material-symbols-outlined text-base">arrow_outward</span>
+              <Icon name="arrow_outward" className="text-base" />
             </Link>
           </div>
         </div>
@@ -94,9 +93,7 @@ export default function FinalCta() {
             >
               <div className="flex items-center gap-2.5 pt-1 shrink-0">
                 <span className="w-2 h-2 rotate-45 bg-[#7dd3fc]" />
-                <span className="material-symbols-outlined text-[#7dd3fc] text-2xl">
-                  {item.icon}
-                </span>
+                <Icon name={item.icon} className="text-[#7dd3fc] text-2xl" />
               </div>
 
               <div className="space-y-1">

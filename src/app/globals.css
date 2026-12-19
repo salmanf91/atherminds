@@ -1,5 +1,66 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-surface-bright: #f7f9fb;
+  --color-primary-container: #006a3c;
+  --color-primary-fixed-dim: #82d9a0;
+  --color-surface: #f7f9fb;
+  --color-on-surface: #191c1e;
+  --color-outline-variant: #bccabd;
+  --color-tertiary-fixed-dim: #bec6e0;
+  --color-secondary: #0a5bbe;
+  --color-tertiary-container: #545c72;
+  --color-error: #ba1a1a;
+  --color-on-primary: #ffffff;
+  --color-surface-container-highest: #e0e3e5;
+  --color-tertiary: #3c4459;
+  --color-on-secondary: #ffffff;
+  --color-surface-variant: #e0e3e5;
+  --color-surface-dim: #d8dadc;
+  --color-on-tertiary-fixed-variant: #3e465b;
+  --color-inverse-on-surface: #eff1f3;
+  --color-on-error: #ffffff;
+  --color-inverse-surface: #2d3133;
+  --color-on-primary-fixed: #00210f;
+  --color-outline: #6f7a70;
+  --color-inverse-primary: #82d9a0;
+  --color-surface-container: #eceef0;
+  --color-on-secondary-container: #002f69;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #cdd5ef;
+  --color-surface-container-low: #f2f4f6;
+  --color-primary-fixed: #9df5ba;
+  --color-tertiary-fixed: #dae2fc;
+  --color-primary: #004f2c;
+  --color-secondary-fixed: #d8e2ff;
+  --color-on-error-container: #93000a;
+  --color-on-secondary-fixed: #001a41;
+  --color-on-primary-container: #90e7ad;
+  --color-on-secondary-fixed-variant: #004493;
+  --color-on-tertiary-fixed: #131b2e;
+  --color-on-primary-fixed-variant: #00522d;
+  --color-background: #f7f9fb;
+  --color-error-container: #ffdad6;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-tint: #066d3e;
+  --color-secondary-fixed-dim: #adc6ff;
+  --color-on-surface-variant: #3f4941;
+  --color-secondary-container: #5e97fd;
+  --color-on-background: #191c1e;
+  --color-surface-container-high: #e6e8ea;
+
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-body-md: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-headline-xl: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-headline-lg: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-headline-md: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-headline-lg-mobile: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-label-caps: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-label-sm: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-body-lg: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+
+  --spacing-max-width: 1440px;
+}
 
 :root {
   --surface: #f7f9fb;
@@ -23,7 +84,7 @@ html {
   margin: 0;
   padding: 0;
   scroll-behavior: smooth;
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
 body {
@@ -31,25 +92,10 @@ body {
   color: #191c1e;
   margin: 0;
   padding: 0;
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-.material-symbols-outlined {
-  font-family: 'Material Symbols Outlined';
-  font-weight: normal;
-  font-style: normal;
-  display: inline-block;
-  line-height: 1;
-  text-transform: none;
-  letter-spacing: normal;
-  word-wrap: normal;
-  white-space: nowrap;
-  direction: ltr;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 
 .ambient-shadow {

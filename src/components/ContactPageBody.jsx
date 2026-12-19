@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Icon from '@/components/Icon';
 
 const PROCESS_STEPS = [
   {
@@ -234,9 +235,7 @@ export default function ContactPageBody() {
                 onClick={handleCopyEmail}
                 className="self-start sm:self-center px-4 py-2 rounded-full bg-[#0f1b33] hover:bg-[#0a5bbe] text-white text-xs font-mono font-bold cursor-pointer transition-colors inline-flex items-center gap-1.5 shrink-0"
               >
-                <span className="material-symbols-outlined text-sm">
-                  {copiedEmail ? 'check' : 'content_copy'}
-                </span>
+                <Icon name={copiedEmail ? 'check' : 'content_copy'} className="text-sm" />
                 <span>{copiedEmail ? 'Copied ✓' : 'Copy Email'}</span>
               </button>
             </div>
@@ -301,15 +300,15 @@ export default function ContactPageBody() {
               {/* Clean Inline Trust Strip */}
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-4 border-t border-slate-200/80 text-xs font-medium text-slate-600">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-base text-[#13AA70]">verified_user</span>
+                  <Icon name="verified_user" className="text-base text-[#13AA70]" />
                   Mutual NDA Ready
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-base text-[#0a5bbe]">code</span>
+                  <Icon name="code" className="text-base text-[#0a5bbe]" />
                   100% IP Ownership
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-base text-[#004f2c]">public</span>
+                  <Icon name="public" className="text-base text-[#004f2c]" />
                   Global Delivery
                 </span>
               </div>
@@ -320,7 +319,7 @@ export default function ContactPageBody() {
               {submitted ? (
                 <div className="py-4 space-y-8">
                   <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#004f2c]">
-                    <span className="material-symbols-outlined text-lg text-[#13AA70]">check_circle</span>
+                    <Icon name="check_circle" className="text-lg text-[#13AA70]" />
                     <span>Dispatch Logged for Engineering Review</span>
                   </div>
 
@@ -375,7 +374,7 @@ export default function ContactPageBody() {
                       Project Dispatch Sheet
                     </span>
                     <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#004f2c]">
-                      <span className="material-symbols-outlined text-sm text-[#13AA70]">lock</span>
+                      <Icon name="lock" className="text-sm text-[#13AA70]" />
                       NDA Confidential
                     </span>
                   </div>
@@ -431,15 +430,11 @@ export default function ContactPageBody() {
 
                               <span className="shrink-0 w-5 flex justify-end">
                                 {isFilled ? (
-                                  <span className="material-symbols-outlined text-base text-[#13AA70]">
-                                    check
-                                  </span>
+                                  <Icon name="check" className="text-base text-[#13AA70]" />
                                 ) : isFocused ? (
                                   <span className="w-2 h-2 rounded-[9999px] bg-[#0a5bbe] animate-pulse" />
                                 ) : (
-                                  <span className="material-symbols-outlined text-sm text-slate-300">
-                                    edit
-                                  </span>
+                                  <Icon name="edit" className="text-sm text-slate-300" />
                                 )}
                               </span>
                             </div>
@@ -492,15 +487,11 @@ export default function ContactPageBody() {
 
                           <span className="shrink-0 w-5 flex justify-end pt-0.5">
                             {brief.trim() ? (
-                              <span className="material-symbols-outlined text-base text-[#13AA70]">
-                                check
-                              </span>
+                              <Icon name="check" className="text-base text-[#13AA70]" />
                             ) : activeField === 'brief' ? (
                               <span className="w-2 h-2 rounded-[9999px] bg-[#0a5bbe] animate-pulse" />
                             ) : (
-                              <span className="material-symbols-outlined text-sm text-slate-300">
-                                edit
-                              </span>
+                              <Icon name="edit" className="text-sm text-slate-300" />
                             )}
                           </span>
                         </div>
@@ -525,7 +516,7 @@ export default function ContactPageBody() {
                         role="alert"
                         className="pl-3.5 border-l-2 border-red-600 py-1 text-xs sm:text-sm font-semibold text-red-700 flex items-center gap-2"
                       >
-                        <span className="material-symbols-outlined text-base">error</span>
+                        <Icon name="error" className="text-base" />
                         <span>{errorMsg}</span>
                       </div>
                     )}
@@ -538,7 +529,7 @@ export default function ContactPageBody() {
                       className="px-9 py-4 rounded-full bg-gradient-to-r from-[#0a5bbe] to-[#0d8a60] hover:from-[#0f1b33] hover:to-[#0a5bbe] text-white font-bold text-sm sm:text-base tracking-wide shadow-[0_18px_40px_-12px_rgba(10,91,190,0.45)] cursor-pointer transition-all inline-flex items-center justify-center gap-2.5 self-start"
                     >
                       <span>Send Project Brief</span>
-                      <span className="material-symbols-outlined text-lg">arrow_forward</span>
+                      <Icon name="arrow_forward" className="text-lg" />
                     </button>
 
                     <span className="text-xs font-mono text-slate-500">
@@ -689,7 +680,7 @@ export default function ContactPageBody() {
                           <span
                             className={`w-12 h-12 rounded-[9999px] bg-gradient-to-br ${current.gradient} text-white flex items-center justify-center shadow-md`}
                           >
-                            <span className="material-symbols-outlined text-2xl">{current.icon}</span>
+                            <Icon name={current.icon} className="text-2xl" />
                           </span>
                           <div>
                             <span className="block text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#9df5ba]">
@@ -712,9 +703,7 @@ export default function ContactPageBody() {
                             key={item}
                             className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[9999px] bg-white/10 text-xs font-semibold text-slate-100"
                           >
-                            <span className="material-symbols-outlined text-sm text-[#9df5ba]">
-                              check_circle
-                            </span>
+                            <Icon name="check_circle" className="text-sm text-[#9df5ba]" />
                             <span>{item}</span>
                           </span>
                         ))}

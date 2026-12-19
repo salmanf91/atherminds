@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Icon from '@/components/Icon';
 
 const FEATURED_CASES = [
   {
@@ -85,7 +86,7 @@ export default function CaseStudies() {
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0f1b33] hover:bg-[#0a5bbe] text-white text-xs sm:text-sm font-bold transition-colors self-start md:self-auto shrink-0"
           >
             <span>Explore Full Case Studies</span>
-            <span className="material-symbols-outlined text-base">arrow_forward</span>
+            <Icon name="arrow_forward" className="text-base" />
           </Link>
         </div>
 
@@ -114,7 +115,7 @@ export default function CaseStudies() {
                   className="w-12 h-12 rounded-2xl flex items-center justify-center bg-[#f7f9fb]"
                   style={{ color: current.accent }}
                 >
-                  <span className="material-symbols-outlined text-3xl">{current.icon}</span>
+                  <Icon name={current.icon} className="text-3xl" />
                 </span>
               </div>
 
@@ -134,7 +135,7 @@ export default function CaseStudies() {
                   style={{ color: current.accent }}
                 >
                   <span>{current.cta}</span>
-                  <span className="material-symbols-outlined text-base">arrow_forward</span>
+                  <Icon name="arrow_forward" className="text-base" />
                 </Link>
 
                 <Link
@@ -183,13 +184,12 @@ export default function CaseStudies() {
                     </div>
                   </div>
 
-                  <span
-                    className={`material-symbols-outlined text-base shrink-0 transition-transform ${
+                  <Icon
+                    name="arrow_forward"
+                    className={`text-base shrink-0 transition-transform ${
                       isSelected ? 'translate-x-0.5 text-[#0a5bbe]' : 'text-slate-300'
                     }`}
-                  >
-                    arrow_forward
-                  </span>
+                  />
                 </button>
               );
             })}

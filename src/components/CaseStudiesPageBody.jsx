@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Icon from '@/components/Icon';
 
 const CASE_STUDIES = [
   {
@@ -190,7 +191,7 @@ export default function CaseStudiesPageBody() {
                           isSelected ? 'bg-white/20 text-white' : 'bg-white text-[#0a5bbe]'
                         }`}
                       >
-                        <span className="material-symbols-outlined text-lg">{cs.icon}</span>
+                        <Icon name={cs.icon} className="text-lg" />
                       </span>
                       <div className="min-w-0">
                         <span
@@ -206,13 +207,12 @@ export default function CaseStudiesPageBody() {
                       </div>
                     </div>
 
-                    <span
-                      className={`material-symbols-outlined text-base shrink-0 transition-transform ${
+                    <Icon
+                      name="arrow_forward"
+                      className={`text-base shrink-0 transition-transform ${
                         isSelected ? 'text-white translate-x-0.5' : 'text-slate-400'
                       }`}
-                    >
-                      arrow_forward
-                    </span>
+                    />
                   </button>
                 );
               })}
@@ -227,7 +227,7 @@ export default function CaseStudiesPageBody() {
                 <span
                   className={`w-11 h-11 rounded-[9999px] bg-gradient-to-br ${active.gradient} text-white flex items-center justify-center shadow-md`}
                 >
-                  <span className="material-symbols-outlined text-xl">{active.icon}</span>
+                  <Icon name={active.icon} className="text-xl" />
                 </span>
                 <div>
                   <span className="block text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#0a5bbe]">
@@ -249,7 +249,7 @@ export default function CaseStudiesPageBody() {
                   style={{ outline: 'none' }}
                   className="w-9 h-9 rounded-[9999px] bg-[#f1f5fb] hover:bg-[#0f1b33] text-[#0f1b33] hover:text-white flex items-center justify-center cursor-pointer transition-colors border-0 outline-none"
                 >
-                  <span className="material-symbols-outlined text-base">arrow_back</span>
+                  <Icon name="arrow_back" className="text-base" />
                 </button>
                 <button
                   type="button"
@@ -258,7 +258,7 @@ export default function CaseStudiesPageBody() {
                   style={{ outline: 'none' }}
                   className="w-9 h-9 rounded-[9999px] bg-[#f1f5fb] hover:bg-[#0f1b33] text-[#0f1b33] hover:text-white flex items-center justify-center cursor-pointer transition-colors border-0 outline-none"
                 >
-                  <span className="material-symbols-outlined text-base">arrow_forward</span>
+                  <Icon name="arrow_forward" className="text-base" />
                 </button>
               </div>
             </div>
@@ -281,15 +281,13 @@ export default function CaseStudiesPageBody() {
             {/* Floating Impact & SEO/Marketing Pills */}
             <div className="flex flex-col sm:flex-row gap-3 pt-1">
               <div className="flex-1 px-5 py-3.5 rounded-[9999px] bg-[#ebf7f2] text-xs sm:text-sm font-semibold text-[#004f2c] flex items-center gap-2.5">
-                <span className="material-symbols-outlined text-base text-[#13AA70] shrink-0">
-                  check_circle
-                </span>
+                <Icon name="check_circle" className="text-base text-[#13AA70] shrink-0" />
                 <span>{active.impact}</span>
               </div>
             </div>
 
             <p className="text-xs sm:text-sm font-medium text-[#0a5bbe] flex items-center gap-2">
-              <span className="material-symbols-outlined text-base">campaign</span>
+              <Icon name="campaign" className="text-base" />
               <span>{active.marketingAngle}</span>
             </p>
 
@@ -299,7 +297,7 @@ export default function CaseStudiesPageBody() {
                 className={`px-7 py-3.5 rounded-[9999px] bg-gradient-to-r ${active.gradient} text-white font-bold text-xs sm:text-sm shadow-md hover:opacity-95 transition-all inline-flex items-center gap-2`}
               >
                 <span>{active.ctaLabel}</span>
-                <span className="material-symbols-outlined text-base">arrow_forward</span>
+                <Icon name="arrow_forward" className="text-base" />
               </Link>
             </div>
           </div>
@@ -361,7 +359,7 @@ export default function CaseStudiesPageBody() {
                         : 'bg-white/15 text-white group-hover:bg-white/25'
                     }`}
                   >
-                    <span className="material-symbols-outlined text-lg">{cs.icon}</span>
+                    <Icon name={cs.icon} className="text-lg" />
                   </span>
                   <span className="text-[11px] font-mono font-bold text-[#9df5ba]">{cs.num}</span>
                 </div>
@@ -399,7 +397,7 @@ export default function CaseStudiesPageBody() {
               className="px-8 py-3.5 rounded-[9999px] bg-gradient-to-r from-[#0a5bbe] to-[#0d8a60] hover:from-[#0f1b33] hover:to-[#0a5bbe] text-white font-bold text-sm shadow-md transition-all inline-flex items-center gap-2"
             >
               <span>Contact Engineering</span>
-              <span className="material-symbols-outlined text-base">arrow_forward</span>
+              <Icon name="arrow_forward" className="text-base" />
             </Link>
             <Link
               href="/methodology"
