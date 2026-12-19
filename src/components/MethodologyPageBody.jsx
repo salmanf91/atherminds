@@ -272,16 +272,7 @@ export default function MethodologyPageBody() {
       </section>
 
       {/* Client code and cloud custody overview */}
-      <section className="py-16 md:py-22 px-4 md:px-12 bg-gradient-to-br from-ink via-ink to-night text-white relative overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-[0.06] pointer-events-none"
-          style={{
-            backgroundImage: 'radial-gradient(#adc6ff 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
-          }}
-        />
-        <div className="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-cobalt/20 blur-[120px] pointer-events-none" />
-        <div className="absolute -bottom-24 right-1/4 w-96 h-96 rounded-full bg-sage-deep/18 blur-[120px] pointer-events-none" />
+      <section className="py-16 md:py-22 px-4 md:px-12 bg-ink bg-grain text-white border-y border-line-dark relative overflow-hidden">
 
         <div className="max-w-[1280px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           {/* LEFT (6 cols): Interactive SVG Client Custody Diagram */}

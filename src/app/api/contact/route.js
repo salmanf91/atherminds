@@ -1,3 +1,5 @@
+import { COMPANY } from '@/data/company';
+
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
 const ipRequests = new Map();
@@ -114,14 +116,14 @@ export async function POST(request) {
 
     const apiKey = process.env.RESEND_API_KEY;
     const fromEmail = process.env.CONTACT_FROM_EMAIL || 'website@atherminds.com';
-    const toEmail = process.env.CONTACT_TO_EMAIL || 'sales@atherminds.com';
+    const toEmail = process.env.CONTACT_TO_EMAIL || COMPANY.email;
 
     if (!apiKey) {
       return Response.json(
         {
           ok: false,
           error:
-            'Email delivery is not configured yet on this server. Please try again shortly or email sales@atherminds.com.',
+            `Email delivery is not configured yet on this server. Please try again shortly or email ${COMPANY.email}.`,
         },
         { status: 503 }
       );

@@ -60,7 +60,7 @@ export default function ProcessExplainer({ serviceSlug = 'api-integration-automa
         </div>
 
         {/* Step explanation caption */}
-        <div className="p-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 text-xs sm:text-sm text-white/95 leading-relaxed font-medium relative z-10">
+        <div className="p-3.5 rounded-2xl bg-night/70 border border-line-dark text-xs sm:text-sm text-white/95 leading-relaxed font-medium relative z-10">
           {current.caption}
         </div>
       </div>

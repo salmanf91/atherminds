@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
+import { COMPANY } from '@/data/company';
 import Icon from '@/components/Icon';
 
 const PROCESS_STEPS = [
@@ -100,7 +101,7 @@ export default function ContactPageBody() {
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText('sales@atherminds.com');
+      await navigator.clipboard.writeText(COMPANY.email);
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 2200);
     } catch {
@@ -248,8 +249,6 @@ export default function ContactPageBody() {
             </linearGradient>
           </defs>
         </svg>
-        <div className="absolute -top-24 right-1/5 w-[440px] h-[440px] rounded-full bg-cobalt/[0.05] blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-0 left-1/6 w-[400px] h-[400px] rounded-full bg-sage/[0.06] blur-[120px] pointer-events-none" />
 
         <div className="max-w-[1280px] mx-auto relative z-10">
           {/* Header and direct email action */}
@@ -275,10 +274,10 @@ export default function ContactPageBody() {
                   Direct Email
                 </span>
                 <a
-                  href="mailto:sales@atherminds.com"
+                  href={`mailto:${COMPANY.email}`}
                   className="text-xl sm:text-2xl font-extrabold text-ink hover:text-cobalt-deep transition-colors tracking-tight"
                 >
-                  sales@atherminds.com
+                  {COMPANY.email}
                 </a>
               </div>
 
@@ -599,10 +598,7 @@ export default function ContactPageBody() {
       </section>
 
       {/* Engagement models section */}
-      <section className="py-20 md:py-26 px-4 md:px-12 bg-gradient-to-br from-night via-ink to-night text-white relative overflow-hidden">
-        {/* Soft Ambient Blurs */}
-        <div className="absolute -top-24 right-1/6 w-[440px] h-[440px] rounded-[9999px] bg-cobalt-soft/[0.14] blur-[120px] pointer-events-none" />
-        <div className="absolute -bottom-24 left-1/6 w-[440px] h-[440px] rounded-[9999px] bg-sage/[0.14] blur-[120px] pointer-events-none" />
+      <section className="py-20 md:py-26 px-4 md:px-12 bg-night bg-grain border-t border-line-dark text-white relative overflow-hidden">
 
         {/* Flowing Curved Background Ribbon */}
         <svg
@@ -641,7 +637,7 @@ export default function ContactPageBody() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/company"
-                className="px-5 py-2.5 rounded-[9999px] bg-white/10 hover:bg-white/20 text-xs font-bold text-white backdrop-blur-md transition-all"
+                className="px-5 py-2.5 rounded-[10px] border border-line-dark bg-ink/80 hover:bg-white/15 text-xs font-bold text-white transition-all"
               >
                 About Company
               </Link>
@@ -718,17 +714,9 @@ export default function ContactPageBody() {
             {/* Selected model details */}
             {(() => {
               const current = ENGAGEMENT_MODELS[activeModel] || ENGAGEMENT_MODELS[0];
-              const blobShape =
-                activeModel === 0
-                  ? 'rounded-[56%_44%_62%_38%/46%_54%_46%_54%]'
-                  : activeModel === 1
-                  ? 'rounded-[44%_56%_42%_58%/58%_42%_58%_42%]'
-                  : 'rounded-[60%_40%_50%_50%/42%_58%_42%_58%]';
               return (
                 <div className="lg:col-span-6 relative">
-                  <div
-                    className={`relative p-8 sm:p-12 bg-white/[0.06] backdrop-blur-2xl shadow-[0_30px_80px_-24px_rgba(0,0,0,0.55)] transition-all duration-700 ${blobShape}`}
-                  >
+                  <div className="relative p-8 sm:p-10 rounded-[16px] border border-line-dark bg-ink shadow-[var(--shadow-soft)]">
                     <div className="space-y-6">
                       <div className="flex items-center justify-between gap-4">
                         <div className="flex items-center gap-3">

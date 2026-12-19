@@ -96,9 +96,7 @@ export default function ServiceFaqAndCta({
   return (
     <>
       {/* Interactive FAQ section */}
-      <section className="py-16 md:py-22 px-4 md:px-12 bg-gradient-to-b from-paper via-mist to-paper relative overflow-hidden">
-        <div className="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-cobalt/10 blur-[100px] pointer-events-none" />
-        <div className="absolute bottom-0 right-1/5 w-96 h-96 rounded-full bg-sage/12 blur-[110px] pointer-events-none" />
+      <section className="py-16 md:py-22 px-4 md:px-12 bg-mist border-y border-line relative overflow-hidden">
 
         {/* Decorative SVG connector wave */}
         <svg
@@ -144,10 +142,10 @@ export default function ServiceFaqAndCta({
                   key={realIdx}
                   type="button"
                   onClick={() => jumpToQuestion(realIdx)}
-                  className={`text-left p-6 rounded-full transition-all duration-500 cursor-pointer flex items-center gap-4 backdrop-blur-xl focus:outline-none ${waveOffsetClass} ${
+                  className={`text-left p-6 rounded-[16px] border transition-all duration-300 cursor-pointer flex items-center gap-4 ${waveOffsetClass} ${
                     isSelected
-                      ? 'bg-gradient-to-r from-ink via-ink to-night text-white shadow-[0_24px_60px_-12px_rgba(3,113,214,0.45)] scale-[1.03]'
-                      : 'bg-white/80 hover:bg-white text-ink shadow-[0_12px_40px_-12px_rgba(0,0,0,0.08)] hover:-translate-y-1'
+                      ? 'bg-ink border-line-dark text-white shadow-[var(--shadow-elevated)]'
+                      : 'bg-white border-line hover:border-cobalt/35 text-ink shadow-[var(--shadow-soft)] hover:-translate-y-0.5'
                   }`}
                 >
                   <span
@@ -181,7 +179,7 @@ export default function ServiceFaqAndCta({
           {/* Question pagination dots */}
           {allFaqs.length > 3 && (
             <div className="flex items-center justify-center pt-1">
-              <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-md shadow-xs">
+              <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-line shadow-xs">
                 {allFaqs.map((_, idx) => (
                   <button
                     key={idx}
@@ -204,16 +202,8 @@ export default function ServiceFaqAndCta({
       {/* Bottom CTA section */}
       <section
         id="final-cta"
-        className="py-16 md:py-20 px-4 md:px-12 bg-night text-white relative overflow-hidden"
+        className="py-16 md:py-20 px-4 md:px-12 bg-night bg-grain text-white relative overflow-hidden"
       >
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[360px] bg-sage/12 rounded-full blur-[120px] pointer-events-none" />
-        <div
-          className="absolute inset-0 opacity-[0.06] pointer-events-none"
-          style={{
-            backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)',
-            backgroundSize: '24px 24px',
-          }}
-        />
 
         <div className="max-w-3xl mx-auto relative z-10 text-center space-y-6">
           <div className="space-y-2">

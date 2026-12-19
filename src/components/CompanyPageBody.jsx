@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { servicesList } from '@/data/servicesData';
+import { COMPANY } from '@/data/company';
 import Icon from '@/components/Icon';
 
 const COMPANY_PILLARS = [
@@ -204,9 +205,6 @@ export default function CompanyPageBody() {
           </defs>
         </svg>
 
-        <div className="absolute -top-24 right-1/5 w-[440px] h-[440px] rounded-[9999px] bg-cobalt/[0.05] blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-0 left-1/6 w-[420px] h-[420px] rounded-[9999px] bg-sage/[0.06] blur-[120px] pointer-events-none" />
-
         <div className="max-w-[1280px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Company narrative and metrics */}
           <div className="lg:col-span-7 space-y-9">
@@ -230,21 +228,21 @@ export default function CompanyPageBody() {
 
             {/* Key capability metrics */}
             <div className="flex flex-wrap items-center gap-4 pt-1">
-              <div className="px-5 py-3.5 rounded-[9999px] bg-white/85 backdrop-blur-md shadow-[0_12px_32px_-12px_rgba(15,27,51,0.12)] flex items-center gap-3">
+              <div className="px-5 py-3.5 rounded-[12px] bg-white border border-line shadow-[var(--shadow-soft)] flex items-center gap-3">
                 <span className="text-xl sm:text-2xl font-black text-cobalt">150+</span>
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600">
                   Enterprise Clients
                 </span>
               </div>
 
-              <div className="px-5 py-3.5 rounded-[9999px] bg-white/85 backdrop-blur-md shadow-[0_12px_32px_-12px_rgba(15,27,51,0.12)] flex items-center gap-3">
+              <div className="px-5 py-3.5 rounded-[12px] bg-white border border-line shadow-[var(--shadow-soft)] flex items-center gap-3">
                 <span className="text-xl sm:text-2xl font-black text-sage-deep">99.99%</span>
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600">
                   Uptime Standard
                 </span>
               </div>
 
-              <div className="px-5 py-3.5 rounded-[9999px] bg-white/85 backdrop-blur-md shadow-[0_12px_32px_-12px_rgba(15,27,51,0.12)] flex items-center gap-3">
+              <div className="px-5 py-3.5 rounded-[12px] bg-white border border-line shadow-[var(--shadow-soft)] flex items-center gap-3">
                 <span className="text-xl sm:text-2xl font-black text-sage-deep">100%</span>
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600">
                   IP Ownership
@@ -344,7 +342,7 @@ export default function CompanyPageBody() {
 
             <Link
               href="/methodology"
-              className="self-start px-5 py-2.5 rounded-[9999px] bg-white/15 hover:bg-sage-soft text-white hover:text-night text-xs font-bold backdrop-blur-md transition-all"
+              className="self-start px-5 py-2.5 rounded-[10px] border border-line-dark bg-white/10 hover:bg-sage-soft text-white hover:text-night text-xs font-bold transition-all"
             >
               See Our 4-Stage Methodology →
             </Link>
@@ -357,7 +355,7 @@ export default function CompanyPageBody() {
                 className={`space-y-5 transition-transform duration-300 ${item.tilt} ${item.offset}`}
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="px-3.5 py-1 rounded-[9999px] bg-white/12 text-[11px] font-mono font-bold uppercase tracking-wider text-sage-soft backdrop-blur-md">
+                  <span className="px-3.5 py-1 rounded-full border border-line-dark bg-night/70 text-[11px] font-mono font-bold uppercase tracking-wider text-sage-soft">
                     {item.topic}
                   </span>
                 </div>
@@ -365,7 +363,7 @@ export default function CompanyPageBody() {
                 <ContrastArcSvg id={item.id} />
 
                 <div className="space-y-3">
-                  <div className="px-5 py-3.5 rounded-[9999px] bg-white/10 backdrop-blur-sm text-xs sm:text-sm text-slate-200 flex items-center gap-2.5">
+                  <div className="px-5 py-3.5 rounded-[12px] border border-line-dark bg-night/60 text-xs sm:text-sm text-slate-200 flex items-center gap-2.5">
                     <span className="text-amber-300 font-bold shrink-0">✕</span>
                     <span>{item.typical}</span>
                   </div>
@@ -382,9 +380,7 @@ export default function CompanyPageBody() {
       </section>
 
       {/* Security and reliability guarantees */}
-      <section className="py-18 md:py-24 px-4 md:px-12 bg-gradient-to-br from-mist via-paper to-mist relative overflow-hidden">
-        <div className="absolute -top-20 left-1/4 w-[400px] h-[400px] rounded-[9999px] bg-cobalt/[0.1] blur-[110px] pointer-events-none" />
-        <div className="absolute -bottom-24 right-1/5 w-[420px] h-[420px] rounded-[9999px] bg-sage/[0.12] blur-[110px] pointer-events-none" />
+      <section className="py-18 md:py-24 px-4 md:px-12 bg-mist border-y border-line relative overflow-hidden">
 
         <div className="max-w-[1280px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Reliability metric highlights */}
@@ -475,10 +471,8 @@ export default function CompanyPageBody() {
       {/* Global delivery and expertise links */}
       <section
         id="final-cta"
-        className="py-18 md:py-24 px-4 md:px-12 bg-gradient-to-br from-night via-ink to-night text-white relative overflow-hidden"
+        className="py-18 md:py-24 px-4 md:px-12 bg-night bg-grain text-white relative overflow-hidden"
       >
-        <div className="absolute -top-24 -left-16 w-[440px] h-[440px] rounded-[9999px] bg-sage/16 blur-[120px] pointer-events-none" />
-        <div className="absolute -bottom-24 right-0 w-[440px] h-[440px] rounded-[9999px] bg-cobalt-soft/16 blur-[120px] pointer-events-none" />
 
         <div className="max-w-[1280px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left: Global Footprint & Core Expertise Pills */}
@@ -501,7 +495,7 @@ export default function CompanyPageBody() {
                 <Link
                   key={srv.slug}
                   href={`/services/${srv.slug}`}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-[9999px] bg-white/10 hover:bg-sage-soft text-xs font-bold text-white hover:text-night backdrop-blur-md transition-all"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-[10px] border border-line-dark bg-ink/80 hover:bg-sage-soft text-xs font-bold text-white hover:text-night transition-all"
                 >
                   <Icon name={srv.icon} className="text-sm" />
                   <span>{srv.name}</span>
@@ -512,7 +506,7 @@ export default function CompanyPageBody() {
 
           {/* Project CTA card */}
           <div className="lg:col-span-5">
-            <div className="p-8 sm:p-11 rounded-[54%_46%_58%_42%/44%_56%_44%_56%] bg-white/[0.08] backdrop-blur-xl shadow-[0_30px_80px_-24px_rgba(0,0,0,0.45)] space-y-6">
+            <div className="p-8 sm:p-10 rounded-[16px] border border-line-dark bg-ink shadow-[var(--shadow-soft)] space-y-6">
               <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-sage-soft block">
                 Ready to Start?
               </span>
@@ -522,10 +516,10 @@ export default function CompanyPageBody() {
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                 Share your workflow challenge or product goal—or write directly to{' '}
                 <a
-                  href="mailto:sales@atherminds.com"
+                  href={`mailto:${COMPANY.email}`}
                   className="font-bold text-sage-soft underline underline-offset-4 hover:text-white transition-colors"
                 >
-                  sales@atherminds.com
+                  {COMPANY.email}
                 </a>
                 .
               </p>

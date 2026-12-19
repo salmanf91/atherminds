@@ -1,6 +1,7 @@
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ServiceBanner from '@/components/ServiceBanner';
+import { COMPANY } from '@/data/company';
 
 export const metadata = {
   title: 'Privacy Policy | Atherminds',
@@ -64,7 +65,7 @@ export default function PrivacyPolicyPage() {
                 {/* TODO(owner): Confirm retention timeframe and contact email */}
                 Enquiry emails are delivered to our engineering inbox and retained only as long as
                 needed for project communication or active client engagements. To request deletion
-                or correction of your contact records, email sales@atherminds.com.
+                or correction of your contact records, email {COMPANY.email}.
               </p>
             </div>
 

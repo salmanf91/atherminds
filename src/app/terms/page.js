@@ -1,6 +1,7 @@
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ServiceBanner from '@/components/ServiceBanner';
+import { COMPANY } from '@/data/company';
 
 export const metadata = {
   title: 'Terms of Service | Atherminds',
@@ -70,7 +71,7 @@ export default function TermsPage() {
             <div className="space-y-3">
               <h2 className="type-h2 text-ink">4. Contact</h2>
               <p className="type-body">
-                Questions regarding these terms can be sent to sales@atherminds.com.
+                Questions regarding these terms can be sent to {COMPANY.email}.
               </p>
             </div>
           </div>

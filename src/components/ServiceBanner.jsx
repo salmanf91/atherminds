@@ -98,7 +98,7 @@ export default function ServiceBanner({
 
   return (
     <section className={`py-10 md:py-13 px-4 md:px-12 relative overflow-hidden ${t.sectionBg}`}>
-      {/* Background grid and subtle glow overlays */}
+      {/* Background grid overlay */}
       <div
         className="absolute inset-0 opacity-25 pointer-events-none"
         style={{
@@ -106,8 +106,6 @@ export default function ServiceBanner({
           backgroundSize: '36px 36px',
         }}
       />
-      <div className={`absolute -top-24 -left-16 w-80 h-80 rounded-full blur-[90px] pointer-events-none ${t.glowPrimary}`} />
-      <div className={`absolute -bottom-24 right-10 w-80 h-80 rounded-full blur-[90px] pointer-events-none ${t.glowSecondary}`} />
 
       <div className="max-w-[1280px] mx-auto relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         {/* Breadcrumb, page heading, and subtitle */}
@@ -169,7 +167,7 @@ export default function ServiceBanner({
                 <circle cx="74" cy="40" r="3.5" fill={t.radarDot} />
               </svg>
               <div
-                className={`absolute w-7 h-7 rounded-lg border shadow-xs flex items-center justify-center backdrop-blur-md ${t.radarIconWrap}`}
+                className={`absolute w-7 h-7 rounded-lg border shadow-xs flex items-center justify-center ${t.radarIconWrap}`}
               >
                 <Icon name={icon} className={`text-base ${t.radarIcon}`} />
               </div>
