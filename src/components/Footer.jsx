@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { servicesList } from '@/data/servicesData';
 import { COMPANY, getWhatsAppHref } from '@/data/company';
-import { SparkDivider, SparkMark } from '@/components/SparkMotif';
+import { SparkDivider } from '@/components/SparkMotif';
+import Logo from '@/components/Logo';
 import MobileActionBar from '@/components/MobileActionBar';
 
 /**
@@ -17,13 +18,9 @@ export default function Footer() {
       <div className="container-page px-5 sm:px-6 md:px-12 py-14 space-y-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           {/* Brand wordmark and summary */}
-          {/* TODO(owner): provide white/light SVG wordmark variant for dark footer background */}
           <div className="md:col-span-5 space-y-4">
-            <Link href="/" className="inline-flex items-center gap-2.5">
-              <SparkMark className="w-6 h-6 shrink-0" />
-              <span className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                {COMPANY.name}
-              </span>
+            <Link href="/" className="inline-flex items-center" aria-label="Atherminds home">
+              <Logo surface="dark" className="h-8 sm:h-9 w-auto" />
             </Link>
 
             <p className="text-sm text-ink-muted max-w-sm leading-relaxed">

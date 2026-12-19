@@ -16,7 +16,7 @@ export default function NotFound() {
 
       <main
         id="main-content"
-        className="flex-1 flex items-center justify-center section-pad bg-ink bg-grain text-white"
+        className="flex-1 flex items-center justify-center section-pad pt-28 md:pt-32 bg-ink bg-grain text-white"
       >
         <div className="max-w-xl mx-auto text-center space-y-6">
           <div className="inline-flex items-center gap-2 type-mono-label text-sage-soft px-3 py-1.5 rounded-full border border-line-dark bg-night/70">

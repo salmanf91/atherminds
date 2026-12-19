@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { ImageResponse } from 'next/og';
 import { COMPANY } from '@/data/company';
 
@@ -9,6 +11,9 @@ export const size = {
 export const contentType = 'image/png';
 
 export default function OpenGraphImage() {
+  const logoPath = path.join(process.cwd(), 'public', 'logo-on-dark.png');
+  const logoBase64 = `data:image/png;base64,${fs.readFileSync(logoPath).toString('base64')}`;
+
   return new ImageResponse(
     (
       <div
@@ -25,7 +30,7 @@ export default function OpenGraphImage() {
           fontFamily: 'system-ui, -apple-system, sans-serif',
         }}
       >
-        {/* Top brand bar */}
+        {/* Top brand bar using supplied dark-surface logo */}
         <div
           style={{
             display: 'flex',
@@ -34,31 +39,14 @@ export default function OpenGraphImage() {
             width: '100%',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
-              <defs>
-                <linearGradient id="ogSpark" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#2F6BCB" />
-                  <stop offset="52%" stopColor="#4AA3BA" />
-                  <stop offset="100%" stopColor="#4EA775" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"
-                fill="url(#ogSpark)"
-              />
-            </svg>
-            <span
-              style={{
-                fontSize: 34,
-                fontWeight: 700,
-                color: '#F7F9FB',
-                letterSpacing: '-0.02em',
-              }}
-            >
-              {COMPANY.name}
-            </span>
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={logoBase64}
+            alt="Atherminds"
+            width={280}
+            height={59}
+            style={{ objectFit: 'contain' }}
+          />
 
           <span
             style={{
@@ -77,7 +65,7 @@ export default function OpenGraphImage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 22, maxWidth: 960 }}>
           <div
             style={{
-              fontSize: 60,
+              fontSize: 58,
               fontWeight: 800,
               lineHeight: 1.08,
               letterSpacing: '-0.03em',
@@ -86,8 +74,8 @@ export default function OpenGraphImage() {
               flexDirection: 'column',
             }}
           >
-            <span>Custom Software &amp; ERP</span>
-            <span style={{ color: '#7DB0FF' }}>Built Around Your Team.</span>
+            <span>Software built around</span>
+            <span style={{ color: '#7DB0FF' }}>how your business works.</span>
           </div>
 
           <div
@@ -105,11 +93,11 @@ export default function OpenGraphImage() {
               fontSize: 24,
               color: '#CBD5E1',
               lineHeight: 1.45,
-              maxWidth: 860,
+              maxWidth: 880,
             }}
           >
-            ERPNext implementation, Tally sync, web &amp; mobile apps, and cloud automation—100%
-            client-owned.
+            Custom software, ERPNext, Tally sync, web &amp; mobile apps, cloud, and API
+            automation—owned by you.
           </span>
         </div>
 
@@ -125,7 +113,7 @@ export default function OpenGraphImage() {
             color: '#CBD5E1',
           }}
         >
-          <span>{COMPANY.displayLocation}</span>
+          <span>100% Source Code Owned · Weekly Demos</span>
           <span style={{ color: '#8CE0AE', fontWeight: 600 }}>atherminds.com</span>
         </div>
       </div>

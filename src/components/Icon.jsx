@@ -186,6 +186,7 @@ const ICON_MAP = {
   hub: Network,
   install_mobile: Download,
   inventory: Box,
+  inventory_2: Box,
   language: Globe,
   layers: Layers,
   lightbulb: Lightbulb,
