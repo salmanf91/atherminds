@@ -59,6 +59,9 @@ export const servicesList = [
         title: 'Outgrowing Spreadsheets & Manual Workarounds',
         description:
           'When critical pricing, scheduling, or inventory logic lives across dozens of manual spreadsheets, human error and approval delays slow your operations down.',
+        // TODO(owner): confirm wording
+        solution:
+          'We replace scattered sheets with purpose-built operations portals, role-based dashboards, and clear approval workflows tailored to your exact business rules.',
       },
       {
         icon: 'link_off',
@@ -66,6 +69,9 @@ export const servicesList = [
         title: 'Disconnected ERP, CRM & Departmental Silos',
         description:
           'Off-the-shelf tools rarely talk cleanly to on-premise accounting, warehouse scanners, or industry compliance workflows—forcing staff into repetitive double entry.',
+        // TODO(owner): confirm wording
+        solution:
+          'We build two-way sync bridges linking accounting tools, ERP systems, and SQL databases with modern web interfaces so stock and ledgers stay aligned.',
       },
       {
         icon: 'speed',
@@ -73,6 +79,9 @@ export const servicesList = [
         title: 'Slow, Unmaintainable Legacy Applications',
         description:
           'Aging desktop or monolithic portals struggle under multi-branch traffic, lack mobile responsiveness, and block new digital customer experiences.',
+        // TODO(owner): confirm wording
+        solution:
+          'We migrate outdated desktop apps, older monoliths, and slow portals onto clean, mobile-friendly Next.js frontends and maintainable services without losing data.',
       },
       {
         icon: 'lock_open',
@@ -80,6 +89,9 @@ export const servicesList = [
         title: 'Per-Seat SaaS Lock-In & Rigid Workflows',
         description:
           'Generic SaaS subscriptions force your business operations to bend around someone else’s roadmap while recurring user fees multiply as your team grows.',
+        // TODO(owner): confirm wording
+        solution:
+          'You own the source code and deploy inside your own cloud account—adapting workflows around your team with no recurring per-seat license rent.',
       },
     ],
     deliverablesHeader: {
@@ -129,7 +141,7 @@ export const servicesList = [
         badge: 'High Availability',
         title: 'Event-Driven Microservices & Scale',
         description:
-          'Decoupled service topologies designed with automated failover, message queues, and sub-50ms caching so peak operational traffic never stalls your business.',
+          'Decoupled service topologies designed with automated failover, message queues, and fast response caching so peak operational traffic stays responsive.',
       },
     ],
     industryOutcomes: [
