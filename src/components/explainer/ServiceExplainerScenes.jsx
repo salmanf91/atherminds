@@ -1,9 +1,9 @@
 'use client';
 
 /**
- * Shared expressive ZooZoo mascot character for the 4-step animated explainers.
+ * Shared animated character illustration for the 4-step service explainers.
  */
-function ZooZooMascot({ mood = 'happy', cx = 160, cy = 128, scale = 1, className = 'zoozoo-bounce' }) {
+function ProcessCharacter({ mood = 'happy', cx = 160, cy = 128, scale = 1, className = 'explainer-bounce' }) {
   const tx = cx - 160 * scale;
   const ty = cy - 126 * scale;
 
@@ -76,7 +76,7 @@ function ApiAutomationScene({ stepIdx, bubble }) {
         <text x="236" y="135" fill="#94a3b8" fontSize="8">Billing / Apps</text>
         <path d="M98 121 L122 121 M198 121 L222 121" stroke="#f87171" strokeWidth="2.5" strokeDasharray="4 4" />
         <SpeechBubble text={bubble} x={178} width={114} pointerX={192} />
-        <ZooZooMascot mood="puzzled" />
+        <ProcessCharacter mood="puzzled" />
       </svg>
     );
   }
@@ -90,7 +90,7 @@ function ApiAutomationScene({ stepIdx, bubble }) {
         <text x="255" y="125" fill="#ffffff" fontSize="10" fontWeight="bold">APP B</text>
         <path d="M82 122 L236 122" stroke="#9df5ba" strokeWidth="3.5" strokeDasharray="6 4" className="energy-line" />
         <SpeechBubble text={bubble} x={182} width={104} pointerX={194} />
-        <ZooZooMascot mood="happy" />
+        <ProcessCharacter mood="happy" />
         <rect x="136" y="114" width="48" height="20" rx="10" fill="#13AA70" />
         <text x="160" y="128" textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="bold">API</text>
       </svg>
@@ -110,7 +110,7 @@ function ApiAutomationScene({ stepIdx, bubble }) {
         <text x="214" y="121" fill="#13AA70" fontSize="10" fontWeight="bold">Saved Auto ✓</text>
         <path d="M128 112 L192 112" stroke="#9df5ba" strokeWidth="3.5" strokeDasharray="6 4" className="energy-line" />
         <SpeechBubble text={bubble} x={174} width={118} pointerX={186} />
-        <ZooZooMascot mood="happy" cy={138} scale={0.82} className="zoozoo-rush" />
+        <ProcessCharacter mood="happy" cy={138} scale={0.82} className="explainer-rush" />
       </svg>
     );
   }
@@ -126,7 +126,7 @@ function ApiAutomationScene({ stepIdx, bubble }) {
       <path d="M94 92 L226 92" stroke="#9df5ba" strokeWidth="3" strokeDasharray="5 4" className="energy-line" />
       <path d="M226 112 L94 112" stroke="#ffffff" strokeWidth="3" strokeDasharray="5 4" className="energy-line" />
       <SpeechBubble text={bubble} x={176} width={120} pointerX={186} />
-      <ZooZooMascot mood="cheer" cy={136} scale={0.88} />
+      <ProcessCharacter mood="cheer" cy={136} scale={0.88} />
     </svg>
   );
 }
@@ -144,7 +144,7 @@ function CustomSoftwareScene({ stepIdx, bubble }) {
         <text x="242" y="102" fill="#fde68a" fontSize="9" fontWeight="bold">Register</text>
         <text x="242" y="116" fill="#94a3b8" fontSize="8">Re-typing...</text>
         <SpeechBubble text={bubble} x={166} width={132} pointerX={184} />
-        <ZooZooMascot mood="puzzled" />
+        <ProcessCharacter mood="puzzled" />
       </svg>
     );
   }
@@ -161,7 +161,7 @@ function CustomSoftwareScene({ stepIdx, bubble }) {
         <rect x="194" y="128" width="90" height="14" rx="4" fill="#0f172a" />
         <text x="202" y="138" fill="#9df5ba" fontSize="8" fontWeight="bold">3. Stock Live</text>
         <SpeechBubble text={bubble} x={156} width={128} pointerX={172} />
-        <ZooZooMascot mood="happy" cx={96} cy={130} scale={0.92} />
+        <ProcessCharacter mood="happy" cx={96} cy={130} scale={0.92} />
       </svg>
     );
   }
@@ -177,7 +177,7 @@ function CustomSoftwareScene({ stepIdx, bubble }) {
         <text x="264" y="108" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="bold">ACCOUNTS</text>
         <path d="M96 78 L142 108 M96 124 L142 114 M224 104 L178 112" stroke="#9df5ba" strokeWidth="2.5" strokeDasharray="4 4" className="energy-line" />
         <SpeechBubble text={bubble} x={168} width={132} pointerX={184} />
-        <ZooZooMascot mood="cheer" cy={136} scale={0.86} />
+        <ProcessCharacter mood="cheer" cy={136} scale={0.86} />
       </svg>
     );
   }
@@ -188,7 +188,7 @@ function CustomSoftwareScene({ stepIdx, bubble }) {
       <text x="242" y="105" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="bold">100% YOURS</text>
       <text x="242" y="125" textAnchor="middle" fill="#00210f" fontSize="9.5" fontWeight="bold">Zero Monthly Fee ✓</text>
       <SpeechBubble text={bubble} x={164} width={126} pointerX={176} />
-      <ZooZooMascot mood="cheer" cx={102} cy={130} scale={0.95} />
+      <ProcessCharacter mood="cheer" cx={102} cy={130} scale={0.95} />
     </svg>
   );
 }
@@ -202,7 +202,7 @@ function WebAppsScene({ stepIdx, bubble }) {
         <text x="74" y="98" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="bold">STATIC PAGE</text>
         <text x="74" y="118" textAnchor="middle" fill="#fde68a" fontSize="8.5">Call Office to Book...</text>
         <SpeechBubble text={bubble} x={164} width={138} pointerX={182} />
-        <ZooZooMascot mood="puzzled" cx={216} cy={132} scale={0.9} />
+        <ProcessCharacter mood="puzzled" cx={216} cy={132} scale={0.9} />
       </svg>
     );
   }
@@ -217,7 +217,7 @@ function WebAppsScene({ stepIdx, bubble }) {
         <rect x="194" y="114" width="90" height="16" rx="4" fill="#13AA70" />
         <text x="204" y="125" fill="#ffffff" fontSize="8" fontWeight="bold">Track &amp; Pay ✓</text>
         <SpeechBubble text={bubble} x={156} width={114} pointerX={168} />
-        <ZooZooMascot mood="cheer" cx={96} cy={132} scale={0.9} />
+        <ProcessCharacter mood="cheer" cx={96} cy={132} scale={0.9} />
       </svg>
     );
   }
@@ -231,7 +231,7 @@ function WebAppsScene({ stepIdx, bubble }) {
         <text x="190" y="120" fill="#475569" fontSize="8.5">Instant Calculators &amp; Tools</text>
         <rect x="190" y="127" width="82" height="8" rx="4" fill="#e2e8f0" />
         <SpeechBubble text={bubble} x={156} width={136} pointerX={170} />
-        <ZooZooMascot mood="cheer" cx={98} cy={132} scale={0.92} className="zoozoo-rush" />
+        <ProcessCharacter mood="cheer" cx={98} cy={132} scale={0.92} className="explainer-rush" />
       </svg>
     );
   }
@@ -245,7 +245,7 @@ function WebAppsScene({ stepIdx, bubble }) {
       <text x="260" y="118" textAnchor="middle" fill="#00210f" fontSize="8" fontWeight="bold">No Install Needed</text>
       <path d="M104 107 L214 107" stroke="#9df5ba" strokeWidth="3.5" strokeDasharray="5 4" className="energy-line" />
       <SpeechBubble text={bubble} x={170} width={124} pointerX={182} />
-      <ZooZooMascot mood="cheer" cy={136} scale={0.86} />
+      <ProcessCharacter mood="cheer" cy={136} scale={0.86} />
     </svg>
   );
 }
@@ -259,7 +259,7 @@ function MobileAppScene({ stepIdx, bubble }) {
         <text x="61" y="102" textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="bold">OFFICE PC</text>
         <text x="61" y="118" textAnchor="middle" fill="#fbbf24" fontSize="8">Far Away!</text>
         <SpeechBubble text={bubble} x={160} width={136} pointerX={176} />
-        <ZooZooMascot mood="puzzled" cx={210} cy={132} scale={0.9} />
+        <ProcessCharacter mood="puzzled" cx={210} cy={132} scale={0.9} />
       </svg>
     );
   }
@@ -273,7 +273,7 @@ function MobileAppScene({ stepIdx, bubble }) {
         <text x="270" y="114" textAnchor="middle" fill="#9df5ba" fontSize="9.5" fontWeight="bold">Android</text>
         <path d="M84 112 L236 112" stroke="#9df5ba" strokeWidth="3" strokeDasharray="5 4" className="energy-line" />
         <SpeechBubble text={bubble} x={172} width={120} pointerX={184} />
-        <ZooZooMascot mood="happy" cy={136} scale={0.86} />
+        <ProcessCharacter mood="happy" cy={136} scale={0.86} />
       </svg>
     );
   }
@@ -286,7 +286,7 @@ function MobileAppScene({ stepIdx, bubble }) {
         <rect x="206" y="96" width="68" height="36" rx="8" fill="#13AA70" />
         <text x="240" y="118" textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="bold">Saved Safe ✓</text>
         <SpeechBubble text={bubble} x={156} width={140} pointerX={170} />
-        <ZooZooMascot mood="happy" cx={96} cy={132} scale={0.92} />
+        <ProcessCharacter mood="happy" cx={96} cy={132} scale={0.92} />
       </svg>
     );
   }
@@ -298,7 +298,7 @@ function MobileAppScene({ stepIdx, bubble }) {
       <rect x="184" y="110" width="114" height="32" rx="10" fill="#13AA70" />
       <text x="241" y="130" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="bold">Google Play ✓</text>
       <SpeechBubble text={bubble} x={162} width={126} pointerX={174} />
-      <ZooZooMascot mood="cheer" cx={98} cy={132} scale={0.92} />
+      <ProcessCharacter mood="cheer" cx={98} cy={132} scale={0.92} />
     </svg>
   );
 }
@@ -311,7 +311,7 @@ function ProductEngineeringScene({ stepIdx, bubble }) {
         <circle cx="66" cy="96" r="24" fill="#fbbf24" opacity="0.22" stroke="#fbbf24" strokeWidth="2" />
         <text x="66" y="102" textAnchor="middle" fill="#fde68a" fontSize="14" fontWeight="bold">IDEA</text>
         <SpeechBubble text={bubble} x={162} width={136} pointerX={178} />
-        <ZooZooMascot mood="puzzled" cx={206} cy={132} scale={0.9} />
+        <ProcessCharacter mood="puzzled" cx={206} cy={132} scale={0.9} />
       </svg>
     );
   }
@@ -326,7 +326,7 @@ function ProductEngineeringScene({ stepIdx, bubble }) {
         <rect x="196" y="118" width="86" height="16" rx="4" fill="#13AA70" />
         <text x="206" y="129" fill="#ffffff" fontSize="8" fontWeight="bold">2. Dashboard ✓</text>
         <SpeechBubble text={bubble} x={166} width={118} pointerX={178} />
-        <ZooZooMascot mood="happy" cx={98} cy={132} scale={0.92} />
+        <ProcessCharacter mood="happy" cx={98} cy={132} scale={0.92} />
       </svg>
     );
   }
@@ -338,7 +338,7 @@ function ProductEngineeringScene({ stepIdx, bubble }) {
         <text x="241" y="104" textAnchor="middle" fill="#ffffff" fontSize="14" fontWeight="bold">V1 LIVE!</text>
         <text x="241" y="124" textAnchor="middle" fill="#00210f" fontSize="9.5" fontWeight="bold">Ready for Buyers ✓</text>
         <SpeechBubble text={bubble} x={166} width={118} pointerX={178} />
-        <ZooZooMascot mood="cheer" cx={98} cy={132} scale={0.92} className="zoozoo-rush" />
+        <ProcessCharacter mood="cheer" cx={98} cy={132} scale={0.92} className="explainer-rush" />
       </svg>
     );
   }
@@ -350,7 +350,7 @@ function ProductEngineeringScene({ stepIdx, bubble }) {
       <rect x="244" y="82" width="22" height="70" rx="4" fill="#13AA70" />
       <rect x="274" y="62" width="22" height="90" rx="4" fill="#9df5ba" />
       <SpeechBubble text={bubble} x={164} width={126} pointerX={176} />
-      <ZooZooMascot mood="cheer" cx={96} cy={132} scale={0.92} />
+      <ProcessCharacter mood="cheer" cx={96} cy={132} scale={0.92} />
     </svg>
   );
 }
@@ -364,7 +364,7 @@ function CloudSolutionsScene({ stepIdx, bubble }) {
         <text x="60" y="104" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="bold">1 SERVER</text>
         <text x="60" y="122" textAnchor="middle" fill="#fca5a5" fontSize="9" fontWeight="bold">100% FULL!</text>
         <SpeechBubble text={bubble} x={166} width={132} pointerX={180} />
-        <ZooZooMascot mood="puzzled" cx={212} cy={132} scale={0.9} />
+        <ProcessCharacter mood="puzzled" cx={212} cy={132} scale={0.9} />
       </svg>
     );
   }
@@ -381,7 +381,7 @@ function CloudSolutionsScene({ stepIdx, bubble }) {
           </g>
         ))}
         <SpeechBubble text={bubble} x={162} width={126} pointerX={174} />
-        <ZooZooMascot mood="cheer" cx={98} cy={132} scale={0.92} />
+        <ProcessCharacter mood="cheer" cx={98} cy={132} scale={0.92} />
       </svg>
     );
   }
@@ -394,7 +394,7 @@ function CloudSolutionsScene({ stepIdx, bubble }) {
         <rect x="190" y="108" width="108" height="24" rx="6" fill="#1e3a5f" stroke="#475569" strokeWidth="1.5" />
         <text x="244" y="124" textAnchor="middle" fill="#94a3b8" fontSize="8.5">IDLE SERVERS SLEEP</text>
         <SpeechBubble text={bubble} x={162} width={120} pointerX={174} />
-        <ZooZooMascot mood="happy" cx={98} cy={132} scale={0.92} />
+        <ProcessCharacter mood="happy" cx={98} cy={132} scale={0.92} />
       </svg>
     );
   }
@@ -405,7 +405,7 @@ function CloudSolutionsScene({ stepIdx, bubble }) {
       <text x="243" y="100" textAnchor="middle" fill="#9df5ba" fontSize="12" fontWeight="bold">LOCKED SAFE</text>
       <text x="243" y="122" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="bold">Daily Backup ✓</text>
       <SpeechBubble text={bubble} x={162} width={124} pointerX={174} />
-      <ZooZooMascot mood="cheer" cx={98} cy={132} scale={0.92} />
+      <ProcessCharacter mood="cheer" cx={98} cy={132} scale={0.92} />
     </svg>
   );
 }
@@ -422,7 +422,7 @@ function ErpNextScene({ stepIdx, bubble }) {
         <text x="262" y="114" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="bold">BILLS</text>
         <text x="262" y="130" textAnchor="middle" fill="#f87171" fontSize="8">Mismatched!</text>
         <SpeechBubble text={bubble} x={172} width={120} pointerX={186} />
-        <ZooZooMascot mood="puzzled" />
+        <ProcessCharacter mood="puzzled" />
       </svg>
     );
   }
@@ -437,7 +437,7 @@ function ErpNextScene({ stepIdx, bubble }) {
         <rect x="198" y="122" width="86" height="14" rx="4" fill="#0371D6" />
         <text x="241" y="132" textAnchor="middle" fill="#ffffff" fontSize="8" fontWeight="bold">GST &amp; ACCOUNTS</text>
         <SpeechBubble text={bubble} x={162} width={118} pointerX={174} />
-        <ZooZooMascot mood="happy" cx={98} cy={132} scale={0.92} />
+        <ProcessCharacter mood="happy" cx={98} cy={132} scale={0.92} />
       </svg>
     );
   }
@@ -450,7 +450,7 @@ function ErpNextScene({ stepIdx, bubble }) {
         <rect x="188" y="110" width="108" height="28" rx="8" fill="#13AA70" />
         <text x="242" y="128" textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="bold">WEB &amp; CRM SYNC ✓</text>
         <SpeechBubble text={bubble} x={162} width={118} pointerX={174} />
-        <ZooZooMascot mood="cheer" cx={98} cy={132} scale={0.92} />
+        <ProcessCharacter mood="cheer" cx={98} cy={132} scale={0.92} />
       </svg>
     );
   }
@@ -461,7 +461,7 @@ function ErpNextScene({ stepIdx, bubble }) {
       <text x="242" y="98" textAnchor="middle" fill="#9df5ba" fontSize="12" fontWeight="bold">₹0 SEAT RENT</text>
       <text x="242" y="120" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="bold">Unlimited Staff ✓</text>
       <SpeechBubble text={bubble} x={162} width={118} pointerX={174} />
-      <ZooZooMascot mood="cheer" cx={98} cy={132} scale={0.92} />
+      <ProcessCharacter mood="cheer" cx={98} cy={132} scale={0.92} />
     </svg>
   );
 }

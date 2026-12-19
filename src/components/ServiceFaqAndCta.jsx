@@ -4,10 +4,9 @@ import { useState } from 'react';
 import Link from 'next/link';
 
 /**
- * Approved Organic Kinetic Wave FAQ (3-capsule sliding wave supporting any # of FAQs)
- * paired with a distinct Deep Slate-Ink (#131b2e) bottom CTA section.
+ * Interactive FAQ selector paired with the bottom email CTA band on service pages.
  */
-export default function ServiceWaveFaqAndCta({
+export default function ServiceFaqAndCta({
   faqHeading = 'Clear Answers Before We Start',
   serviceName,
   ctaHeading,
@@ -48,13 +47,12 @@ export default function ServiceWaveFaqAndCta({
 
   return (
     <>
-      {/* SECTION A: ORGANIC KINETIC WAVE FAQ */}
+      {/* Interactive FAQ section */}
       <section className="py-16 md:py-22 px-4 md:px-12 bg-gradient-to-b from-[#f7f9fb] via-[#eef6ff] to-[#f4f8fc] relative overflow-hidden">
-        {/* Organic Floating Ambient Blobs */}
         <div className="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-[#0371D6]/10 blur-[100px] pointer-events-none" />
         <div className="absolute bottom-0 right-1/5 w-96 h-96 rounded-full bg-[#13AA70]/12 blur-[110px] pointer-events-none" />
 
-        {/* Flowing Curved SVG Energy Wave Background */}
+        {/* Decorative SVG connector wave */}
         <svg
           className="hidden lg:block absolute inset-x-0 top-24 w-full h-44 pointer-events-none opacity-45"
           preserveAspectRatio="none"
@@ -86,7 +84,7 @@ export default function ServiceWaveFaqAndCta({
             </h2>
           </div>
 
-          {/* 3-Slot Staggered Wave Capsules */}
+          {/* Visible FAQ question selector */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-10 items-center pt-2">
             {visibleWaveFaqs.map((item, localIdx) => {
               const realIdx = safeOffset + localIdx;
@@ -117,7 +115,7 @@ export default function ServiceWaveFaqAndCta({
             })}
           </div>
 
-          {/* Open Floating Typographic Spotlight Answer */}
+          {/* Selected answer display */}
           {activeFaq && (
             <div className="max-w-4xl mx-auto relative py-6 px-4 text-center">
               <span
@@ -132,7 +130,7 @@ export default function ServiceWaveFaqAndCta({
             </div>
           )}
 
-          {/* Dots-Only Slider Pointer at Bottom of FAQ Section */}
+          {/* Question pagination dots */}
           {allFaqs.length > 3 && (
             <div className="flex items-center justify-center pt-1">
               <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-md shadow-xs">
@@ -155,7 +153,7 @@ export default function ServiceWaveFaqAndCta({
         </div>
       </section>
 
-      {/* SECTION B: SEPARATED CTA BAND IN DISTINCT STITCH SLATE-INK CONTRAST (#131b2e) */}
+      {/* Bottom CTA section */}
       <section
         id="final-cta"
         className="py-16 md:py-20 px-4 md:px-12 bg-[#131b2e] text-white relative overflow-hidden"

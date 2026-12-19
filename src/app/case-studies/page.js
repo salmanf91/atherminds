@@ -1,6 +1,6 @@
 import ServiceNavbar from '@/components/ServiceNavbar';
 import ServiceFooter from '@/components/ServiceFooter';
-import ServiceKineticBanner from '@/components/ServiceKineticBanner';
+import ServiceBanner from '@/components/ServiceBanner';
 import CaseStudiesPageBody from '@/components/CaseStudiesPageBody';
 
 export const metadata = {
@@ -55,7 +55,7 @@ export default function CaseStudiesPage() {
       <ServiceNavbar />
 
       <main className="flex-1 flex flex-col">
-        <ServiceKineticBanner
+        <ServiceBanner
           order="CASE STUDIES"
           title="Real Client Work"
           subtitle="ERPNext systems, Tally accounting sync, AI planning tools, CRM dashboards, and SEO-ready e-commerce."

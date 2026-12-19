@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import PencilExplainerVideo from '@/components/PencilExplainerVideo';
+import ProcessExplainer from '@/components/ProcessExplainer';
 
 const LOAD_TIERS = {
   '1x': {
@@ -86,7 +86,7 @@ function CloudSketch({ id }) {
         <ellipse cx="54" cy="40" rx="38" ry="22" fill="rgba(10, 91, 190, 0.08)" />
         <rect x="20" y="42" width="18" height="20" rx="3" stroke="#0a5bbe" strokeWidth="2" fill="#ffffff" />
         <rect x="44" y="30" width="18" height="32" rx="3" stroke="#0a5bbe" strokeWidth="2" fill="#ffffff" />
-        <rect x="68" y="16" width="18" height="46" rx="3" stroke="#0d8a60" strokeWidth="2.2" fill="#ffffff" className="pencil-stroke" />
+        <rect x="68" y="16" width="18" height="46" rx="3" stroke="#0d8a60" strokeWidth="2.2" fill="#ffffff" className="sketch-stroke" />
         <path d="M18 30 L86 10" stroke="#0d8a60" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="3 3" />
       </svg>
     );
@@ -99,7 +99,7 @@ function CloudSketch({ id }) {
         <text x="48" y="44" textAnchor="middle" fill="#0c5d43" fontSize="13" fontWeight="bold">
           -35%
         </text>
-        <path d="M72 22 L84 44 M77 40 L84 44 L89 37" stroke="#0d8a60" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="pencil-stroke" />
+        <path d="M72 22 L84 44 M77 40 L84 44 L89 37" stroke="#0d8a60" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="sketch-stroke" />
       </svg>
     );
   }
@@ -107,7 +107,7 @@ function CloudSketch({ id }) {
     <svg viewBox="0 0 110 76" className="w-24 h-auto shrink-0" fill="none">
       <ellipse cx="54" cy="40" rx="38" ry="22" fill="rgba(10, 91, 190, 0.08)" />
       <rect x="34" y="32" width="40" height="30" rx="6" stroke="#1e293b" strokeWidth="2" fill="#ffffff" />
-      <path d="M44 32 V24 C44 17 64 17 64 24 V32" stroke="#0a5bbe" strokeWidth="2.4" strokeLinecap="round" className="pencil-stroke" />
+      <path d="M44 32 V24 C44 17 64 17 64 24 V32" stroke="#0a5bbe" strokeWidth="2.4" strokeLinecap="round" className="sketch-stroke" />
       <path d="M47 47 L52 52 L62 41" stroke="#0d8a60" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
@@ -119,10 +119,10 @@ export default function CloudSolutionsBody() {
 
   return (
     <>
-      {/* BAND 1 (SILK PORCELAIN): LIGHT INTERACTIVE TRAFFIC RUSH SIMULATOR (LHS) + VIDEO (RHS) */}
-      <section className="py-14 md:py-20 px-4 md:px-12 bg-gradient-to-b from-[#ffffff] to-[#f6f8fb]">
+      {/* Cloud scaling simulator and 4-step guide */}
+      <section className="py-14 md:py-20 px-5 sm:px-6 md:px-12 bg-gradient-to-b from-[#ffffff] to-[#f6f8fb]">
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          {/* LHS (7 cols): Light Borderless Interactive Auto-Scaling Simulator */}
+          {/* Interactive auto-scaling simulator */}
           <div className="lg:col-span-7 flex flex-col justify-between gap-7 py-2">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200/90 pb-5">
               <div>
@@ -144,11 +144,10 @@ export default function CloudSolutionsBody() {
                     key={item.key}
                     type="button"
                     onClick={() => setTier(item.key)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                      tier === item.key
-                        ? 'bg-[#0a5bbe] text-white shadow-xs'
-                        : 'text-slate-600 hover:text-[#0f1b33]'
-                    }`}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${tier === item.key
+                      ? 'bg-[#0a5bbe] text-white shadow-xs'
+                      : 'text-slate-600 hover:text-[#0f1b33]'
+                      }`}
                   >
                     {item.text}
                   </button>
@@ -156,7 +155,7 @@ export default function CloudSolutionsBody() {
               </div>
             </div>
 
-            {/* Light Airy Server Scaling Visualizer */}
+            {/* Server scaling visualizer */}
             <div className="space-y-6 my-auto">
               <div className="flex items-center justify-between text-xs font-mono">
                 <span className="text-slate-500 font-bold uppercase tracking-wider">
@@ -173,11 +172,10 @@ export default function CloudSolutionsBody() {
                   return (
                     <div
                       key={i}
-                      className={`h-16 rounded-2xl border flex flex-col items-center justify-center transition-all duration-300 ${
-                        isOn
-                          ? 'bg-gradient-to-b from-[#ebf7f2] to-[#e0f2fe] border-[#0d8a60]/50 text-[#0c5d43] shadow-sm -translate-y-0.5'
-                          : 'bg-slate-50 border-slate-200/70 text-slate-300'
-                      }`}
+                      className={`h-16 rounded-2xl border flex flex-col items-center justify-center transition-all duration-300 ${isOn
+                        ? 'bg-gradient-to-b from-[#ebf7f2] to-[#e0f2fe] border-[#0d8a60]/50 text-[#0c5d43] shadow-sm -translate-y-0.5'
+                        : 'bg-slate-50 border-slate-200/70 text-slate-300'
+                        }`}
                     >
                       <span className="material-symbols-outlined text-lg">dns</span>
                       <span className="text-[9px] font-mono font-bold mt-0.5">
@@ -190,7 +188,7 @@ export default function CloudSolutionsBody() {
 
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{current.note}</p>
 
-              {/* Hairline 3-Stat Readout */}
+              {/* Key metrics summary */}
               <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 border-y border-slate-200/80 py-4">
                 <div className="py-2 sm:py-0 sm:pr-5">
                   <p className="text-lg font-extrabold text-[#0d8a60]">{current.speed}</p>
@@ -216,16 +214,16 @@ export default function CloudSolutionsBody() {
             </div>
           </div>
 
-          {/* RHS (5 cols): Self-Explaining Step-by-Step Video */}
+          {/* 4-step interactive explainer */}
           <div className="lg:col-span-5">
-            <PencilExplainerVideo serviceSlug="cloud-solutions" />
+            <ProcessExplainer serviceSlug="cloud-solutions" />
           </div>
         </div>
       </section>
 
-      {/* BAND 2 (WARM VELLUM DRAFTING CANVAS): 3 OPEN CLOUD SKETCH PILLARS (ZERO BOXES) */}
+      {/* Core cloud benefits */}
       <section
-        className="py-14 md:py-18 px-4 md:px-12 bg-[#faf8f5] border-y border-[#e7e2da] relative overflow-hidden"
+        className="py-14 md:py-20 px-5 sm:px-6 md:px-12 bg-[#faf8f5] border-y border-[#e7e2da] relative overflow-hidden"
         style={{
           backgroundImage: 'radial-gradient(#d6d0c6 1px, transparent 1px)',
           backgroundSize: '26px 26px',
@@ -284,8 +282,8 @@ export default function CloudSolutionsBody() {
         </div>
       </section>
 
-      {/* BAND 3 (ANIMATED CLOUD SWITCHOVER BRIDGE): ZERO BOXES */}
-      <section className="py-16 md:py-22 px-4 md:px-12 bg-gradient-to-b from-[#eef3fa] via-[#f3f6fc] to-[#f7f9fb] relative overflow-hidden">
+      {/* Zero-downtime cloud migration steps */}
+      <section className="py-16 md:py-20 px-5 sm:px-6 md:px-12 bg-gradient-to-b from-[#eef3fa] via-[#f3f6fc] to-[#f7f9fb] relative overflow-hidden">
         <div className="max-w-[1440px] mx-auto relative z-10 space-y-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl">
@@ -370,7 +368,7 @@ export default function CloudSolutionsBody() {
             </div>
           </div>
 
-          {/* Open Guarantee Line (Zero Box) */}
+          {/* Guarantee statement */}
           <div className="pt-6 border-t border-[#d5dfee] flex flex-wrap items-center justify-between gap-4 text-xs font-mono font-semibold text-[#0f1b33]">
             <span className="inline-flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#0d8a60]" />

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import PencilExplainerVideo from '@/components/PencilExplainerVideo';
+import ProcessExplainer from '@/components/ProcessExplainer';
 
 const API_ADVANTAGES = [
   {
@@ -59,7 +59,7 @@ function ApiSketch({ id }) {
         <ellipse cx="54" cy="40" rx="38" ry="22" fill="rgba(10, 91, 190, 0.08)" />
         <rect x="16" y="20" width="28" height="36" rx="4" stroke="#1e293b" strokeWidth="2" fill="#ffffff" />
         <path d="M22 32 L38 32 M22 40 L34 40" stroke="#0a5bbe" strokeWidth="2" strokeLinecap="round" />
-        <path d="M48 34 Q58 20 68 34" stroke="#0d8a60" strokeWidth="2.4" strokeLinecap="round" className="pencil-stroke" />
+        <path d="M48 34 Q58 20 68 34" stroke="#0d8a60" strokeWidth="2.4" strokeLinecap="round" className="sketch-stroke" />
         <rect x="68" y="20" width="28" height="36" rx="4" stroke="#0d8a60" strokeWidth="2" fill="#ffffff" />
         <path d="M76 38 L81 43 L90 32" stroke="#0d8a60" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
@@ -69,7 +69,7 @@ function ApiSketch({ id }) {
     return (
       <svg viewBox="0 0 110 76" className="w-24 h-auto shrink-0" fill="none">
         <ellipse cx="54" cy="40" rx="38" ry="22" fill="rgba(13, 138, 96, 0.09)" />
-        <circle cx="54" cy="38" r="21" stroke="#0a5bbe" strokeWidth="2.2" fill="#ffffff" className="pencil-stroke" />
+        <circle cx="54" cy="38" r="21" stroke="#0a5bbe" strokeWidth="2.2" fill="#ffffff" className="sketch-stroke" />
         <path d="M43 38 L51 46 L67 29" stroke="#0d8a60" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     );
@@ -79,8 +79,8 @@ function ApiSketch({ id }) {
       <ellipse cx="54" cy="40" rx="38" ry="22" fill="rgba(10, 91, 190, 0.08)" />
       <circle cx="32" cy="38" r="12" stroke="#0a5bbe" strokeWidth="2" fill="#ffffff" />
       <circle cx="78" cy="38" r="12" stroke="#0d8a60" strokeWidth="2" fill="#ffffff" />
-      <path d="M46 32 L64 32" stroke="#0d8a60" strokeWidth="2.2" strokeDasharray="3 2" className="pencil-stroke" />
-      <path d="M64 44 L46 44" stroke="#0a5bbe" strokeWidth="2.2" strokeDasharray="3 2" className="pencil-stroke" />
+      <path d="M46 32 L64 32" stroke="#0d8a60" strokeWidth="2.2" strokeDasharray="3 2" className="sketch-stroke" />
+      <path d="M64 44 L46 44" stroke="#0a5bbe" strokeWidth="2.2" strokeDasharray="3 2" className="sketch-stroke" />
     </svg>
   );
 }
@@ -90,10 +90,10 @@ export default function ApiAutomationBody() {
 
   return (
     <>
-      {/* BAND 1 (SILK PORCELAIN): BORDERLESS UNIVERSAL API PIPELINE (LHS) + ZOOZOO VIDEO (RHS) */}
+      {/* API sync pipeline diagram and 4-step guide */}
       <section className="py-14 md:py-20 px-4 md:px-12 bg-gradient-to-b from-[#ffffff] to-[#f6f8fb]">
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          {/* LEFT COLUMN (7 cols): Unboxed Live Data Sync Flow */}
+          {/* Interactive API data flow diagram */}
           <div className="lg:col-span-7 flex flex-col justify-between gap-7 py-2">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200/90 pb-5">
               <div>
@@ -194,7 +194,7 @@ export default function ApiAutomationBody() {
               </div>
             </div>
 
-            {/* Open Connected Tools Strip */}
+            {/* Supported tool integrations */}
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
               <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0c5d43]">
                 Systems We Connect:
@@ -214,14 +214,14 @@ export default function ApiAutomationBody() {
             </div>
           </div>
 
-          {/* RIGHT COLUMN (5 cols): 4-Step ZooZoo Guide */}
+          {/* 4-step interactive explainer */}
           <div className="lg:col-span-5">
-            <PencilExplainerVideo serviceSlug="api-integration-automation" />
+            <ProcessExplainer serviceSlug="api-integration-automation" />
           </div>
         </div>
       </section>
 
-      {/* BAND 2 (WARM VELLUM DRAFTING CANVAS): 3 AUTOMATION SKETCH PILLARS (ZERO BOXES) */}
+      {/* Core automation benefits */}
       <section
         className="py-14 md:py-18 px-4 md:px-12 bg-[#faf8f5] border-y border-[#e7e2da] relative overflow-hidden"
         style={{
@@ -282,7 +282,7 @@ export default function ApiAutomationBody() {
         </div>
       </section>
 
-      {/* BAND 3 (COOL MIST): ZERO-DISRUPTION API ROLLOUT (ZERO BOXES) */}
+      {/* Zero-downtime rollout timeline */}
       <section className="py-16 md:py-22 px-4 md:px-12 bg-gradient-to-b from-[#eef3fa] via-[#f3f6fc] to-[#f7f9fb]">
         <div className="max-w-[1440px] mx-auto space-y-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">

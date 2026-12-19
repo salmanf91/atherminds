@@ -1,12 +1,11 @@
 import ServiceNavbar from '@/components/ServiceNavbar';
 import ServiceFooter from '@/components/ServiceFooter';
-import ServiceKineticBanner from '@/components/ServiceKineticBanner';
-import ServiceWaveFaqAndCta from '@/components/ServiceWaveFaqAndCta';
+import ServiceBanner from '@/components/ServiceBanner';
+import ServiceFaqAndCta from '@/components/ServiceFaqAndCta';
 import { servicesList } from '@/data/servicesData';
 
 /**
- * Common inner-page shell (Header + Royal Ocean Blue Banner + Organic Wave FAQ + #131b2e CTA + Footer)
- * wrapping unique, service-specific interactive sections passed via `children`.
+ * Shared layout shell for inner service pages.
  */
 export default function ServicePageTemplate({
   service,
@@ -73,8 +72,8 @@ export default function ServicePageTemplate({
       <ServiceNavbar />
 
       <main className="flex-1 flex flex-col">
-        {/* COMMON ROYAL OCEAN BLUE COMPACT BANNER */}
-        <ServiceKineticBanner
+        {/* Service header banner */}
+        <ServiceBanner
           order={service.order}
           title={service.name}
           subtitle={service.shortDesc}
@@ -86,11 +85,11 @@ export default function ServicePageTemplate({
           theme="ocean"
         />
 
-        {/* SERVICE-SPECIFIC INTERACTIVE SECTIONS */}
+        {/* Service-specific body content */}
         {children}
 
-        {/* UNIFIED ORGANIC WAVE FAQ + #131b2e CTA BAND */}
-        <ServiceWaveFaqAndCta
+        {/* Service FAQ and bottom CTA band */}
+        <ServiceFaqAndCta
           faqHeading={faqHeading}
           serviceName={service.name}
           ctaHeading={ctaHeading}

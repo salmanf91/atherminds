@@ -85,9 +85,9 @@ export default function Capabilities() {
           </p>
         </div>
 
-        {/* Undulating Sculptural Constellation Stream (Zero Boxes, Zero Circles, Zero Tabs) */}
+        {/* Service cards grid with background connector */}
         <div className="relative pb-6">
-          {/* Connecting Curved Constellation Spline Behind Gems (Desktop) */}
+          {/* Desktop connector curve */}
           <svg
             aria-hidden="true"
             viewBox="0 0 1400 360"
@@ -118,7 +118,7 @@ export default function Capabilities() {
                   WAVE_OFFSETS[idx] || ''
                 }`}
               >
-                {/* Soft Radial Aura on Hover (No Rectangular Box) */}
+                {/* Hover background glow */}
                 <div
                   className="absolute -inset-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
                   style={{
@@ -127,7 +127,7 @@ export default function Capabilities() {
                   }}
                 />
 
-                {/* Diamond-Cut Frosted Glass Gem (No Circle, No Box) */}
+                {/* Service icon badge */}
                 <div className="relative flex items-center gap-4">
                   <div className="w-11 h-11 rotate-45 rounded-[7px] bg-gradient-to-br from-white/25 to-white/[0.06] backdrop-blur-md shadow-[0_10px_28px_-6px_rgba(0,0,0,0.4)] group-hover:from-[#7dd3fc] group-hover:to-white group-hover:shadow-[0_0_28px_rgba(125,211,252,0.55)] transition-all duration-300 flex items-center justify-center shrink-0">
                     <span className="-rotate-45 material-symbols-outlined text-white group-hover:text-[#002f69] text-xl transition-colors">
@@ -136,7 +136,7 @@ export default function Capabilities() {
                   </div>
                 </div>
 
-                {/* Title + Curved Micro-Wave Underline */}
+                {/* Title and accent underline */}
                 <div className="relative space-y-1.5 pt-1">
                   <h3 className="text-lg sm:text-xl font-extrabold text-white group-hover:text-[#7dd3fc] transition-colors leading-snug">
                     {srv.name}
@@ -168,7 +168,7 @@ export default function Capabilities() {
               </Link>
             ))}
 
-            {/* 8th Slot: "Not sure what fits?" — Luminous Halo & Chamfered CTA */}
+            {/* Direct consultation CTA */}
             <Link
               href="/contact"
               className="group relative block space-y-3.5 lg:translate-y-6 transition-all duration-300 hover:-translate-y-1.5"

@@ -1,6 +1,6 @@
 import ServiceNavbar from '@/components/ServiceNavbar';
 import ServiceFooter from '@/components/ServiceFooter';
-import ServiceKineticBanner from '@/components/ServiceKineticBanner';
+import ServiceBanner from '@/components/ServiceBanner';
 import MethodologyPageBody from '@/components/MethodologyPageBody';
 
 export const metadata = {
@@ -53,8 +53,8 @@ export default function MethodologyPage() {
       <ServiceNavbar />
 
       <main className="flex-1 flex flex-col">
-        {/* COMMON ROYAL OCEAN BLUE COMPACT BANNER */}
-        <ServiceKineticBanner
+        {/* Page banner */}
+        <ServiceBanner
           order="HOW WE WORK"
           title="Engineering Methodology"
           subtitle="Clear plan, clickable previews first, and live working software shared every week."
@@ -67,7 +67,7 @@ export default function MethodologyPage() {
           theme="ocean"
         />
 
-        {/* COMPLETELY UNIQUE BODY SECTIONS */}
+        {/* Methodology sections */}
         <MethodologyPageBody />
       </main>
 

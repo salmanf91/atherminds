@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import PencilExplainerVideo from '@/components/PencilExplainerVideo';
+import ProcessExplainer from '@/components/ProcessExplainer';
 
 const ERPNEXT_MODULES = {
   'Sales & Billing': {
@@ -168,10 +168,10 @@ export default function ErpNextBody() {
 
   return (
     <>
-      {/* BAND 1: INTERACTIVE MODULE EXPLORER (LHS) + 4-STEP ZOOZOO GUIDE (RHS) */}
+      {/* Interactive ERPNext module explorer and 4-step guide */}
       <section className="py-14 md:py-20 px-4 md:px-12 bg-gradient-to-b from-[#ffffff] to-[#f6f8fb]">
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          {/* LHS (7 cols) */}
+          {/* Module selector */}
           <div className="lg:col-span-7 flex flex-col justify-between gap-7 py-2">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200/90 pb-5">
               <div>
@@ -241,14 +241,14 @@ export default function ErpNextBody() {
             </div>
           </div>
 
-          {/* RHS (5 cols): 4-Step Animated Guide */}
+          {/* 4-step interactive explainer */}
           <div className="lg:col-span-5">
-            <PencilExplainerVideo serviceSlug="erpnext-implementation" />
+            <ProcessExplainer serviceSlug="erpnext-implementation" />
           </div>
         </div>
       </section>
 
-      {/* BAND 2 (WARM VELLUM DRAFTING CANVAS): ZERO BOXES */}
+      {/* Key implementation pillars */}
       <section
         className="py-14 md:py-18 px-4 md:px-12 bg-[#faf8f5] border-y border-[#e7e2da] relative overflow-hidden"
         style={{
@@ -309,7 +309,7 @@ export default function ErpNextBody() {
         </div>
       </section>
 
-      {/* BAND 3 (COOL MIST): ZERO-DISRUPTION ERPNEXT ROLLOUT */}
+      {/* Phased ERPNext rollout schedule */}
       <section className="py-16 md:py-22 px-4 md:px-12 bg-gradient-to-b from-[#eef3fa] via-[#f3f6fc] to-[#f7f9fb]">
         <div className="max-w-[1440px] mx-auto space-y-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">

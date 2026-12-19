@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 const BANNER_THEMES = {
-  // 1st Option: Deep Forest Emerald
+  // Deep forest green theme
   emerald: {
     sectionBg: 'bg-gradient-to-r from-[#00210f] via-[#004f2c] to-[#006a3c] text-white border-b border-white/15',
     gridBg:
@@ -25,7 +25,7 @@ const BANNER_THEMES = {
     metricValue: 'text-[#9df5ba]',
     ctaClass: 'bg-white hover:bg-[#9df5ba] text-[#00210f] shadow-lg hover:shadow-xl',
   },
-  // 2nd Option: Royal Ocean Blue
+  // Dark blue theme
   ocean: {
     sectionBg: 'bg-gradient-to-r from-[#001a41] via-[#0a5bbe] to-[#0371D6] text-white border-b border-white/15',
     gridBg:
@@ -49,7 +49,7 @@ const BANNER_THEMES = {
     metricValue: 'text-[#9df5ba]',
     ctaClass: 'bg-white hover:bg-[#9df5ba] text-[#001a41] shadow-lg hover:shadow-xl',
   },
-  // 3rd Option: Emerald-to-Blue Brand Gradient
+  // Green-to-blue brand gradient theme
   'emerald-blue': {
     sectionBg: 'bg-gradient-to-r from-[#004f2c] via-[#066d3e] to-[#0371D6] text-white border-b border-white/15',
     gridBg:
@@ -76,9 +76,9 @@ const BANNER_THEMES = {
 };
 
 /**
- * Compact, themeable architectural banner for inner service pages.
+ * Compact header banner for service and company inner pages.
  */
-export default function ServiceKineticBanner({
+export default function ServiceBanner({
   order,
   title,
   subtitle,
@@ -97,7 +97,7 @@ export default function ServiceKineticBanner({
 
   return (
     <section className={`py-10 md:py-13 px-4 md:px-12 relative overflow-hidden ${t.sectionBg}`}>
-      {/* Architectural Grid + Ambient Glows */}
+      {/* Background grid and subtle glow overlays */}
       <div
         className="absolute inset-0 opacity-25 pointer-events-none"
         style={{
@@ -109,7 +109,7 @@ export default function ServiceKineticBanner({
       <div className={`absolute -bottom-24 right-10 w-80 h-80 rounded-full blur-[90px] pointer-events-none ${t.glowSecondary}`} />
 
       <div className="max-w-[1440px] mx-auto relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        {/* Left: Minimal Bespoke Typography */}
+        {/* Breadcrumb, page heading, and subtitle */}
         <div className="flex flex-col gap-2.5 max-w-3xl">
           <nav
             aria-label="Breadcrumb"
@@ -144,7 +144,7 @@ export default function ServiceKineticBanner({
           <p className={`text-xs sm:text-sm tracking-wide max-w-xl ${t.subtitleText}`}>{subtitle}</p>
         </div>
 
-        {/* Right: Bespoke Kinetic Radar Sculpture + Action Pill */}
+        {/* Status badge and anchor CTA */}
         <div className="flex items-center gap-6 self-start lg:self-center shrink-0">
           <div className={`hidden sm:flex items-center gap-4 pr-6 border-r ${t.radarDivider}`}>
             <div className="relative w-16 h-16 flex items-center justify-center">

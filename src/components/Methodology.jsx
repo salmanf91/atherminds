@@ -44,7 +44,7 @@ export default function Methodology() {
       <div className="absolute -bottom-24 right-1/5 w-[440px] h-[440px] bg-[#3b82f6]/15 blur-[125px] pointer-events-none" />
 
       <div className="max-w-[1440px] mx-auto relative z-10 space-y-14">
-        {/* Clean Header (Zero Pill Badges) */}
+        {/* Section header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-2.5 max-w-2xl">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
@@ -69,9 +69,9 @@ export default function Methodology() {
           </Link>
         </div>
 
-        {/* Open 4-Stage Curved Wave Flow (Zero Boxes, Zero Circles, Zero Straight Lines) */}
+        {/* Four delivery stages */}
         <div className="relative pb-4">
-          {/* Flowing Curved SVG Spine Behind Gems (Desktop) */}
+          {/* Desktop connector curve */}
           <svg
             aria-hidden="true"
             viewBox="0 0 1400 180"
@@ -93,7 +93,7 @@ export default function Methodology() {
                 key={step.num}
                 className={`space-y-4 group ${idx % 2 === 1 ? 'md:translate-y-5' : ''}`}
               >
-                {/* Diamond-Cut Frosted Glass Gem */}
+                {/* Stage icon badge */}
                 <div className="flex items-center gap-4">
                   <div className="w-11 h-11 rotate-45 rounded-[7px] bg-white/15 backdrop-blur-md shadow-[0_10px_28px_-8px_rgba(0,0,0,0.45)] group-hover:bg-white transition-all duration-300 flex items-center justify-center shrink-0">
                     <span className="-rotate-45 material-symbols-outlined text-[#9df5ba] group-hover:text-[#002618] text-xl transition-colors">

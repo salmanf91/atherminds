@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import PencilExplainerVideo from '@/components/PencilExplainerVideo';
+import ProcessExplainer from '@/components/ProcessExplainer';
 
 const WEB_APP_ADVANTAGES = [
   {
@@ -39,7 +39,7 @@ function AdvantageSketch({ id }) {
         <circle cx="42" cy="36" r="8" stroke="#0a5bbe" strokeWidth="2" />
         <path d="M32 54 C32 47 52 47 52 54" stroke="#0a5bbe" strokeWidth="2" strokeLinecap="round" />
         <path d="M60 32 L82 32 M60 44 L78 44" stroke="#1e293b" strokeWidth="1.8" strokeLinecap="round" />
-        <path d="M62 54 L67 59 L79 47" stroke="#0d8a60" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="pencil-stroke" />
+        <path d="M62 54 L67 59 L79 47" stroke="#0d8a60" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="sketch-stroke" />
       </svg>
     );
   }
@@ -54,7 +54,7 @@ function AdvantageSketch({ id }) {
         <circle cx="64" cy="46" r="3" fill="#0d8a60" />
         <circle cx="40" cy="58" r="3" fill="#1e293b" />
         <rect x="49" y="55" width="18" height="6" rx="3" fill="#0d8a60" />
-        <path d="M84 30 L98 16 M90 16 L98 16 L98 24" stroke="#0d8a60" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="pencil-stroke" />
+        <path d="M84 30 L98 16 M90 16 L98 16 L98 24" stroke="#0d8a60" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="sketch-stroke" />
       </svg>
     );
   }
@@ -63,7 +63,7 @@ function AdvantageSketch({ id }) {
       <ellipse cx="58" cy="44" rx="42" ry="26" fill="rgba(10, 91, 190, 0.08)" />
       <rect x="18" y="22" width="54" height="38" rx="5" stroke="#1e293b" strokeWidth="2" fill="#ffffff" />
       <path d="M12 60 L78 60" stroke="#1e293b" strokeWidth="2.4" strokeLinecap="round" />
-      <rect x="82" y="26" width="22" height="38" rx="5" stroke="#0a5bbe" strokeWidth="2.2" fill="#ffffff" className="pencil-stroke" />
+      <rect x="82" y="26" width="22" height="38" rx="5" stroke="#0a5bbe" strokeWidth="2.2" fill="#ffffff" className="sketch-stroke" />
       <path d="M89 44 L93 48 L98 40" stroke="#0d8a60" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
@@ -81,15 +81,15 @@ export default function WebAppCreativeShowcase() {
 
   return (
     <>
-      {/* BAND 1 (SILK PORCELAIN): STEP-BY-STEP VIDEO (LHS) + LIVE MORPHING WEB APP PREVIEW (RHS) */}
+      {/* Animated process guide and interactive browser preview */}
       <section className="py-14 md:py-20 px-4 md:px-12 bg-gradient-to-b from-[#ffffff] to-[#f6f8fb]">
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-          {/* LHS (5 cols): Self-Explaining Step-by-Step Video */}
+          {/* 4-step interactive explainer */}
           <div className="lg:col-span-5">
-            <PencilExplainerVideo serviceSlug="web-applications" />
+            <ProcessExplainer serviceSlug="web-applications" />
           </div>
 
-          {/* RHS (7 cols): Interactive Laptop / Mobile Web App Preview */}
+          {/* Interactive desktop and mobile web app preview */}
           <div className="lg:col-span-7 flex flex-col justify-between gap-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200/90 pb-4">
               <div>
@@ -288,7 +288,7 @@ export default function WebAppCreativeShowcase() {
         </div>
       </section>
 
-      {/* BAND 2 (WARM VELLUM DRAFTING CANVAS): WHY INTERACTIVE WEB APPS BEAT STATIC WEBSITES (ZERO BOXES) */}
+      {/* Interactive web apps vs. static websites comparison */}
       <section
         className="py-16 md:py-22 px-4 md:px-12 bg-[#faf8f5] border-y border-[#e7e2da] relative overflow-hidden"
         style={{
@@ -313,7 +313,7 @@ export default function WebAppCreativeShowcase() {
                   stroke="#0d8a60"
                   strokeWidth="3.5"
                   strokeLinecap="round"
-                  className="pencil-stroke"
+                  className="sketch-stroke"
                 />
               </svg>
               <p className="text-sm text-slate-600 mt-2">
@@ -332,7 +332,7 @@ export default function WebAppCreativeShowcase() {
             </div>
           </div>
 
-          {/* 3 Open Pillars Divided Cleanly by Hairlines */}
+          {/* Feature pillars */}
           <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#e2dcd2] border-t border-[#e2dcd2] pt-10">
             {WEB_APP_ADVANTAGES.map((pillar, idx) => (
               <div

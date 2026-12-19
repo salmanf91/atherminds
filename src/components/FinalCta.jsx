@@ -51,7 +51,7 @@ export default function FinalCta() {
       </svg>
 
       <div className="max-w-[1440px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        {/* LEFT (7 cols): Open Editorial Headline & CTAs */}
+        {/* Headline and primary actions */}
         <div className="lg:col-span-7 space-y-6">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.12]">
             Ready to build software your business actually owns?
@@ -85,7 +85,7 @@ export default function FinalCta() {
           </div>
         </div>
 
-        {/* RIGHT (5 cols): Open 3-Item Guarantee Stream (Zero Boxes, Zero Circles) */}
+        {/* Key guarantees */}
         <div className="lg:col-span-5 space-y-7">
           {DIRECT_PROMISES.map((item, idx) => (
             <div

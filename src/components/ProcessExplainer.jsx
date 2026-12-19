@@ -5,9 +5,9 @@ import { EXPLAINER_CONFIGS } from '@/components/explainer/serviceExplainerData';
 import ServiceExplainerScenes from '@/components/explainer/ServiceExplainerScenes';
 
 /**
- * Self-explaining 4-step ZooZoo character animation player covering two stacked sections.
+ * Interactive 4-step animated explainer covering each service workflow.
  */
-export default function PencilExplainerVideo({ serviceSlug = 'api-integration-automation' }) {
+export default function ProcessExplainer({ serviceSlug = 'api-integration-automation' }) {
   const [stepIdx, setStepIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
 
@@ -26,7 +26,7 @@ export default function PencilExplainerVideo({ serviceSlug = 'api-integration-au
 
   return (
     <div className="h-full flex flex-col justify-between rounded-3xl bg-white border border-slate-200/90 shadow-[0_24px_70px_-15px_rgba(3,113,214,0.18)] overflow-hidden">
-      {/* Top Bar */}
+      {/* Header bar */}
       <div className="px-5 py-3 bg-[#0f172a] text-white flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <span
@@ -41,11 +41,11 @@ export default function PencilExplainerVideo({ serviceSlug = 'api-integration-au
         <span className="text-[11px] font-mono text-[#9df5ba]">{config.badge}</span>
       </div>
 
-      {/* ZooZoo-Style Animated Stage */}
+      {/* Animated illustration stage */}
       <div className="flex-1 p-5 md:p-6 flex flex-col justify-between relative min-h-[360px] bg-gradient-to-b from-[#0b1f3a] via-[#102d56] to-[#0b2742] text-white overflow-hidden">
         <div className="absolute bottom-14 left-1/2 -translate-x-1/2 w-64 h-12 rounded-full bg-white/10 blur-xl pointer-events-none" />
 
-        {/* Step Label */}
+        {/* Current step badge and title */}
         <div className="flex items-center justify-between gap-2 relative z-10">
           <span className="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-[#9df5ba] shrink-0">
             {current.tag}
@@ -53,18 +53,18 @@ export default function PencilExplainerVideo({ serviceSlug = 'api-integration-au
           <span className="text-xs font-bold text-white/90 text-right truncate">{current.title}</span>
         </div>
 
-        {/* Expressive Round White Character Story SVG */}
+        {/* SVG scene for current step */}
         <div key={`${serviceSlug}-${stepIdx}`} className="my-3 flex items-center justify-center relative z-10">
           <ServiceExplainerScenes serviceSlug={serviceSlug} stepIdx={stepIdx} bubble={current.bubble} />
         </div>
 
-        {/* Crisp Plain-English Step Caption */}
+        {/* Step explanation caption */}
         <div className="p-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 text-xs sm:text-sm text-white/95 leading-relaxed font-medium relative z-10">
           {current.caption}
         </div>
       </div>
 
-      {/* Bottom 4-Step Progress Bar & Play/Pause */}
+      {/* Step selector controls */}
       <div className="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center gap-3">
         <button
           type="button"

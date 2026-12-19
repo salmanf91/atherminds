@@ -169,7 +169,7 @@ function ContrastArcSvg({ id }) {
 export default function CompanyPageBody() {
   return (
     <>
-      {/* SECTION 1: MANIFESTO & CURVED PILLAR STREAM (CRISP STUDIO WHITE) */}
+      {/* Company overview and core engineering principles */}
       <section className="py-16 md:py-24 px-4 md:px-12 bg-white relative overflow-hidden">
         <div
           className="absolute inset-0 opacity-[0.035] pointer-events-none"
@@ -207,7 +207,7 @@ export default function CompanyPageBody() {
         <div className="absolute bottom-0 left-1/6 w-[420px] h-[420px] rounded-[9999px] bg-[#13AA70]/[0.06] blur-[120px] pointer-events-none" />
 
         <div className="max-w-[1440px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* LEFT (7 cols — wider editorial canvas): Company Manifesto & Organic Proof Orbs */}
+          {/* Company narrative and metrics */}
           <div className="lg:col-span-7 space-y-9">
             <div className="space-y-5 max-w-2xl">
               <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.22em] text-[#004f2c]">
@@ -227,7 +227,7 @@ export default function CompanyPageBody() {
               </p>
             </div>
 
-            {/* Floating Organic Metric Orbs (Zero Rectangular Boxes) */}
+            {/* Key capability metrics */}
             <div className="flex flex-wrap items-center gap-4 pt-1">
               <div className="px-5 py-3.5 rounded-[9999px] bg-white/85 backdrop-blur-md shadow-[0_12px_32px_-12px_rgba(15,27,51,0.12)] flex items-center gap-3">
                 <span className="text-xl sm:text-2xl font-black text-[#0a5bbe]">150+</span>
@@ -252,7 +252,7 @@ export default function CompanyPageBody() {
             </div>
           </div>
 
-          {/* RIGHT (5 cols): Curved Vertical Engineering Stream (All 4 Visible, No Tabs, No Boxes) */}
+          {/* Core engineering practices */}
           <div className="lg:col-span-5 relative">
             {/* Subtle Flowing Curved Spine Behind Medallions */}
             <svg
@@ -308,7 +308,7 @@ export default function CompanyPageBody() {
         </div>
       </section>
 
-      {/* SECTION 2: HOW WE WORK VS TYPICAL AGENCIES (VIBRANT DEEP TEAL-OCEAN) */}
+      {/* Engineering comparison section */}
       <section className="py-18 md:py-24 px-4 md:px-12 bg-gradient-to-br from-[#033249] via-[#064a63] to-[#0b5c4b] text-white relative overflow-hidden">
         <svg
           aria-hidden="true"
@@ -380,13 +380,13 @@ export default function CompanyPageBody() {
         </div>
       </section>
 
-      {/* SECTION 3: SECURITY & RELIABILITY STANDARDS (SATURATED SOFT MINT-TO-SKY CANVAS) */}
+      {/* Security and reliability guarantees */}
       <section className="py-18 md:py-24 px-4 md:px-12 bg-gradient-to-br from-[#d5f0e3] via-[#e2effc] to-[#d7e8ff] relative overflow-hidden">
         <div className="absolute -top-20 left-1/4 w-[400px] h-[400px] rounded-[9999px] bg-[#0a5bbe]/[0.1] blur-[110px] pointer-events-none" />
         <div className="absolute -bottom-24 right-1/5 w-[420px] h-[420px] rounded-[9999px] bg-[#13AA70]/[0.12] blur-[110px] pointer-events-none" />
 
         <div className="max-w-[1440px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* LEFT (5 cols): Floating Staggered Circular Telemetry Orbs */}
+          {/* Reliability metric highlights */}
           <div className="lg:col-span-5 relative py-4">
             {/* Concentric SVG Orbit Rings Behind Orbs */}
             <svg
@@ -430,7 +430,7 @@ export default function CompanyPageBody() {
             </div>
           </div>
 
-          {/* RIGHT (7 cols): Open Security & Architecture Guarantees */}
+          {/* Security and reliability checklist */}
           <div className="lg:col-span-7 space-y-8">
             <div className="space-y-3 max-w-2xl">
               <span className="inline-flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-[#004f2c]">
@@ -471,7 +471,7 @@ export default function CompanyPageBody() {
         </div>
       </section>
 
-      {/* SECTION 4: CAPABILITIES & GLOBAL DELIVERY CONVERSION BAND (SLEEK CHARCOAL-SLATE) */}
+      {/* Global delivery and expertise links */}
       <section
         id="final-cta"
         className="py-18 md:py-24 px-4 md:px-12 bg-gradient-to-br from-[#161922] via-[#1d2432] to-[#122b33] text-white relative overflow-hidden"
@@ -509,7 +509,7 @@ export default function CompanyPageBody() {
             </div>
           </div>
 
-          {/* Right: Open Organic CTA Blob */}
+          {/* Project CTA card */}
           <div className="lg:col-span-5">
             <div className="p-8 sm:p-11 rounded-[54%_46%_58%_42%/44%_56%_44%_56%] bg-white/[0.08] backdrop-blur-xl shadow-[0_30px_80px_-24px_rgba(0,0,0,0.45)] space-y-6">
               <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#9df5ba] block">

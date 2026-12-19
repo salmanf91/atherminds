@@ -130,7 +130,7 @@ export default function MethodologyPageBody() {
 
   return (
     <>
-      {/* SECTION 1: VERTICAL CENTER-SPINE CHRONOLOGICAL STORYBOARD */}
+      {/* Four-stage delivery timeline */}
       <section className="py-16 md:py-24 px-4 md:px-12 bg-white relative">
         <div className="max-w-6xl mx-auto space-y-14">
           <div className="text-center max-w-2xl mx-auto space-y-2.5">
@@ -223,7 +223,7 @@ export default function MethodologyPageBody() {
         </div>
       </section>
 
-      {/* SECTION 2: INTERACTIVE CLIENT CUSTODY VAULT & OWNERSHIP MAP */}
+      {/* Client code and cloud custody overview */}
       <section className="py-16 md:py-22 px-4 md:px-12 bg-gradient-to-br from-[#0b1528] via-[#102347] to-[#092b36] text-white relative overflow-hidden">
         <div
           className="absolute inset-0 opacity-[0.06] pointer-events-none"
@@ -423,7 +423,7 @@ export default function MethodologyPageBody() {
         </div>
       </section>
 
-      {/* SECTION 3: SPECIFICATION LEDGER COMPARISON + OPEN ROADMAP INVITE (#final-cta) */}
+      {/* Agency comparison and roadmap request CTA */}
       <section className="py-16 md:py-22 px-4 md:px-12 bg-[#f4f7fc]">
         <div className="max-w-[1440px] mx-auto space-y-16">
           {/* Open Ruled Comparison Ledger */}

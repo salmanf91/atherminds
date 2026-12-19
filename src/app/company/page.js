@@ -1,6 +1,6 @@
 import ServiceNavbar from '@/components/ServiceNavbar';
 import ServiceFooter from '@/components/ServiceFooter';
-import ServiceKineticBanner from '@/components/ServiceKineticBanner';
+import ServiceBanner from '@/components/ServiceBanner';
 import CompanyPageBody from '@/components/CompanyPageBody';
 
 export const metadata = {
@@ -54,7 +54,7 @@ export default function CompanyPage() {
       <ServiceNavbar />
 
       <main className="flex-1 flex flex-col">
-        <ServiceKineticBanner
+        <ServiceBanner
           order="COMPANY"
           title="About Atherminds"
           subtitle="Precision in Infrastructure—the engineering partner behind reliable, client-owned software systems."

@@ -169,7 +169,7 @@ export default function ContactPageBody() {
 
   return (
     <>
-      {/* SECTION 1: OPEN ARCHITECTURAL EDITORIAL CANVAS (ZERO BOXES) */}
+      {/* Contact overview and project enquiry form */}
       <section
         id="final-cta"
         className="py-14 md:py-22 px-4 md:px-12 bg-gradient-to-b from-[#ffffff] via-[#f7faff] to-[#eef4fb] relative overflow-hidden"
@@ -199,7 +199,7 @@ export default function ContactPageBody() {
         <div className="absolute bottom-0 left-1/6 w-[400px] h-[400px] rounded-full bg-[#13AA70]/[0.06] blur-[120px] pointer-events-none" />
 
         <div className="max-w-[1440px] mx-auto relative z-10">
-          {/* TOP MASTHEAD: OPEN HEADLINE + DIRECT EMAIL BAR (NO BOXES) */}
+          {/* Header and direct email action */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-slate-200/90">
             <div className="space-y-3 max-w-2xl">
               <div className="inline-flex items-center gap-2.5 text-xs font-mono font-bold uppercase tracking-[0.22em] text-[#004f2c]">
@@ -215,7 +215,7 @@ export default function ContactPageBody() {
               </h2>
             </div>
 
-            {/* Minimal Direct Email + Single Copy Button */}
+            {/* Direct email copy control */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 lg:pb-1">
               <div>
                 <span className="block text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-slate-400">
@@ -242,15 +242,15 @@ export default function ContactPageBody() {
             </div>
           </div>
 
-          {/* MAIN ASYMMETRICAL SPLIT: LEFT PROCESS RAIL + RIGHT SPECIFICATION LEDGER */}
+          {/* Consultation steps and intake form */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pt-12 items-start">
-            {/* LEFT COLUMN (5 cols): EDITORIAL CONSULTATION FLOW */}
+            {/* Consultation steps */}
             <div className="lg:col-span-5 lg:pr-10 lg:border-r lg:border-slate-200/80 space-y-10">
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                 Share your product vision, workflow bottleneck, or system upgrade directly with our senior engineering team. No sales intermediaries—just clear technical conversation.
               </p>
 
-              {/* Open 3-Step Vertical Rail (No Boxes) */}
+              {/* Three-step intake overview */}
               <div className="space-y-4">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-slate-500 block">
                   How Consultation Works
@@ -274,7 +274,7 @@ export default function ContactPageBody() {
                 </div>
               </div>
 
-              {/* Live Dispatch Readiness Telemetry (Unboxed) */}
+              {/* Response time summary */}
               <div className="space-y-3 pt-2">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-slate-400 block">
                   Dispatch Status
@@ -315,7 +315,7 @@ export default function ContactPageBody() {
               </div>
             </div>
 
-            {/* RIGHT COLUMN (7 cols): INTERACTIVE SPECIFICATION LEDGER FORM (ZERO BOXES, ZERO PLACEHOLDERS) */}
+            {/* Project enquiry form */}
             <div className="lg:col-span-7">
               {submitted ? (
                 <div className="py-4 space-y-8">
@@ -552,7 +552,7 @@ export default function ContactPageBody() {
         </div>
       </section>
 
-      {/* SECTION 2: SCULPTURAL TYPOGRAPHY & MORPHING ORGANIC BLOB STAGE (ZERO BOXES, ZERO STRAIGHT LINES) */}
+      {/* Engagement models section */}
       <section className="py-20 md:py-26 px-4 md:px-12 bg-gradient-to-br from-[#14161b] via-[#1b1e26] to-[#121922] text-white relative overflow-hidden">
         {/* Soft Ambient Blurs */}
         <div className="absolute -top-24 right-1/6 w-[440px] h-[440px] rounded-[9999px] bg-[#5e97fd]/[0.14] blur-[120px] pointer-events-none" />
@@ -608,9 +608,9 @@ export default function ContactPageBody() {
             </div>
           </div>
 
-          {/* Sculptural Display Selector (Left) + Morphing Fluid Shape (Right) */}
+          {/* Model selector and details panel */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-            {/* LEFT (6 cols): Oversized Staggered Typographic Selector */}
+            {/* Engagement model options */}
             <div className="lg:col-span-6 space-y-7 sm:space-y-9">
               {ENGAGEMENT_MODELS.map((model, idx) => {
                 const isSelected = activeModel === idx;
@@ -669,7 +669,7 @@ export default function ContactPageBody() {
               })}
             </div>
 
-            {/* RIGHT (6 cols): Morphing Organic Blob Canvas */}
+            {/* Selected model details */}
             {(() => {
               const current = ENGAGEMENT_MODELS[activeModel] || ENGAGEMENT_MODELS[0];
               const blobShape =

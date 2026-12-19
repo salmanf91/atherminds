@@ -1,9 +1,9 @@
 import ServiceNavbar from '@/components/ServiceNavbar';
 import ServiceFooter from '@/components/ServiceFooter';
-import ServiceKineticBanner from '@/components/ServiceKineticBanner';
+import ServiceBanner from '@/components/ServiceBanner';
 import WebAppCreativeShowcase from '@/components/WebAppCreativeShowcase';
 import WebAppProcessSection from '@/components/WebAppProcessSection';
-import ServiceWaveFaqAndCta from '@/components/ServiceWaveFaqAndCta';
+import ServiceFaqAndCta from '@/components/ServiceFaqAndCta';
 import { servicesList, servicesMap } from '@/data/servicesData';
 
 const service = servicesMap['web-applications'];
@@ -89,8 +89,8 @@ export default function WebApplicationsPage() {
       <ServiceNavbar />
 
       <main className="flex-1 flex flex-col">
-        {/* 1. ROYAL OCEAN BLUE COMPACT BANNER */}
-        <ServiceKineticBanner
+        {/* Page banner */}
+        <ServiceBanner
           order={service.order}
           title={service.name}
           subtitle="Interactive online portals, booking tools, and fast browser apps built to win customers."
@@ -102,14 +102,14 @@ export default function WebApplicationsPage() {
           theme="ocean"
         />
 
-        {/* 2. BESPOKE VIDEO + LIVE BROWSER + SEO MARKETING PILLARS */}
+        {/* Interactive showcase and workflow benefits */}
         <WebAppCreativeShowcase />
 
-        {/* 3. INTERACTIVE 6-WEEK STEP-BY-STEP LAUNCH */}
+        {/* Step-by-step launch timeline */}
         <WebAppProcessSection />
 
-        {/* 4. UNIFIED ORGANIC WAVE FAQ + #131b2e CTA BAND */}
-        <ServiceWaveFaqAndCta
+        {/* FAQ accordion and CTA band */}
+        <ServiceFaqAndCta
           faqHeading="Answers About Web Applications"
           serviceName={service.name}
           ctaHeading="Launch Your Custom Web Application"

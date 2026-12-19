@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import PencilExplainerVideo from '@/components/PencilExplainerVideo';
+import ProcessExplainer from '@/components/ProcessExplainer';
 
 const APP_CAPABILITIES = {
   'Customer Apps': {
@@ -142,7 +142,7 @@ function MobileSketch({ id }) {
         <text x="25" y="36" textAnchor="middle" fill="#0a5bbe" fontSize="8.5" fontWeight="bold">iOS</text>
         <rect x="60" y="10" width="22" height="44" rx="4" stroke="#0d8a60" strokeWidth="2" fill="#ffffff" />
         <text x="71" y="36" textAnchor="middle" fill="#0c5d43" fontSize="7.5" fontWeight="bold">AND</text>
-        <path d="M38 32 L58 32" stroke="#0d8a60" strokeWidth="2.4" strokeDasharray="3 2" className="pencil-stroke" />
+        <path d="M38 32 L58 32" stroke="#0d8a60" strokeWidth="2.4" strokeDasharray="3 2" className="sketch-stroke" />
       </svg>
     );
   }
@@ -152,7 +152,7 @@ function MobileSketch({ id }) {
         <path d="M18 28 Q34 12 50 28" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" />
         <path d="M16 15 L52 34" stroke="#9a3412" strokeWidth="2" strokeLinecap="round" />
         <rect x="50" y="14" width="28" height="44" rx="5" stroke="#1e293b" strokeWidth="2" fill="#ffffff" />
-        <path d="M58 36 L63 41 L72 30" stroke="#0d8a60" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="pencil-stroke" />
+        <path d="M58 36 L63 41 L72 30" stroke="#0d8a60" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="sketch-stroke" />
       </svg>
     );
   }
@@ -160,7 +160,7 @@ function MobileSketch({ id }) {
     <svg viewBox="0 0 96 68" className="w-16 h-auto shrink-0" fill="none">
       <rect x="18" y="14" width="40" height="40" rx="5" stroke="#1e293b" strokeWidth="2" fill="#ffffff" />
       <path d="M27 24 L27 44 M34 24 L34 44 M40 24 L40 44 M47 24 L47 44" stroke="#0a5bbe" strokeWidth="2" />
-      <path d="M14 34 L62 34" stroke="#0d8a60" strokeWidth="2.2" strokeLinecap="round" className="pencil-stroke" />
+      <path d="M14 34 L62 34" stroke="#0d8a60" strokeWidth="2.2" strokeLinecap="round" className="sketch-stroke" />
       <circle cx="74" cy="24" r="9" stroke="#0d8a60" strokeWidth="2" fill="#ffffff" />
       <path d="M74 20 L74 26 M74 28.5 L74 29" stroke="#0d8a60" strokeWidth="2" strokeLinecap="round" />
     </svg>
@@ -173,10 +173,10 @@ export default function MobileAppBody() {
 
   return (
     <>
-      {/* BAND 1 (SILK PORCELAIN): GENERAL WHAT WE BUILD SHOWCASE (LHS) + STEP-BY-STEP VIDEO (RHS) */}
+      {/* Mobile app deliverables and 4-step guide */}
       <section className="py-14 md:py-20 px-4 md:px-12 bg-gradient-to-b from-[#ffffff] to-[#f6f8fb]">
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          {/* LHS (7 cols): Clear General Mobile App Deliverables */}
+          {/* Core mobile app capabilities */}
           <div className="lg:col-span-7 flex flex-col justify-between gap-6 py-2">
             <div className="space-y-4 border-b border-slate-200/90 pb-4">
               <div>
@@ -258,14 +258,14 @@ export default function MobileAppBody() {
             </div>
           </div>
 
-          {/* RHS (5 cols): Self-Explaining Step-by-Step Video */}
+          {/* 4-step interactive explainer */}
           <div className="lg:col-span-5">
-            <PencilExplainerVideo serviceSlug="mobile-app-development" />
+            <ProcessExplainer serviceSlug="mobile-app-development" />
           </div>
         </div>
       </section>
 
-      {/* BAND 2 (COMPACT VELLUM BAND): ZERO BOXES */}
+      {/* Mobile experience principles */}
       <section
         className="py-12 md:py-16 px-4 md:px-12 bg-[#faf8f5] border-y border-[#e7e2da] relative overflow-hidden"
         style={{
@@ -326,7 +326,7 @@ export default function MobileAppBody() {
         </div>
       </section>
 
-      {/* BAND 3 (PROGRESSIVE SWISS EDITORIAL TRACK): ZERO BOXES & DISTINCT FROM WAVE FAQ */}
+      {/* App release and deployment steps */}
       <section className="py-14 md:py-20 px-4 md:px-12 bg-gradient-to-b from-[#eef3fa] via-[#f3f6fc] to-[#f7f9fb]">
         <div className="max-w-[1440px] mx-auto space-y-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">

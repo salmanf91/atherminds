@@ -61,7 +61,7 @@ export default function WebAppProcessSection() {
           </Link>
         </div>
 
-        {/* Ascending Architectural Staircase (Unique to Web Applications, Zero Boxes) */}
+        {/* 4-stage delivery timeline */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 items-start pt-2">
           {LAUNCH_STAGES.map((st) => (
             <div key={st.step} className={`${st.stepUp} flex flex-col gap-4`}>

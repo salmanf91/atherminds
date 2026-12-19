@@ -81,7 +81,7 @@ body {
   animation-play-state: paused;
 }
 
-/* Ambient Orbs */
+/* Background ambient blurs */
 .orb {
   position: absolute;
   border-radius: 50%;
@@ -91,7 +91,7 @@ body {
   pointer-events: none;
 }
 
-/* Bespoke Motion Elements */
+/* Keyframe animation helpers */
 @keyframes glitch-enter {
   0% { opacity: 0; transform: translateY(20px) skewX(10deg); filter: drop-shadow(2px 0 0 rgba(239, 68, 68, 0.5)) drop-shadow(-2px 0 0 rgba(59, 130, 246, 0.5)); }
   10% { opacity: 0.5; transform: translateY(10px) skewX(-10deg); filter: drop-shadow(-2px 0 0 rgba(239, 68, 68, 0.5)) drop-shadow(2px 0 0 rgba(59, 130, 246, 0.5)); }
@@ -139,7 +139,7 @@ body {
   transition: opacity 0.5s ease-in-out;
 }
 
-/* Motion & Interactivity Additions */
+/* Scroll-triggered transitions and SVG stroke animations */
 @media (prefers-reduced-motion: no-preference) {
   .scroll-reveal {
     opacity: 0;
@@ -186,22 +186,22 @@ body {
     transition: all 0.3s ease;
   }
 
-  @keyframes pencil-draw {
+  @keyframes sketch-draw {
     0% { stroke-dashoffset: 400; opacity: 0.25; }
     100% { stroke-dashoffset: 0; opacity: 1; }
   }
 
-  @keyframes pencil-bob {
+  @keyframes sketch-bob {
     0%, 100% { transform: translate(0px, 0px) rotate(-12deg); }
     50% { transform: translate(6px, -6px) rotate(-6deg); }
   }
 
-  @keyframes zoozoo-bounce {
+  @keyframes explainer-bounce {
     0%, 100% { transform: translateY(0px); }
     50% { transform: translateY(-5px); }
   }
 
-  @keyframes zoozoo-rush {
+  @keyframes explainer-rush {
     0%, 100% { transform: translateX(-8px) rotate(-2deg); }
     50% { transform: translateX(8px) rotate(2deg); }
   }
@@ -211,38 +211,38 @@ body {
     50% { transform: scaleY(1.25); }
   }
 
-  .zoozoo-bounce {
-    animation: zoozoo-bounce 2.2s ease-in-out infinite;
+  .explainer-bounce {
+    animation: explainer-bounce 2.2s ease-in-out infinite;
   }
 
-  .zoozoo-rush {
-    animation: zoozoo-rush 1.1s ease-in-out infinite;
+  .explainer-rush {
+    animation: explainer-rush 1.1s ease-in-out infinite;
   }
 
-  .zoozoo-talk {
+  .explainer-talk {
     transform-origin: center;
     animation: talk-mouth 0.28s ease-in-out infinite;
   }
 
-  .pencil-stroke {
+  .sketch-stroke {
     stroke-dasharray: 400;
     stroke-dashoffset: 400;
-    animation: pencil-draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: sketch-draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
-  .pencil-stroke-delay-1 {
+  .sketch-stroke-delay-1 {
     stroke-dasharray: 400;
     stroke-dashoffset: 400;
-    animation: pencil-draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+    animation: sketch-draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
   }
 
-  .pencil-stroke-delay-2 {
+  .sketch-stroke-delay-2 {
     stroke-dasharray: 400;
     stroke-dashoffset: 400;
-    animation: pencil-draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.7s forwards;
+    animation: sketch-draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.7s forwards;
   }
 
-  .pencil-cursor-bob {
-    animation: pencil-bob 1.8s ease-in-out infinite;
+  .sketch-cursor-bob {
+    animation: sketch-bob 1.8s ease-in-out infinite;
   }
 }

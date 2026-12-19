@@ -153,10 +153,10 @@ export default function CaseStudiesPageBody() {
 
   return (
     <>
-      {/* SECTION 1: INTERACTIVE PROJECT DOSSIER STAGE (CRISP STUDIO WHITE, ZERO BOXES) */}
+      {/* Interactive case study showcase */}
       <section className="py-16 md:py-24 px-4 md:px-12 bg-white relative overflow-hidden">
         <div className="max-w-[1440px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* LEFT (5 cols): Open Project Selector Rail */}
+          {/* Project selector list */}
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-2">
               <span className="inline-flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-[#004f2c]">
@@ -219,7 +219,7 @@ export default function CaseStudiesPageBody() {
             </div>
           </div>
 
-          {/* RIGHT (7 cols): Open Storyboard Stage */}
+          {/* Active project details */}
           <div className="lg:col-span-7 space-y-7 pt-2">
             {/* Stage Header + Cycle Buttons */}
             <div className="flex flex-wrap items-center justify-between gap-4">
@@ -306,7 +306,7 @@ export default function CaseStudiesPageBody() {
         </div>
       </section>
 
-      {/* SECTION 2: ALL 5 PROJECTS AT A GLANCE — DEEP TEAL-OCEAN STAGGERED STREAM (ZERO BOXES) */}
+      {/* Project summary grid */}
       <section className="py-18 md:py-24 px-4 md:px-12 bg-gradient-to-br from-[#033249] via-[#064a63] to-[#0b5c4b] text-white relative overflow-hidden">
         <svg
           aria-hidden="true"
@@ -377,7 +377,7 @@ export default function CaseStudiesPageBody() {
         </div>
       </section>
 
-      {/* SECTION 3: CONVERSION HORIZON */}
+      {/* Bottom call to action */}
       <section
         id="final-cta"
         className="py-16 md:py-20 px-4 md:px-12 bg-gradient-to-b from-[#d8f1e5] via-[#eef6fc] to-[#ffffff]"

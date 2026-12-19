@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import PencilExplainerVideo from '@/components/PencilExplainerVideo';
+import ProcessExplainer from '@/components/ProcessExplainer';
 
 const PRODUCT_MODULES = [
   {
@@ -76,7 +76,7 @@ function RiskSketch() {
       <text x="82" y="26" fill="#9a3412" fontSize="10" fontWeight="bold" fontFamily="monospace">
         9+ Mos?
       </text>
-      <path d="M84 36 Q102 44 114 58" stroke="#9a3412" strokeWidth="2.2" strokeDasharray="3 3" className="pencil-stroke" />
+      <path d="M84 36 Q102 44 114 58" stroke="#9a3412" strokeWidth="2.2" strokeDasharray="3 3" className="sketch-stroke" />
     </svg>
   );
 }
@@ -89,7 +89,7 @@ function RocketV1Sketch() {
       <rect x="24" y="42" width="24" height="18" rx="4" stroke="#0a5bbe" strokeWidth="2" fill="#ffffff" />
       <rect x="54" y="32" width="24" height="28" rx="4" stroke="#0a5bbe" strokeWidth="2" fill="#ffffff" />
       <rect x="84" y="18" width="26" height="42" rx="4" stroke="#0d8a60" strokeWidth="2.2" fill="#ffffff" />
-      <path d="M22 32 Q62 22 118 12" stroke="#0d8a60" strokeWidth="2.6" strokeLinecap="round" className="pencil-stroke" />
+      <path d="M22 32 Q62 22 118 12" stroke="#0d8a60" strokeWidth="2.6" strokeLinecap="round" className="sketch-stroke" />
       <path d="M110 9 L120 12 L114 21" stroke="#0d8a60" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
       <text x="128" y="42" fill="#0c5d43" fontSize="10.5" fontWeight="bold" fontFamily="monospace">
         V1 Live ✓
@@ -113,15 +113,15 @@ export default function ProductEngineeringBody() {
 
   return (
     <>
-      {/* BAND 1 (SILK PORCELAIN): STEP-BY-STEP VIDEO (LHS) + INTERACTIVE V1 SCOPE PICKER (RHS) */}
-      <section className="py-14 md:py-20 px-4 md:px-12 bg-gradient-to-b from-[#ffffff] to-[#f6f8fb]">
+      {/* Product engineering guide and v1 scope selector */}
+      <section className="py-14 md:py-20 px-5 sm:px-6 md:px-12 bg-gradient-to-b from-[#ffffff] to-[#f6f8fb]">
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          {/* LHS (5 cols): Self-Explaining Step-by-Step Guide */}
+          {/* 4-step interactive explainer */}
           <div className="lg:col-span-5">
-            <PencilExplainerVideo serviceSlug="product-engineering" />
+            <ProcessExplainer serviceSlug="product-engineering" />
           </div>
 
-          {/* RHS (7 cols): Borderless Interactive First-Version Scope Estimator */}
+          {/* Interactive MVP scope builder */}
           <div className="lg:col-span-7 flex flex-col justify-between gap-6 py-2">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200/90 pb-5">
               <div>
@@ -139,7 +139,7 @@ export default function ProductEngineeringBody() {
               </div>
             </div>
 
-            {/* Clean Hairline-Divided Interactive Toggles (Zero Heavy Boxes) */}
+            {/* MVP feature toggles */}
             <div className="divide-y divide-slate-200/80 my-auto">
               {PRODUCT_MODULES.map((m) => {
                 const active = selected.includes(m.id);
@@ -148,17 +148,15 @@ export default function ProductEngineeringBody() {
                     key={m.id}
                     type="button"
                     onClick={() => toggle(m.id)}
-                    className={`w-full py-4 pl-4 text-left transition-all cursor-pointer border-l-2 flex items-start justify-between gap-4 group ${
-                      active
-                        ? 'border-[#0a5bbe] bg-[#eef5fc]/45'
-                        : 'border-transparent opacity-65 hover:opacity-100'
-                    }`}
+                    className={`w-full py-4 pl-4 text-left transition-all cursor-pointer border-l-2 flex items-start justify-between gap-4 group ${active
+                      ? 'border-[#0a5bbe] bg-[#eef5fc]/45'
+                      : 'border-transparent opacity-65 hover:opacity-100'
+                      }`}
                   >
                     <div className="flex items-start gap-3.5">
                       <span
-                        className={`material-symbols-outlined text-xl mt-0.5 shrink-0 transition-colors ${
-                          active ? 'text-[#0d8a60]' : 'text-slate-400'
-                        }`}
+                        className={`material-symbols-outlined text-xl mt-0.5 shrink-0 transition-colors ${active ? 'text-[#0d8a60]' : 'text-slate-400'
+                          }`}
                       >
                         {active ? 'check_circle' : 'add_circle_outline'}
                       </span>
@@ -194,9 +192,9 @@ export default function ProductEngineeringBody() {
         </div>
       </section>
 
-      {/* BAND 2 (WARM VELLUM DRAFTING SPLIT): OVER-BUILDING TRAP VS FOCUSED V1 LAUNCH (ZERO BOXES) */}
+      {/* Over-building vs. focused MVP launch comparison */}
       <section
-        className="py-14 md:py-18 px-4 md:px-12 bg-[#faf8f5] border-y border-[#e7e2da] relative overflow-hidden"
+        className="py-14 md:py-20 px-5 sm:px-6 md:px-12 bg-[#faf8f5] border-y border-[#e7e2da] relative overflow-hidden"
         style={{
           backgroundImage: 'radial-gradient(#d6d0c6 1px, transparent 1px)',
           backgroundSize: '26px 26px',
@@ -269,8 +267,8 @@ export default function ProductEngineeringBody() {
         </div>
       </section>
 
-      {/* BAND 3 (COOL MIST TRANSITION): 3 LEFT-ACCENT ARCHITECTURAL PHASES (ZERO BOXES) */}
-      <section className="py-16 md:py-22 px-4 md:px-12 bg-gradient-to-b from-[#eef3fa] via-[#f3f6fc] to-[#f7f9fb]">
+      {/* Three product engineering phases */}
+      <section className="py-16 md:py-20 px-5 sm:px-6 md:px-12 bg-gradient-to-b from-[#eef3fa] via-[#f3f6fc] to-[#f7f9fb]">
         <div className="max-w-[1440px] mx-auto space-y-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl">
