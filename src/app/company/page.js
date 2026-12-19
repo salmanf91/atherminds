@@ -16,9 +16,9 @@ export const metadata = {
   ],
   alternates: { canonical: '/company' },
   openGraph: {
-    title: 'About Atherminds | Engineering Intelligence at Scale',
+    title: 'About Atherminds | Custom Software & ERPNext Studio in Mangaluru',
     description:
-      'Senior engineering, weekly live visibility, and 100% client-owned software infrastructure.',
+      'Senior engineering, weekly Friday demos, and 100% client-owned software built in Mangaluru, India.',
     url: 'https://atherminds.com/company',
     siteName: 'Atherminds',
     locale: 'en_US',
@@ -26,9 +26,9 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'About Atherminds | Engineering Intelligence at Scale',
+    title: 'About Atherminds | Custom Software & ERPNext Studio in Mangaluru',
     description:
-      'Senior engineering, weekly live visibility, and 100% client-owned software infrastructure.',
+      'Senior engineering, weekly Friday demos, and 100% client-owned software built in Mangaluru, India.',
     creator: '@atherminds',
   },
   robots: { index: true, follow: true },
@@ -57,10 +57,10 @@ export default function CompanyPage() {
         <ServiceBanner
           order="COMPANY"
           title="About Atherminds"
-          subtitle="Precision in Infrastructure—the engineering partner behind reliable, client-owned software systems."
+          subtitle="Custom software, ERPNext implementation, and Tally sync—built cleanly in Mangaluru and owned 100% by your team."
           icon="domain"
           metricLabel="DELIVERY"
-          metricValue="150+ CLIENTS"
+          metricValue="WEEKLY DEMOS"
           ctaLabel="Work With Us"
           parentLabel=""
           parentHref=""

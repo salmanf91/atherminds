@@ -211,7 +211,7 @@ export default function CloudSolutionsBody() {
                 <span className="w-2 h-2 rounded-full bg-sage-deep" />
                 <span>Automatic daily encrypted backups included</span>
               </div>
-              <span className="font-bold text-sage-deep">99.99% Uptime Setup</span>
+              <span className="font-bold text-sage-deep">Own-Cloud Backup Setup</span>
             </div>
           </div>
 

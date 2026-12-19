@@ -80,8 +80,8 @@ export default function ServicePageTemplate({
           subtitle={service.shortDesc}
           icon={service.icon}
           codeLabel={service.slug.replace(/-/g, '_').slice(0, 12).toUpperCase()}
-          metricLabel="RELIABILITY"
-          metricValue="99.99% ONLINE"
+          metricLabel={service.bannerMetric?.label || 'DELIVERY'}
+          metricValue={service.bannerMetric?.value || 'WEEKLY DEMOS'}
           ctaLabel="Get Estimate"
           parentHref="/services"
           theme="ocean"

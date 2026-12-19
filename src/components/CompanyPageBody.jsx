@@ -43,7 +43,7 @@ const COMPANY_PILLARS = [
     tag: 'BUILT TO LAST',
     title: 'Infrastructure That Scales Quietly',
     summary:
-      'Clean architecture, sub-5ms query discipline, and AES-256 encryption built for long-term growth.',
+      'Clean architecture, indexed database queries, and encrypted connections built for long-term growth.',
     icon: 'hub',
     gradient: 'from-sage-deep to-cobalt',
     stagger: 'sm:pl-6',
@@ -79,27 +79,27 @@ const CULTURE_CONTRASTS = [
 
 const SECURITY_ORBS = [
   {
-    value: '99.999%',
-    label: 'Uptime Standard',
-    style: 'bg-gradient-to-br from-ink to-sage-deep text-white shadow-[0_20px_45px_-14px_rgba(19,170,112,0.45)]',
+    value: '100%',
+    label: 'Source Code Owned',
+    style: 'bg-gradient-to-br from-ink to-sage-deep text-white shadow-[var(--shadow-soft)]',
     offset: 'translate-y-2',
   },
   {
-    value: '< 5ms',
-    label: 'Query Execution',
-    style: 'bg-white text-cobalt shadow-[0_18px_40px_-14px_rgba(10,91,190,0.2)]',
+    value: 'Weekly',
+    label: 'Friday Live Demos',
+    style: 'bg-white text-cobalt shadow-[var(--shadow-soft)]',
     offset: '-translate-y-3',
   },
   {
-    value: 'AES-256',
-    label: 'GCM Encryption',
-    style: 'bg-white text-ink shadow-[0_18px_40px_-14px_rgba(15,27,51,0.14)]',
+    value: 'Daily',
+    label: 'Automated Backups',
+    style: 'bg-white text-ink shadow-[var(--shadow-soft)]',
     offset: 'translate-y-3',
   },
   {
-    value: '0',
-    label: 'Data Breaches',
-    style: 'bg-gradient-to-br from-cobalt to-cobalt-deep text-white shadow-[0_20px_45px_-14px_rgba(3,113,214,0.45)]',
+    value: 'Your',
+    label: 'Own Cloud Account',
+    style: 'bg-gradient-to-br from-cobalt to-cobalt-deep text-white shadow-[var(--shadow-soft)]',
     offset: '-translate-y-2',
   },
 ];
@@ -107,8 +107,8 @@ const SECURITY_ORBS = [
 const TRUST_GUARANTEES = [
   {
     icon: 'shield_lock',
-    title: 'Zero-Trust Access & Encryption',
-    desc: 'Strict role verification, TLS in transit, and AES-256 GCM encryption at rest built into every layer.',
+    title: 'Role-Based Access & Encryption',
+    desc: 'Strict user permissions, encrypted HTTPS/TLS traffic, and protected database backups built into every layer.',
     stagger: 'sm:ml-0',
   },
   {
@@ -236,9 +236,9 @@ export default function CompanyPageBody() {
               </div>
 
               <div className="px-5 py-3.5 rounded-[12px] bg-white border border-line shadow-[var(--shadow-soft)] flex items-center gap-3">
-                <span className="text-xl sm:text-2xl font-black text-sage-deep">99.99%</span>
+                <span className="text-xl sm:text-2xl font-black text-sage-deep">Weekly</span>
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600">
-                  Uptime Standard
+                  Friday Demos
                 </span>
               </div>
 

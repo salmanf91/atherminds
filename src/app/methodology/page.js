@@ -6,7 +6,7 @@ import MethodologyPageBody from '@/components/MethodologyPageBody';
 export const metadata = {
   title: 'Engineering Methodology | Clear Weekly Delivery & Ownership | Atherminds',
   description:
-    'Discover the Atherminds 4-stage software engineering methodology—Analyze, Architect, Execute weekly working demos, and Optimize for 99.99% reliability with 100% ownership.',
+    'Discover the Atherminds 4-stage software engineering methodology—Analyze, Architect, Execute weekly Friday demos, and Optimize with daily backups and 100% client code ownership.',
   keywords: [
     'Software Engineering Methodology',
     'Agile Weekly Software Delivery',

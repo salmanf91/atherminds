@@ -96,8 +96,8 @@ export default function WebApplicationsPage() {
           subtitle="Interactive online portals, booking tools, and fast browser apps built to win customers."
           icon="language"
           codeLabel="WEB-APPS"
-          metricLabel="PAGE SPEED"
-          metricValue="99 / 100 FAST"
+          metricLabel={service.bannerMetric?.label || 'DELIVERY'}
+          metricValue={service.bannerMetric?.value || 'WEEKLY DEMOS'}
           ctaLabel="Get Estimate"
           parentHref="/services"
           theme="ocean"

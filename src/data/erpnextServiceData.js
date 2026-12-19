@@ -1,6 +1,7 @@
 export const erpnextService = {
   slug: 'erpnext-implementation',
   order: '07',
+  bannerMetric: { label: 'LICENSING', value: '₹0 PER SEAT' },
   name: 'ERPNext Implementation',
   shortDesc:
     'Run sales, inventory, purchasing, HR, and GST billing from one clean ERPNext system with zero per-seat SaaS rent.',
@@ -103,7 +104,7 @@ export const erpnextService = {
       badge: 'Accounting & Web Sync',
       title: 'Tally Sync, E-Commerce & Lead Dashboard Bridges',
       description:
-        'Connect ERPNext seamlessly with Tally accounting, your online storefront, and lead follow-up dashboards so every order and invoice stays synced.',
+        'Connect ERPNext directly with Tally accounting, your online storefront, and lead follow-up dashboards so every order and invoice stays synced.',
     },
     {
       icon: 'upload_file',
@@ -137,14 +138,14 @@ export const erpnextService = {
     },
     {
       sector: 'Manufacturing & Assembly',
-      accent: '#0371D6',
+      accent: '#2F6BCB',
       icon: 'precision_manufacturing',
       solution: 'Bills of Materials (BOM), Work Orders & Raw Material Planning',
       impact: 'Accurate production costing and automatic reorder alerts before stock runs out.',
     },
     {
       sector: 'Services & Agencies',
-      accent: '#13AA70',
+      accent: '#2E7D55',
       icon: 'work',
       solution: 'CRM Pipelines, Project Milestones & Automated Billing',
       impact: 'Connects lead follow-ups, project hours, and client invoicing in one unified flow.',

@@ -59,7 +59,7 @@ const TIMELINE_CHAPTERS = [
     snapshotLines: [
       'Existing customer & stock records verified',
       '2-minute training guides for every employee',
-      'Daily automatic backups & 99.99% uptime ✓',
+      'Daily automatic backups & own-cloud deployment ✓',
     ],
   },
 ];
