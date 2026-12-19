@@ -1,5 +1,5 @@
-import ServiceNavbar from '@/components/ServiceNavbar';
-import ServiceFooter from '@/components/ServiceFooter';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 import ServiceBanner from '@/components/ServiceBanner';
 import CompanyPageBody from '@/components/CompanyPageBody';
 
@@ -51,7 +51,7 @@ export default function CompanyPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <ServiceNavbar />
+      <Navbar overDarkHero />
 
       <main className="flex-1 flex flex-col">
         <ServiceBanner
@@ -70,7 +70,7 @@ export default function CompanyPage() {
         <CompanyPageBody />
       </main>
 
-      <ServiceFooter />
+      <Footer />
     </div>
   );
 }

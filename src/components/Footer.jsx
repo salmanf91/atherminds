@@ -1,117 +1,132 @@
-'use client';
-
-import { useState } from 'react';
 import Link from 'next/link';
+import { servicesList } from '@/data/servicesData';
+import { COMPANY, getWhatsAppHref } from '@/data/company';
+import { SparkDivider, SparkMark } from '@/components/SparkMotif';
 
+/**
+ * Shared dark footer used across Home and all inner pages.
+ */
 export default function Footer() {
-  const [imgError, setImgError] = useState(false);
+  const year = 2026;
+  const whatsappHref = getWhatsAppHref();
+  const isExternalWhatsapp = Boolean(COMPANY.whatsappNumber);
 
   return (
-    <footer id="company" className="glass-nav border-t border-black/10 w-full py-12 px-4 md:px-12 relative z-10 bg-white m-0 mb-0">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12 max-w-[1280px] mx-auto">
-        {/* Left Column: Brand & Mission */}
-        <div className="col-span-1 md:col-span-2 flex flex-col gap-4">
-          <a href="#" className="flex items-center gap-2 self-start">
-            {!imgError ? (
-              <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcnxSVoC44oyuujafpxXAJDjY1kgQXVGokpZS3QDxE14yGVMBd_gQnvhsQ6iM71MaZteiRYFv7qq4qvef19Dno3gRzbQPIxgw3Z23_leM9LJUizOlg6TO1wDpaL4E-2ah73NWTnE9nO_1ajEF8Yjb61vpLhmZV7Q5DpmwjarSEYy2CdWrIOmFhAoGPTnoRoZVKL_GsF3OFmZI7mpCIv9WZr4e_ubvr4B2xtHX6CQvJwL50w2NjUP8K_jJzbacpDz9gWZ8"
-                alt="Atherminds Logo"
-                className="h-8 object-contain self-start"
-                onError={() => setImgError(true)}
-              />
-            ) : (
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-ink to-sage-deep flex items-center justify-center text-white font-bold text-lg">
-                  A
-                </div>
-                <span className="font-bold text-xl tracking-tight text-ink">
-                  Atherminds
-                </span>
-              </div>
-            )}
-          </a>
+    <footer className="w-full bg-night bg-grain text-white border-t border-line-dark">
+      <div className="container-page px-5 sm:px-6 md:px-12 py-14 space-y-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
+          {/* Brand wordmark and summary */}
+          {/* TODO(owner): provide white/light SVG wordmark variant for dark footer background */}
+          <div className="md:col-span-5 space-y-4">
+            <Link href="/" className="inline-flex items-center gap-2.5">
+              <SparkMark className="w-6 h-6 shrink-0" />
+              <span className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                {COMPANY.name}
+              </span>
+            </Link>
 
-          <p className="text-slate-ink text-sm md:text-base max-w-sm mt-1 font-medium leading-relaxed">
-            Precision in Infrastructure. We build the silent engines that power modern enterprise intelligence.
-          </p>
+            <p className="text-sm text-ink-muted max-w-sm leading-relaxed">
+              {COMPANY.tagline}
+            </p>
 
-          <p className="text-xs uppercase font-semibold text-black/50 mt-4 tracking-wider">
-            © 2024 Atherminds Engineering. All rights reserved.
-          </p>
+            {/* Contact summary from src/data/company.js */}
+            <div className="space-y-1.5 pt-2 text-sm text-ink-muted">
+              <p>{COMPANY.streetAddress || COMPANY.displayLocation}</p>
+              <p>
+                <a
+                  href={`mailto:${COMPANY.email}`}
+                  className="text-white hover:text-sage-soft transition-colors font-medium"
+                >
+                  {COMPANY.email}
+                </a>
+              </p>
+              {COMPANY.phone && COMPANY.phoneHref && (
+                <p>
+                  <a
+                    href={COMPANY.phoneHref}
+                    className="text-white hover:text-sage-soft transition-colors font-medium"
+                  >
+                    {COMPANY.phone}
+                  </a>
+                </p>
+              )}
+              <p className="pt-1">
+                <Link
+                  href={whatsappHref}
+                  target={isExternalWhatsapp ? '_blank' : undefined}
+                  rel={isExternalWhatsapp ? 'noopener noreferrer' : undefined}
+                  className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-sage-soft hover:underline"
+                >
+                  WhatsApp / Direct Consultation →
+                </Link>
+              </p>
+            </div>
+          </div>
+
+          {/* Services column generated from servicesList */}
+          <div className="md:col-span-4 space-y-3">
+            <h3 className="type-mono-label text-sage-soft">Services</h3>
+            <ul className="space-y-2.5">
+              {servicesList.map((srv) => (
+                <li key={srv.slug}>
+                  <Link
+                    href={`/services/${srv.slug}`}
+                    className="text-sm text-ink-muted hover:text-white transition-colors"
+                  >
+                    {srv.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Company & Legal column */}
+          <div className="md:col-span-3 space-y-3">
+            <h3 className="type-mono-label text-sage-soft">Company &amp; Legal</h3>
+            <ul className="space-y-2.5">
+              <li>
+                <Link href="/methodology" className="text-sm text-ink-muted hover:text-white transition-colors">
+                  Methodology
+                </Link>
+              </li>
+              <li>
+                <Link href="/case-studies" className="text-sm text-ink-muted hover:text-white transition-colors">
+                  Case Studies
+                </Link>
+              </li>
+              <li>
+                <Link href="/company" className="text-sm text-ink-muted hover:text-white transition-colors">
+                  About Atherminds
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="text-sm text-ink-muted hover:text-white transition-colors">
+                  Book Architecture Audit
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy" className="text-sm text-ink-muted hover:text-white transition-colors">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="text-sm text-ink-muted hover:text-white transition-colors">
+                  Terms of Service
+                </Link>
+              </li>
+            </ul>
+          </div>
         </div>
 
-        {/* Platform Column */}
-        <div className="col-span-1 flex flex-col gap-3">
-          <h4 className="text-xs uppercase tracking-wider text-ink mb-2 font-bold">
-            Platform
-          </h4>
-          <a
-            href="#solutions"
-            className="text-sm text-slate-ink hover:text-sage-deep transition-colors font-medium"
-          >
-            Solutions
-          </a>
-          <Link
-            href="/methodology"
-            className="text-sm text-slate-ink hover:text-sage-deep transition-colors font-medium"
-          >
-            Methodology
-          </Link>
-          <Link
-            href="/case-studies"
-            className="text-sm text-slate-ink hover:text-sage-deep transition-colors font-medium"
-          >
-            Case Studies
-          </Link>
-          <a
-            href="#specs"
-            className="text-sm text-slate-ink hover:text-sage-deep transition-colors font-medium"
-          >
-            Infrastructure Specs
-          </a>
-        </div>
+        <SparkDivider dark />
 
-        {/* Company Column */}
-        <div className="col-span-1 flex flex-col gap-3">
-          <h4 className="text-xs uppercase tracking-wider text-ink mb-2 font-bold">
-            Company
-          </h4>
-          <a
-            href="#architecture"
-            className="text-sm text-slate-ink hover:text-sage-deep transition-colors font-medium"
-          >
-            Architecture
-          </a>
-          <a
-            href="#specs"
-            className="text-sm text-slate-ink hover:text-sage-deep transition-colors font-medium"
-          >
-            Security &amp; Certifications
-          </a>
-          <Link
-            href="/company"
-            className="text-sm text-slate-ink hover:text-sage-deep transition-colors font-medium"
-          >
-            About Company
-          </Link>
-          <Link
-            href="/contact"
-            className="text-sm text-slate-ink hover:text-sage-deep transition-colors font-medium"
-          >
-            Contact Engineering
-          </Link>
-          <Link
-            href="/privacy"
-            className="text-sm text-slate-ink hover:text-sage-deep transition-colors font-medium"
-          >
-            Privacy Policy
-          </Link>
-          <Link
-            href="/terms"
-            className="text-sm text-slate-ink hover:text-sage-deep transition-colors font-medium"
-          >
-            Terms of Service
-          </Link>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-ink-muted">
+          <p>
+            © {year} {COMPANY.legalName}. All rights reserved.
+          </p>
+          <p className="font-mono text-[11px] text-ink-muted">
+            {COMPANY.displayLocation}
+          </p>
         </div>
       </div>
     </footer>

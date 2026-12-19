@@ -1,5 +1,5 @@
-import ServiceNavbar from '@/components/ServiceNavbar';
-import ServiceFooter from '@/components/ServiceFooter';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 import ServiceBanner from '@/components/ServiceBanner';
 import ServiceFaqAndCta from '@/components/ServiceFaqAndCta';
 import { servicesList } from '@/data/servicesData';
@@ -69,7 +69,7 @@ export default function ServicePageTemplate({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      <ServiceNavbar />
+      <Navbar overDarkHero />
 
       <main className="flex-1 flex flex-col">
         {/* Service header banner */}
@@ -101,7 +101,7 @@ export default function ServicePageTemplate({
         />
       </main>
 
-      <ServiceFooter />
+      <Footer />
     </div>
   );
 }

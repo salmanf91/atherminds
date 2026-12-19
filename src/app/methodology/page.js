@@ -1,5 +1,5 @@
-import ServiceNavbar from '@/components/ServiceNavbar';
-import ServiceFooter from '@/components/ServiceFooter';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 import ServiceBanner from '@/components/ServiceBanner';
 import MethodologyPageBody from '@/components/MethodologyPageBody';
 
@@ -50,7 +50,7 @@ export default function MethodologyPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <ServiceNavbar />
+      <Navbar overDarkHero />
 
       <main className="flex-1 flex flex-col">
         {/* Page banner */}
@@ -71,7 +71,7 @@ export default function MethodologyPage() {
         <MethodologyPageBody />
       </main>
 
-      <ServiceFooter />
+      <Footer />
     </div>
   );
 }

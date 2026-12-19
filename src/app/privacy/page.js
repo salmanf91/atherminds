@@ -1,5 +1,5 @@
-import ServiceNavbar from '@/components/ServiceNavbar';
-import ServiceFooter from '@/components/ServiceFooter';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 import ServiceBanner from '@/components/ServiceBanner';
 
 export const metadata = {
@@ -16,7 +16,7 @@ export const metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <div className="relative w-full overflow-hidden flex flex-col min-h-screen bg-paper">
-      <ServiceNavbar />
+      <Navbar overDarkHero />
 
       <main className="flex-1 flex flex-col">
         <ServiceBanner
@@ -80,7 +80,7 @@ export default function PrivacyPolicyPage() {
         </section>
       </main>
 
-      <ServiceFooter />
+      <Footer />
     </div>
   );
 }

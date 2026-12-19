@@ -1,5 +1,5 @@
-import ServiceNavbar from '@/components/ServiceNavbar';
-import ServiceFooter from '@/components/ServiceFooter';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 import ServiceBanner from '@/components/ServiceBanner';
 import WebAppCreativeShowcase from '@/components/WebAppCreativeShowcase';
 import WebAppProcessSection from '@/components/WebAppProcessSection';
@@ -86,7 +86,7 @@ export default function WebApplicationsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      <ServiceNavbar />
+      <Navbar overDarkHero />
 
       <main className="flex-1 flex flex-col">
         {/* Page banner */}
@@ -121,7 +121,7 @@ export default function WebApplicationsPage() {
         />
       </main>
 
-      <ServiceFooter />
+      <Footer />
     </div>
   );
 }
