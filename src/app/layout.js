@@ -4,6 +4,7 @@ import {
   JetBrains_Mono,
   Plus_Jakarta_Sans,
 } from 'next/font/google';
+import { COMPANY } from '@/data/company';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -74,10 +75,20 @@ export default function RootLayout({ children }) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Atherminds',
+    name: COMPANY.name,
+    legalName: COMPANY.legalName,
     url: 'https://atherminds.com',
-    description:
-      'Engineering Intelligence at Scale. Architecting robust, high-performance infrastructure for modern enterprises.',
+    email: COMPANY.email,
+    description: COMPANY.tagline,
+    address: {
+      '@type': 'PostalAddress',
+      ...(COMPANY.streetAddress ? { streetAddress: COMPANY.streetAddress } : {}),
+      addressLocality: COMPANY.city,
+      addressRegion: COMPANY.state,
+      addressCountry: 'IN',
+    },
+    ...(COMPANY.phone ? { telephone: COMPANY.phone } : {}),
+    ...(COMPANY.sameAs.length > 0 ? { sameAs: COMPANY.sameAs } : {}),
   };
 
   return (

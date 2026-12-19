@@ -36,17 +36,9 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="relative w-full overflow-hidden flex flex-col min-h-screen">
-      {/* Ambient Decorative Orbs - constrained in a fixed non-scrolling layer */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10" aria-hidden="true">
-        <div className="orb bg-teal-200/40 w-[600px] h-[600px] -top-[200px] -left-[200px]" />
-        <div className="orb bg-blue-200/40 w-[800px] h-[800px] top-[20%] -right-[300px]" />
-        <div className="orb bg-emerald-100/40 w-[700px] h-[700px] top-[55%] -left-[200px]" />
-        <div className="orb bg-indigo-100/30 w-[800px] h-[800px] bottom-0 -right-[200px]" />
-      </div>
-
+    <div className="relative w-full overflow-hidden flex flex-col min-h-screen bg-paper text-ink">
       {/* Navigation Bar */}
-      <Navbar />
+      <Navbar overDarkHero />
 
       {/* Main Content Sections */}
       <main className="flex-1 flex flex-col m-0 p-0" id="main-content">

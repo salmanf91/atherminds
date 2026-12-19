@@ -1,297 +1,155 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
-import Link from 'next/link';
-import Icon from '@/components/Icon';
+import { useState, useEffect } from 'react';
+import { ButtonLink } from '@/components/ui/Button';
+import Card from '@/components/ui/Card';
+import { SparkMark, SparkSystemFlow } from '@/components/SparkMotif';
+
+const SLIDES = [
+  {
+    eyebrow: '100% Client-Owned Software',
+    titleLead: 'Custom Software & ERP',
+    titleHighlight: 'Built Around Your Team.',
+    description:
+      'Replace disconnected spreadsheets and rigid SaaS tools with fast web portals, mobile apps, ERPNext systems, and automated Tally sync—with zero per-seat fees.',
+    primaryLabel: 'Book Free Architecture Audit',
+    primaryHref: '/contact',
+    secondaryLabel: 'View Case Studies',
+    secondaryHref: '/case-studies',
+  },
+  {
+    eyebrow: 'Weekly Friday Live Demos',
+    titleLead: 'Clear Scope. Calm',
+    titleHighlight: 'Weekly Delivery.',
+    description:
+      'Approve clickable screen previews before coding begins, test real working updates every Friday, and launch with zero downtime.',
+    primaryLabel: 'See Our Methodology',
+    primaryHref: '/methodology',
+    secondaryLabel: 'About Company',
+    secondaryHref: '/company',
+  },
+  {
+    eyebrow: 'SEO, CRM & Cloud Scale',
+    titleLead: 'Platforms Engineered',
+    titleHighlight: 'For Growth & Speed.',
+    description:
+      'From SEO-ready e-commerce storefronts and custom lead dashboards to resilient AWS and Google Cloud infrastructure built for 99.99% reliability.',
+    primaryLabel: 'Explore Services',
+    primaryHref: '#solutions',
+    secondaryLabel: 'Contact Engineering',
+    secondaryHref: '/contact',
+  },
+];
+
+const HERO_STATS = [
+  { value: '100%', label: 'Client IP Ownership' },
+  { value: 'Weekly', label: 'Friday Live Demos' },
+  { value: '< 24 hrs', label: 'Engineering Response' },
+];
 
 export default function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const containerRef = useRef(null);
 
-  const slides = [
-    {
-      badgeText: '100% Client-Owned Software',
-      badgeColor: '#13AA70',
-      badgeBg: 'bg-sage/10',
-      badgeBorder: 'border-sage/20',
-      titlePrimary: 'Custom Software & ERP',
-      titleSecondary: 'Built Around Your Team.',
-      titleSecondaryColor: 'text-cobalt',
-      description:
-        'Replace disconnected spreadsheets and rigid SaaS tools with fast web portals, mobile apps, ERPNext systems, and automated Tally sync—with zero per-seat fees.',
-      primaryButtonText: 'Start Your Project',
-      primaryHref: '/contact',
-      secondaryButtonText: 'View Case Studies',
-      secondaryHref: '/case-studies',
-      buttonColor: 'bg-cobalt hover:bg-cobalt-deep text-white',
-    },
-    {
-      badgeText: 'Weekly Friday Live Demos',
-      badgeColor: '#0a5bbe',
-      badgeBg: 'bg-cobalt/10',
-      badgeBorder: 'border-secondary/20',
-      titlePrimary: 'Clear Scope. Calm',
-      titleSecondary: 'Weekly Delivery.',
-      titleSecondaryColor: 'text-sage-deep',
-      description:
-        'Approve clickable screen previews before coding begins, test real working updates every Friday, and launch with zero downtime.',
-      primaryButtonText: 'See Our Methodology',
-      primaryHref: '/methodology',
-      secondaryButtonText: 'About Company',
-      secondaryHref: '/company',
-      buttonColor: 'bg-cobalt hover:bg-sage-deep text-white',
-    },
-    {
-      badgeText: 'SEO, CRM & Cloud Scale',
-      badgeColor: '#3c4459',
-      badgeBg: 'bg-tertiary/10',
-      badgeBorder: 'border-tertiary/20',
-      titlePrimary: 'Platforms Engineered',
-      titleSecondary: 'For Growth & Speed.',
-      titleSecondaryColor: 'text-cobalt',
-      description:
-        'From SEO-ready e-commerce storefronts and custom lead dashboards to resilient AWS and Google Cloud infrastructure built for 99.99% reliability.',
-      primaryButtonText: 'Explore Solutions',
-      primaryHref: '#solutions',
-      secondaryButtonText: 'Contact Engineering',
-      secondaryHref: '/contact',
-      buttonColor: 'bg-cobalt hover:bg-cobalt-deep text-white',
-    },
-  ];
-
-  // Auto-advance slides every 6 seconds
   useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return undefined;
+
     const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 6000);
+      setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
+    }, 6500);
     return () => clearInterval(timer);
-  }, [slides.length]);
-
-  // Three.js 3D Background setup
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    let animationFrameId;
-    let renderer, scene, camera, core, nodesGroup;
-
-    const initThree = () => {
-      if (typeof window === 'undefined' || !window.THREE) {
-        return undefined;
-      }
-
-      const THREE = window.THREE;
-      const width = container.clientWidth || window.innerWidth;
-      const height = container.clientHeight || window.innerHeight;
-
-      scene = new THREE.Scene();
-      camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
-      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-      renderer.setSize(width, height);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-
-      // Clear container and append canvas
-      container.innerHTML = '';
-      container.appendChild(renderer.domElement);
-
-      const coreGeometry = new THREE.IcosahedronGeometry(1.5, 2);
-      const coreMaterial = new THREE.MeshPhongMaterial({
-        color: 0x006a3c,
-        emissive: 0x004d2c,
-        shininess: 100,
-        transparent: true,
-        opacity: 0.85,
-        wireframe: true,
-      });
-      core = new THREE.Mesh(coreGeometry, coreMaterial);
-      scene.add(core);
-
-      nodesGroup = new THREE.Group();
-      const nodeGeometry = new THREE.SphereGeometry(0.09, 16, 16);
-      const nodeMaterial = new THREE.MeshBasicMaterial({ color: 0x0a5bbe });
-
-      for (let i = 0; i < 40; i++) {
-        const node = new THREE.Mesh(nodeGeometry, nodeMaterial);
-        const angle = (i / 40) * Math.PI * 2;
-        const radius = 3 + Math.random() * 0.5;
-        node.position.set(
-          Math.cos(angle) * radius,
-          (Math.random() - 0.5) * 2,
-          Math.sin(angle) * radius
-        );
-        nodesGroup.add(node);
-      }
-      scene.add(nodesGroup);
-
-      const ambientLight = new THREE.AmbientLight(0xffffff, 0.55);
-      scene.add(ambientLight);
-      const pointLight = new THREE.PointLight(0xffffff, 1.2);
-      pointLight.position.set(5, 5, 5);
-      scene.add(pointLight);
-
-      camera.position.z = 7;
-
-      const animate = () => {
-        animationFrameId = requestAnimationFrame(animate);
-        if (core) {
-          core.rotation.y += 0.005;
-          core.rotation.x += 0.002;
-        }
-        if (nodesGroup) {
-          nodesGroup.rotation.y += 0.0025;
-          nodesGroup.rotation.z += 0.001;
-        }
-        renderer.render(scene, camera);
-      };
-
-      animate();
-
-      const handleResize = () => {
-        if (!container) return;
-        const w = container.clientWidth || window.innerWidth;
-        const h = container.clientHeight || window.innerHeight;
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, h);
-      };
-
-      window.addEventListener('resize', handleResize);
-
-      return () => {
-        window.removeEventListener('resize', handleResize);
-        cancelAnimationFrame(animationFrameId);
-        if (renderer && renderer.domElement && container.contains(renderer.domElement)) {
-          container.removeChild(renderer.domElement);
-        }
-      };
-    };
-
-    const cleanup = initThree();
-    return () => {
-      if (cleanup && typeof cleanup === 'function') cleanup();
-    };
   }, []);
 
-  // Parallax mouse movement handler
-  useEffect(() => {
-    const handleMouseMove = (e) => {
-      const x = e.clientX / window.innerWidth - 0.5;
-      const y = e.clientY / window.innerHeight - 0.5;
-      document.documentElement.style.setProperty('--mouse-x', x);
-      document.documentElement.style.setProperty('--mouse-y', y);
-    };
-
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
+  const active = SLIDES[currentSlide] || SLIDES[0];
 
   return (
-    <section
-      className="relative pt-20 pb-28 px-4 md:px-12 overflow-hidden min-h-[85vh] flex items-center justify-center"
-      style={{
-        backgroundColor: '#f8fbff',
-        backgroundImage:
-          'radial-gradient(at 82% 18%, rgba(10, 91, 190, 0.08) 0px, transparent 52%), radial-gradient(at 15% 80%, rgba(19, 170, 112, 0.07) 0px, transparent 50%), linear-gradient(180deg, #ffffff 0%, #f3f7fd 100%)',
-      }}
-    >
-      {/* Three.js Interactive 3D Canvas */}
-      <div className="absolute inset-0 z-0 pointer-events-none opacity-35 mix-blend-multiply parallax-element">
-        <div ref={containerRef} id="threejs-container-hero" className="w-full h-full" />
-      </div>
+    <section className="section-pad relative overflow-hidden bg-ink bg-grain text-white border-b border-line-dark">
+      <div className="container-page grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        {/* Left editorial column */}
+        <div className="lg:col-span-7 space-y-6">
+          <div className="inline-flex items-center gap-2 type-mono-label text-sage-soft px-3 py-1.5 rounded-full border border-line-dark bg-night/70">
+            <SparkMark className="w-3.5 h-3.5 shrink-0" />
+            <span>{active.eyebrow}</span>
+          </div>
 
-      <div className="max-w-4xl mx-auto flex flex-col items-center justify-center text-center relative z-10 w-full min-h-[360px]">
-        {/* Slides Container */}
-        <div className="relative w-full min-h-[300px] flex items-center justify-center">
-          {slides.map((slide, index) => {
-            const isActive = index === currentSlide;
-            return (
-              <div
-                key={index}
-                className={`hero-slide w-full transition-all duration-700 flex flex-col items-center gap-6 justify-center ${
-                  isActive
-                    ? 'opacity-100 pointer-events-auto relative transform-none'
-                    : 'opacity-0 pointer-events-none absolute inset-0 translate-y-4'
-                }`}
-              >
-                {/* Status Badge */}
-                <div
-                  className={`inline-flex items-center gap-2 px-3 py-1 rounded-full w-fit border backdrop-blur-md ${slide.badgeBg} ${slide.badgeBorder}`}
-                >
-                  <span
-                    className="w-2 h-2 rounded-full animate-pulse"
-                    style={{ backgroundColor: slide.badgeColor }}
-                  />
-                  <span
-                    className="font-semibold text-xs tracking-wider uppercase"
-                    style={{ color: slide.badgeColor }}
-                  >
-                    {slide.badgeText}
-                  </span>
-                </div>
+          <h1 className="type-display text-white">
+            {active.titleLead}{' '}
+            <span className="text-spark-gradient-dark block sm:inline">
+              {active.titleHighlight}
+            </span>
+          </h1>
 
-                {/* Main Headline */}
-                <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-ink leading-[1.15]">
-                  {slide.titlePrimary} <br />
-                  <span className={`${slide.titleSecondaryColor} drop-shadow-sm`}>
-                    {slide.titleSecondary}
-                  </span>
-                </h1>
+          <div className="rule-spark" aria-hidden="true" />
 
-                {/* Subtitle / Narrative */}
-                <p className="text-base sm:text-lg md:text-xl text-slate-ink max-w-2xl font-normal leading-relaxed">
-                  {slide.description}
-                </p>
+          <p className="type-body text-ink-muted">
+            {active.description}
+          </p>
 
-                {/* Action CTA Buttons */}
-                <div className="flex flex-wrap gap-4 mt-2 justify-center">
-                  {slide.primaryHref.startsWith('#') ? (
-                    <a
-                      href={slide.primaryHref}
-                      className={`${slide.buttonColor} px-7 py-3.5 rounded font-medium text-sm tracking-wide transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-2 shadow-lg shadow-blue-500/15 cursor-pointer`}
-                    >
-                      {slide.primaryButtonText}
-                      <Icon name="arrow_forward" className="text-[18px]" />
-                    </a>
-                  ) : (
-                    <Link
-                      href={slide.primaryHref}
-                      className={`${slide.buttonColor} px-7 py-3.5 rounded font-medium text-sm tracking-wide transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-2 shadow-lg shadow-blue-500/15 cursor-pointer`}
-                    >
-                      {slide.primaryButtonText}
-                      <Icon name="arrow_forward" className="text-[18px]" />
-                    </Link>
-                  )}
+          <div className="flex flex-wrap items-center gap-4 pt-2">
+            <ButtonLink href={active.primaryHref} variant="primary" icon="arrow_forward">
+              {active.primaryLabel}
+            </ButtonLink>
+            <ButtonLink href={active.secondaryHref} variant="ghost" icon="arrow_outward">
+              {active.secondaryLabel}
+            </ButtonLink>
+          </div>
 
-                  <Link
-                    href={slide.secondaryHref}
-                    className="glass-card border border-white/70 bg-white/50 text-cobalt-deep px-6 py-3.5 rounded font-medium text-sm tracking-wide hover:bg-white/80 transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-2 shadow-sm cursor-pointer"
-                  >
-                    <span>{slide.secondaryButtonText}</span>
-                    <Icon name="arrow_outward" className="text-[18px] text-cobalt" />
-                  </Link>
-                </div>
-              </div>
-            );
-          })}
+          {/* Slide switcher */}
+          <div className="flex items-center gap-2.5 pt-3" role="tablist" aria-label="Hero highlights">
+            {SLIDES.map((slide, index) => {
+              const isSelected = index === currentSlide;
+              return (
+                <button
+                  key={slide.eyebrow}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  aria-label={`Show slide ${index + 1}: ${slide.eyebrow}`}
+                  onClick={() => setCurrentSlide(index)}
+                  className={`h-2 rounded-full transition-all duration-200 cursor-pointer ${
+                    isSelected
+                      ? 'w-8 bg-cobalt-soft'
+                      : 'w-2.5 bg-white/25 hover:bg-white/50'
+                  }`}
+                />
+              );
+            })}
+          </div>
         </div>
 
-        {/* Carousel Dots Navigation */}
-        <div className="flex gap-3 mt-10 justify-center z-20">
-          {slides.map((_, index) => {
-            const isActive = index === currentSlide;
-            return (
-              <button
-                key={index}
-                aria-label={`Go to slide ${index + 1}`}
-                onClick={() => setCurrentSlide(index)}
-                className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
-                  isActive
-                    ? 'bg-cobalt w-8 shadow-sm'
-                    : 'bg-black/20 w-2.5 hover:bg-black/40'
-                }`}
-              />
-            );
-          })}
+        {/* Right visual card: Spark system flow diagram */}
+        <div className="lg:col-span-5">
+          <Card variant="dark" className="bg-night border-line-dark p-6 sm:p-8 space-y-6">
+            <div className="flex items-center justify-between border-b border-line-dark pb-4">
+              <div className="flex items-center gap-2">
+                <SparkMark className="w-4 h-4 shrink-0" />
+                <span className="type-mono-label text-sage-soft">Unified Ecosystem</span>
+              </div>
+              <span className="text-[11px] font-mono text-ink-muted">LIVE SYNC</span>
+            </div>
+
+            <SparkSystemFlow dark className="w-full h-auto" />
+
+            <p className="type-small text-ink-muted leading-relaxed">
+              One connected architecture linking spreadsheets, Tally ledgers, ERPNext operations,
+              customer web portals, and mobile field apps.
+            </p>
+
+            <div className="grid grid-cols-3 gap-4 pt-4 border-t border-line-dark">
+              {HERO_STATS.map((stat) => (
+                <div key={stat.label} className="space-y-1">
+                  <span className="block font-display text-lg sm:text-xl font-bold text-white">
+                    {stat.value}
+                  </span>
+                  <span className="block text-[11px] text-ink-muted leading-snug">
+                    {stat.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </Card>
         </div>
       </div>
     </section>

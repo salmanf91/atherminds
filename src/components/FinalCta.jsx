@@ -1,7 +1,7 @@
-'use client';
-
-import Link from 'next/link';
 import Icon from '@/components/Icon';
+import SectionHeader from '@/components/ui/SectionHeader';
+import { ButtonLink } from '@/components/ui/Button';
+import { SparkMark } from '@/components/SparkMotif';
 
 const DIRECT_PROMISES = [
   {
@@ -25,80 +25,42 @@ export default function FinalCta() {
   return (
     <section
       id="final-cta"
-      className="py-20 md:py-24 px-4 md:px-12 relative overflow-hidden bg-night bg-grain text-white"
+      className="section-pad relative bg-night bg-grain text-white"
     >
-      {/* Subtle Ambient Light Glows */}
-      <div className="absolute -top-24 left-1/4 w-[480px] h-[480px] bg-cobalt/15 blur-[130px] pointer-events-none" />
-      <div className="absolute -bottom-24 right-1/5 w-[440px] h-[440px] bg-sage/16 blur-[130px] pointer-events-none" />
-
-      {/* Flowing Curved SVG Contour Arcs */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1440 320"
-        preserveAspectRatio="none"
-        className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none opacity-25"
-        fill="none"
-      >
-        <path
-          d="M-60,240 C260,70 620,300 980,120 C1220,10 1360,160 1500,70"
-          stroke="#4AA3BA"
-          strokeWidth="2"
-        />
-        <path
-          d="M-60,290 C320,140 680,330 1040,170 C1260,70 1380,200 1500,120"
-          stroke="#4EA775"
-          strokeWidth="1.5"
-        />
-      </svg>
-
-      <div className="max-w-[1280px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        {/* Headline and primary actions */}
+      <div className="container-page grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         <div className="lg:col-span-7 space-y-6">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.12]">
-            Ready to build software your business actually owns?
-          </h2>
+          <SectionHeader
+            dark
+            eyebrow="Start Your Build"
+            title="Ready to build software your business"
+            highlight="actually owns?"
+            description="Whether you need custom software, ERPNext implementation, Tally sync, a lead follow-up dashboard, or an SEO-ready storefront—talk directly with our engineering team."
+          />
 
-          <p className="text-base sm:text-lg text-blue-100/85 max-w-2xl leading-relaxed">
-            Whether you need custom software, ERPNext implementation, Tally sync, a lead follow-up dashboard, or an SEO-ready storefront—talk directly with our engineering team.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-5 pt-2">
-            <Link
-              href="/contact"
-              className="px-8 py-4 bg-white hover:bg-cobalt-mist text-ink font-extrabold text-sm sm:text-base transition-colors inline-flex items-center gap-2.5 shadow-lg group"
-              style={{
-                clipPath: 'polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%)',
-              }}
-            >
-              <span>Contact Engineering</span>
-              <Icon name="arrow_forward" className="text-lg group-hover:translate-x-1 transition-transform" />
-            </Link>
-
-            <Link
-              href="/case-studies"
-              className="text-sm sm:text-base font-bold text-cobalt-soft hover:text-white underline decoration-cobalt-soft/40 underline-offset-4 transition-colors inline-flex items-center gap-1.5"
-            >
-              <span>View Case Studies</span>
-              <Icon name="arrow_outward" className="text-base" />
-            </Link>
+          <div className="flex flex-wrap items-center gap-4 pt-2">
+            <ButtonLink href="/contact" variant="primary" icon="arrow_forward">
+              Book Free Architecture Audit
+            </ButtonLink>
+            <ButtonLink href="/case-studies" variant="ghost" icon="arrow_outward">
+              View Case Studies
+            </ButtonLink>
           </div>
         </div>
 
-        {/* Key guarantees */}
-        <div className="lg:col-span-5 space-y-7">
-          {DIRECT_PROMISES.map((item, idx) => (
+        <div className="lg:col-span-5 space-y-5">
+          {DIRECT_PROMISES.map((item) => (
             <div
               key={item.title}
-              className={`flex items-start gap-4 ${idx === 1 ? 'sm:pl-6' : ''}`}
+              className="flex items-start gap-4 p-4 rounded-[12px] border border-line-dark bg-ink/60"
             >
-              <div className="flex items-center gap-2.5 pt-1 shrink-0">
-                <span className="w-2 h-2 rotate-45 bg-cobalt-soft" />
-                <Icon name={item.icon} className="text-cobalt-soft text-2xl" />
+              <div className="flex items-center gap-2 pt-0.5 shrink-0">
+                <SparkMark className="w-3.5 h-3.5 shrink-0" />
+                <Icon name={item.icon} className="text-cobalt-soft text-xl" />
               </div>
 
               <div className="space-y-1">
-                <h3 className="text-base sm:text-lg font-bold text-white">{item.title}</h3>
-                <p className="text-xs sm:text-sm text-blue-100/75 leading-relaxed">{item.desc}</p>
+                <h3 className="text-base font-bold text-white">{item.title}</h3>
+                <p className="type-small text-ink-muted">{item.desc}</p>
               </div>
             </div>
           ))}

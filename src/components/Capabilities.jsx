@@ -1,226 +1,110 @@
-'use client';
-
 import Link from 'next/link';
 import { servicesList } from '@/data/servicesData';
 import Icon from '@/components/Icon';
-
-const WAVE_OFFSETS = [
-  'lg:translate-y-0',
-  'lg:translate-y-5',
-  'lg:translate-y-1',
-  'lg:translate-y-6',
-  'lg:translate-y-2',
-  'lg:translate-y-6',
-  'lg:translate-y-1',
-];
+import SectionHeader from '@/components/ui/SectionHeader';
+import Card from '@/components/ui/Card';
+import { BentoGrid, BentoItem } from '@/components/ui/BentoGrid';
+import { ButtonLink } from '@/components/ui/Button';
 
 export default function Capabilities() {
   return (
     <section
       id="solutions"
-      className="py-18 md:py-24 px-4 md:px-12 relative overflow-hidden bg-gradient-to-br from-ink via-ink to-night"
+      className="section-pad relative bg-paper text-ink border-b border-line"
     >
-      {/* Background Dot Matrix Pattern */}
-      <div
-        className="absolute inset-0 z-0 opacity-10 pointer-events-none"
-        style={{
-          backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)',
-          backgroundSize: '32px 32px',
-        }}
-      />
-
-      {/* Dynamic Animated Energy Waves */}
-      <div className="absolute inset-0 z-0 pointer-events-none opacity-20">
-        <svg height="100%" preserveAspectRatio="none" width="100%" xmlns="http://www.w3.org/2000/svg">
-          <path
-            className="energy-line"
-            d="M-100 100 C 200 300, 400 -100, 800 200 S 1200 100, 1500 300"
-            fill="none"
-            stroke="url(#grad1)"
-            strokeWidth="4"
+      <div className="container-page space-y-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <SectionHeader
+            eyebrow="Core Services"
+            title="Engineering built around"
+            highlight="how you operate"
+            description="Custom software, SEO-ready web & mobile apps, ERPNext, Tally sync, and cloud automation—built for speed and 100% client ownership."
           />
-          <path
-            className="energy-line"
-            d="M-100 200 C 300 0, 500 400, 900 100 S 1300 400, 1600 200"
-            fill="none"
-            stroke="url(#grad2)"
-            strokeWidth="3"
-            style={{ animationDuration: '7s' }}
-          />
-          <path
-            className="energy-line"
-            d="M0 300 C 400 100, 600 500, 1000 200 S 1400 0, 1800 400"
-            fill="none"
-            stroke="url(#grad3)"
-            strokeWidth="2"
-            style={{ animationDuration: '9s' }}
-          />
-          <defs>
-            <linearGradient id="grad1" x1="0%" x2="100%" y1="0%" y2="0%">
-              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.1" />
-              <stop offset="50%" stopColor="#ffffff" stopOpacity="0.8" />
-              <stop offset="100%" stopColor="#ffffff" stopOpacity="0.1" />
-            </linearGradient>
-            <linearGradient id="grad2" x1="0%" x2="100%" y1="0%" y2="0%">
-              <stop offset="0%" stopColor="#4EA775" stopOpacity="0.1" />
-              <stop offset="50%" stopColor="#4EA775" stopOpacity="0.8" />
-              <stop offset="100%" stopColor="#4EA775" stopOpacity="0.1" />
-            </linearGradient>
-            <linearGradient id="grad3" x1="0%" x2="100%" y1="0%" y2="0%">
-              <stop offset="0%" stopColor="#adc6ff" stopOpacity="0.1" />
-              <stop offset="50%" stopColor="#adc6ff" stopOpacity="0.8" />
-              <stop offset="100%" stopColor="#adc6ff" stopOpacity="0.1" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
 
-      <div className="max-w-[1280px] mx-auto relative z-10 space-y-12">
-        {/* Centered Editorial Header */}
-        <div className="max-w-3xl mx-auto text-center space-y-3">
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Core Engineering Services
-          </h2>
-          <p className="text-sm sm:text-lg text-white/80 leading-relaxed">
-            Custom software, SEO-ready web &amp; mobile apps, ERPNext, and automation built around how your business operates.
-          </p>
-        </div>
-
-        {/* Service cards grid with background connector */}
-        <div className="relative pb-6">
-          {/* Desktop connector curve */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 1400 360"
-            preserveAspectRatio="none"
-            className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none opacity-25"
-            fill="none"
+          <ButtonLink
+            href="/contact"
+            variant="secondary"
+            icon="arrow_forward"
+            className="self-start md:self-auto shrink-0"
           >
-            <path
-              d="M 40 36 Q 220 96, 390 44 T 740 86 T 1090 46 T 1360 88"
-              stroke="#4AA3BA"
-              strokeWidth="1.5"
-              strokeDasharray="6 6"
-            />
-            <path
-              d="M 40 232 Q 220 290, 390 242 T 740 286 T 1090 244 T 1360 282"
-              stroke="#4AA3BA"
-              strokeWidth="1.5"
-              strokeDasharray="6 6"
-            />
-          </svg>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-9 gap-y-12 relative z-10">
-            {servicesList.map((srv, idx) => (
-              <Link
-                key={srv.slug}
-                href={`/services/${srv.slug}`}
-                className={`group relative block space-y-3.5 transition-all duration-300 hover:-translate-y-1.5 ${
-                  WAVE_OFFSETS[idx] || ''
-                }`}
-              >
-                {/* Hover background glow */}
-                <div
-                  className="absolute -inset-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                  style={{
-                    backgroundImage:
-                      'radial-gradient(ellipse at 30% 20%, rgba(125, 211, 252, 0.16) 0%, transparent 70%)',
-                  }}
-                />
-
-                {/* Service icon badge */}
-                <div className="relative flex items-center gap-4">
-                  <div className="w-11 h-11 rotate-45 rounded-[7px] bg-gradient-to-br from-white/25 to-white/[0.06] backdrop-blur-md shadow-[0_10px_28px_-6px_rgba(0,0,0,0.4)] group-hover:from-cobalt-soft group-hover:to-white group-hover:shadow-[0_0_28px_rgba(125,211,252,0.55)] transition-all duration-300 flex items-center justify-center shrink-0">
-                    <Icon name={srv.icon} className="-rotate-45 text-white group-hover:text-ink text-xl transition-colors" />
-                  </div>
-                </div>
-
-                {/* Title and accent underline */}
-                <div className="relative space-y-1.5 pt-1">
-                  <h3 className="text-lg sm:text-xl font-extrabold text-white group-hover:text-cobalt-soft transition-colors leading-snug">
-                    {srv.name}
-                  </h3>
-                  <svg
-                    viewBox="0 0 140 10"
-                    className="w-24 h-2.5 text-cobalt-soft/60 group-hover:text-white transition-colors"
-                    fill="none"
-                  >
-                    <path
-                      d="M2 7 Q 38 1, 74 6 T 138 3"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </div>
-
-                <p className="relative text-xs sm:text-sm text-white/75 leading-relaxed">
-                  {srv.shortDesc}
-                </p>
-
-                <span className="relative inline-flex items-center gap-1.5 text-xs font-bold text-cobalt-soft group-hover:text-white transition-colors pt-0.5">
-                  <span>Explore</span>
-                  <Icon name="arrow_forward" className="text-sm group-hover:translate-x-1.5 transition-transform" />
-                </span>
-              </Link>
-            ))}
-
-            {/* Direct consultation CTA */}
-            <Link
-              href="/contact"
-              className="group relative block space-y-3.5 lg:translate-y-6 transition-all duration-300 hover:-translate-y-1.5"
-            >
-              {/* Soft Halo Glow */}
-              <div
-                className="absolute -inset-5 pointer-events-none"
-                style={{
-                  backgroundImage:
-                    'radial-gradient(ellipse at 35% 30%, rgba(125, 211, 252, 0.22) 0%, transparent 72%)',
-                }}
-              />
-
-              <div className="relative flex items-center gap-4">
-                <div className="w-11 h-11 rotate-45 rounded-[7px] bg-white shadow-[0_0_30px_rgba(255,255,255,0.4)] group-hover:bg-cobalt-soft transition-all duration-300 flex items-center justify-center shrink-0">
-                  <Icon name="chat" className="-rotate-45 text-ink text-xl" />
-                </div>
-              </div>
-
-              <div className="relative space-y-1.5 pt-1">
-                <h3 className="text-lg sm:text-xl font-extrabold text-cobalt-soft group-hover:text-white transition-colors leading-snug">
-                  Not sure what fits?
-                </h3>
-                <svg
-                  viewBox="0 0 140 10"
-                  className="w-24 h-2.5 text-white/80"
-                  fill="none"
-                >
-                  <path
-                    d="M2 7 Q 38 1, 74 6 T 138 3"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </div>
-
-              <p className="relative text-xs sm:text-sm text-white/85 leading-relaxed">
-                Share your workflow goal and our engineers will recommend the cleanest path forward.
-              </p>
-
-              <div className="relative pt-1">
-                <span
-                  className="inline-flex items-center gap-2 px-6 py-2.5 bg-white group-hover:bg-cobalt-mist text-ink text-xs font-extrabold transition-colors"
-                  style={{
-                    clipPath: 'polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%)',
-                  }}
-                >
-                  <span>Talk to Engineering</span>
-                  <Icon name="arrow_forward" className="text-sm group-hover:translate-x-1 transition-transform" />
-                </span>
-              </div>
-            </Link>
-          </div>
+            Discuss Your Scope
+          </ButtonLink>
         </div>
+
+        <BentoGrid>
+          {servicesList.map((srv, idx) => {
+            const isFeatured = idx < 2;
+            const span = isFeatured ? 'md:col-span-6' : 'md:col-span-6 lg:col-span-4';
+
+            return (
+              <BentoItem key={srv.slug} span={span}>
+                <Link href={`/services/${srv.slug}`} className="group block h-full">
+                  <Card
+                    variant="elevated"
+                    className={`h-full flex flex-col justify-between gap-5 ${
+                      isFeatured ? 'p-7 sm:p-8' : 'p-6'
+                    }`}
+                  >
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="w-11 h-11 rounded-[10px] bg-cobalt-mist text-cobalt flex items-center justify-center shrink-0 group-hover:bg-cobalt group-hover:text-white transition-colors">
+                          <Icon name={srv.icon} className="text-xl" />
+                        </span>
+                        <span className="font-mono text-xs font-semibold text-sage-deep">
+                          {srv.order}
+                        </span>
+                      </div>
+
+                      <div className="space-y-2">
+                        <h3 className="type-h3 text-ink group-hover:text-cobalt transition-colors">
+                          {srv.name}
+                        </h3>
+                        <p className="type-small text-slate-ink">
+                          {srv.shortDesc}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="pt-3 border-t border-line flex items-center justify-between">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-cobalt group-hover:text-cobalt-deep">
+                        <span>Explore service</span>
+                        <Icon
+                          name="arrow_forward"
+                          className="text-sm transition-transform duration-200 group-hover:translate-x-1"
+                        />
+                      </span>
+                    </div>
+                  </Card>
+                </Link>
+              </BentoItem>
+            );
+          })}
+
+          {/* Consultation CTA card filling the final 4-column slot */}
+          <BentoItem span="md:col-span-6 lg:col-span-4">
+            <Card
+              variant="dark"
+              className="h-full p-6 bg-ink bg-grain border-line-dark flex flex-col justify-between gap-5"
+            >
+              <div className="space-y-4">
+                <span className="w-11 h-11 rounded-[10px] bg-white/10 border border-line-dark text-sage-soft flex items-center justify-center">
+                  <Icon name="chat" className="text-xl" />
+                </span>
+                <div className="space-y-2">
+                  <h3 className="type-h3 text-white">Not sure what fits?</h3>
+                  <p className="type-small text-ink-muted">
+                    Share your workflow goal and our senior engineers will recommend the cleanest
+                    roadmap and estimate within 24 hours.
+                  </p>
+                </div>
+              </div>
+
+              <ButtonLink href="/contact" variant="primary" icon="arrow_forward" className="w-full">
+                Talk to Engineering
+              </ButtonLink>
+            </Card>
+          </BentoItem>
+        </BentoGrid>
       </div>
     </section>
   );
