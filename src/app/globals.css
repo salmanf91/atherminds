@@ -219,6 +219,19 @@ body {
   animation: spark-line-draw 600ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 }
 
+@keyframes hero-progress-scale {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-progress-bar {
+  animation: hero-progress-scale 7s linear forwards;
+}
+
 @keyframes marquee-scroll {
   from {
     transform: translateX(0);
@@ -308,6 +321,7 @@ body {
   .animate-radar,
   .animate-marquee,
   .spark-flow-reveal,
+  .hero-progress-bar,
   .explainer-bounce,
   .explainer-rush,
   .sketch-stroke {
