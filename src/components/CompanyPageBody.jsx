@@ -11,7 +11,7 @@ const COMPANY_PILLARS = [
     summary:
       'Repositories, designs, and cloud accounts stay in your name from day one—zero lock-in or per-seat fees.',
     icon: 'verified_user',
-    gradient: 'from-[#004f2c] to-[#13AA70]',
+    gradient: 'from-ink to-sage-deep',
     stagger: 'sm:pl-0',
   },
   {
@@ -22,7 +22,7 @@ const COMPANY_PILLARS = [
     summary:
       'Work directly with the architects and engineers designing your product and integrations.',
     icon: 'engineering',
-    gradient: 'from-[#0a5bbe] to-[#0371D6]',
+    gradient: 'from-cobalt to-cobalt-deep',
     stagger: 'sm:pl-7',
   },
   {
@@ -33,7 +33,7 @@ const COMPANY_PILLARS = [
     summary:
       'Approve clickable screens upfront, test live builds every Friday, and migrate data without downtime.',
     icon: 'speed',
-    gradient: 'from-[#0f1b33] to-[#0a5bbe]',
+    gradient: 'from-ink to-cobalt',
     stagger: 'sm:pl-2',
   },
   {
@@ -44,7 +44,7 @@ const COMPANY_PILLARS = [
     summary:
       'Clean architecture, sub-5ms query discipline, and AES-256 encryption built for long-term growth.',
     icon: 'hub',
-    gradient: 'from-[#004f2c] to-[#0a5bbe]',
+    gradient: 'from-sage-deep to-cobalt',
     stagger: 'sm:pl-6',
   },
 ];
@@ -80,25 +80,25 @@ const SECURITY_ORBS = [
   {
     value: '99.999%',
     label: 'Uptime Standard',
-    style: 'bg-gradient-to-br from-[#004f2c] to-[#13AA70] text-white shadow-[0_20px_45px_-14px_rgba(19,170,112,0.45)]',
+    style: 'bg-gradient-to-br from-ink to-sage-deep text-white shadow-[0_20px_45px_-14px_rgba(19,170,112,0.45)]',
     offset: 'translate-y-2',
   },
   {
     value: '< 5ms',
     label: 'Query Execution',
-    style: 'bg-white text-[#0a5bbe] shadow-[0_18px_40px_-14px_rgba(10,91,190,0.2)]',
+    style: 'bg-white text-cobalt shadow-[0_18px_40px_-14px_rgba(10,91,190,0.2)]',
     offset: '-translate-y-3',
   },
   {
     value: 'AES-256',
     label: 'GCM Encryption',
-    style: 'bg-white text-[#0f1b33] shadow-[0_18px_40px_-14px_rgba(15,27,51,0.14)]',
+    style: 'bg-white text-ink shadow-[0_18px_40px_-14px_rgba(15,27,51,0.14)]',
     offset: 'translate-y-3',
   },
   {
     value: '0',
     label: 'Data Breaches',
-    style: 'bg-gradient-to-br from-[#0a5bbe] to-[#0371D6] text-white shadow-[0_20px_45px_-14px_rgba(3,113,214,0.45)]',
+    style: 'bg-gradient-to-br from-cobalt to-cobalt-deep text-white shadow-[0_20px_45px_-14px_rgba(3,113,214,0.45)]',
     offset: '-translate-y-2',
   },
 ];
@@ -130,12 +130,12 @@ function ContrastArcSvg({ id }) {
       <svg viewBox="0 0 120 48" className="w-24 h-auto mx-auto" fill="none">
         <path
           d="M10 34 Q 44 8 78 26 T 110 14"
-          stroke="#7dd3fc"
+          stroke="#4AA3BA"
           strokeWidth="2.4"
           strokeLinecap="round"
         />
         <circle cx="10" cy="34" r="3.5" fill="#94a3b8" />
-        <circle cx="110" cy="14" r="4.5" fill="#9df5ba" />
+        <circle cx="110" cy="14" r="4.5" fill="#8CE0AE" />
       </svg>
     );
   }
@@ -144,7 +144,7 @@ function ContrastArcSvg({ id }) {
       <svg viewBox="0 0 120 48" className="w-24 h-auto mx-auto" fill="none">
         <path
           d="M14 26 C 36 42, 74 6, 108 22"
-          stroke="#9df5ba"
+          stroke="#4EA775"
           strokeWidth="2.4"
           strokeLinecap="round"
         />
@@ -157,12 +157,12 @@ function ContrastArcSvg({ id }) {
     <svg viewBox="0 0 120 48" className="w-24 h-auto mx-auto" fill="none">
       <path
         d="M12 20 Q 60 44 108 18"
-        stroke="#7dd3fc"
+        stroke="#4AA3BA"
         strokeWidth="2.4"
         strokeLinecap="round"
       />
       <circle cx="12" cy="20" r="3.5" fill="#94a3b8" />
-      <circle cx="108" cy="18" r="4.5" fill="#9df5ba" />
+      <circle cx="108" cy="18" r="4.5" fill="#8CE0AE" />
     </svg>
   );
 }
@@ -198,27 +198,27 @@ export default function CompanyPageBody() {
           <defs>
             <linearGradient id="companyHeroFlow" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#004f2c" stopOpacity="0.15" />
-              <stop offset="50%" stopColor="#0a5bbe" stopOpacity="0.65" />
-              <stop offset="100%" stopColor="#13AA70" stopOpacity="0.7" />
+              <stop offset="50%" stopColor="#2F6BCB" stopOpacity="0.65" />
+              <stop offset="100%" stopColor="#4EA775" stopOpacity="0.7" />
             </linearGradient>
           </defs>
         </svg>
 
-        <div className="absolute -top-24 right-1/5 w-[440px] h-[440px] rounded-[9999px] bg-[#0a5bbe]/[0.05] blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-0 left-1/6 w-[420px] h-[420px] rounded-[9999px] bg-[#13AA70]/[0.06] blur-[120px] pointer-events-none" />
+        <div className="absolute -top-24 right-1/5 w-[440px] h-[440px] rounded-[9999px] bg-cobalt/[0.05] blur-[120px] pointer-events-none" />
+        <div className="absolute bottom-0 left-1/6 w-[420px] h-[420px] rounded-[9999px] bg-sage/[0.06] blur-[120px] pointer-events-none" />
 
-        <div className="max-w-[1440px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="max-w-[1280px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Company narrative and metrics */}
           <div className="lg:col-span-7 space-y-9">
             <div className="space-y-5 max-w-2xl">
-              <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.22em] text-[#004f2c]">
-                <span className="w-2 h-2 rounded-[9999px] bg-[#13AA70] animate-pulse" />
+              <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.22em] text-sage-deep">
+                <span className="w-2 h-2 rounded-[9999px] bg-sage animate-pulse" />
                 <span>Why Atherminds Exists</span>
               </span>
 
-              <h2 className="text-3xl sm:text-5xl font-extrabold text-[#0f1b33] tracking-tight leading-[1.1]">
+              <h2 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight leading-[1.1]">
                 Software engineered to{' '}
-                <span className="bg-gradient-to-r from-[#0a5bbe] to-[#0d8a60] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-cobalt to-sage-deep bg-clip-text text-transparent">
                   belong to your business.
                 </span>
               </h2>
@@ -231,21 +231,21 @@ export default function CompanyPageBody() {
             {/* Key capability metrics */}
             <div className="flex flex-wrap items-center gap-4 pt-1">
               <div className="px-5 py-3.5 rounded-[9999px] bg-white/85 backdrop-blur-md shadow-[0_12px_32px_-12px_rgba(15,27,51,0.12)] flex items-center gap-3">
-                <span className="text-xl sm:text-2xl font-black text-[#0a5bbe]">150+</span>
+                <span className="text-xl sm:text-2xl font-black text-cobalt">150+</span>
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600">
                   Enterprise Clients
                 </span>
               </div>
 
               <div className="px-5 py-3.5 rounded-[9999px] bg-white/85 backdrop-blur-md shadow-[0_12px_32px_-12px_rgba(15,27,51,0.12)] flex items-center gap-3">
-                <span className="text-xl sm:text-2xl font-black text-[#004f2c]">99.99%</span>
+                <span className="text-xl sm:text-2xl font-black text-sage-deep">99.99%</span>
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600">
                   Uptime Standard
                 </span>
               </div>
 
               <div className="px-5 py-3.5 rounded-[9999px] bg-white/85 backdrop-blur-md shadow-[0_12px_32px_-12px_rgba(15,27,51,0.12)] flex items-center gap-3">
-                <span className="text-xl sm:text-2xl font-black text-[#13AA70]">100%</span>
+                <span className="text-xl sm:text-2xl font-black text-sage-deep">100%</span>
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600">
                   IP Ownership
                 </span>
@@ -272,9 +272,9 @@ export default function CompanyPageBody() {
               />
               <defs>
                 <linearGradient id="pillarSpineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#13AA70" />
-                  <stop offset="50%" stopColor="#0a5bbe" />
-                  <stop offset="100%" stopColor="#13AA70" />
+                  <stop offset="0%" stopColor="#4EA775" />
+                  <stop offset="50%" stopColor="#2F6BCB" />
+                  <stop offset="100%" stopColor="#4EA775" />
                 </linearGradient>
               </defs>
             </svg>
@@ -292,10 +292,10 @@ export default function CompanyPageBody() {
                   </span>
 
                   <div className="space-y-1 pt-0.5">
-                    <span className="block text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#0a5bbe]">
+                    <span className="block text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-cobalt">
                       {pillar.num} · {pillar.tag}
                     </span>
-                    <h3 className="text-base sm:text-lg font-extrabold text-[#0f1b33] leading-snug">
+                    <h3 className="text-base sm:text-lg font-extrabold text-ink leading-snug">
                       {pillar.title}
                     </h3>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -310,7 +310,7 @@ export default function CompanyPageBody() {
       </section>
 
       {/* Engineering comparison section */}
-      <section className="py-18 md:py-24 px-4 md:px-12 bg-gradient-to-br from-[#033249] via-[#064a63] to-[#0b5c4b] text-white relative overflow-hidden">
+      <section className="py-18 md:py-24 px-4 md:px-12 bg-gradient-to-br from-ink via-ink to-night text-white relative overflow-hidden">
         <svg
           aria-hidden="true"
           className="hidden lg:block absolute inset-x-0 top-12 w-full h-64 pointer-events-none opacity-25"
@@ -320,21 +320,21 @@ export default function CompanyPageBody() {
           <path
             d="M-40,180 C300,30 620,210 960,80 C1200,-10 1340,130 1490,40"
             fill="none"
-            stroke="#9df5ba"
+            stroke="#4EA775"
             strokeWidth="2"
           />
           <path
             d="M-40,210 C340,80 680,240 1020,120 C1260,30 1380,150 1500,80"
             fill="none"
-            stroke="#7dd3fc"
+            stroke="#4AA3BA"
             strokeWidth="1.5"
           />
         </svg>
 
-        <div className="max-w-[1440px] mx-auto relative z-10 space-y-12">
+        <div className="max-w-[1280px] mx-auto relative z-10 space-y-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-[#9df5ba] block">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-sage-soft block">
                 Engineering Culture
               </span>
               <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
@@ -344,7 +344,7 @@ export default function CompanyPageBody() {
 
             <Link
               href="/methodology"
-              className="self-start px-5 py-2.5 rounded-[9999px] bg-white/15 hover:bg-[#9df5ba] text-white hover:text-[#00210f] text-xs font-bold backdrop-blur-md transition-all"
+              className="self-start px-5 py-2.5 rounded-[9999px] bg-white/15 hover:bg-sage-soft text-white hover:text-night text-xs font-bold backdrop-blur-md transition-all"
             >
               See Our 4-Stage Methodology →
             </Link>
@@ -357,7 +357,7 @@ export default function CompanyPageBody() {
                 className={`space-y-5 transition-transform duration-300 ${item.tilt} ${item.offset}`}
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="px-3.5 py-1 rounded-[9999px] bg-white/12 text-[11px] font-mono font-bold uppercase tracking-wider text-[#9df5ba] backdrop-blur-md">
+                  <span className="px-3.5 py-1 rounded-[9999px] bg-white/12 text-[11px] font-mono font-bold uppercase tracking-wider text-sage-soft backdrop-blur-md">
                     {item.topic}
                   </span>
                 </div>
@@ -370,8 +370,8 @@ export default function CompanyPageBody() {
                     <span>{item.typical}</span>
                   </div>
 
-                  <div className="px-5 py-4 rounded-[9999px] bg-white text-xs sm:text-sm font-bold text-[#0f1b33] shadow-[0_18px_38px_-14px_rgba(0,0,0,0.38)] flex items-center gap-2.5">
-                    <span className="text-[#0d8a60] font-extrabold shrink-0">✓</span>
+                  <div className="px-5 py-4 rounded-[9999px] bg-white text-xs sm:text-sm font-bold text-ink shadow-[0_18px_38px_-14px_rgba(0,0,0,0.38)] flex items-center gap-2.5">
+                    <span className="text-sage-deep font-extrabold shrink-0">✓</span>
                     <span>{item.atherminds}</span>
                   </div>
                 </div>
@@ -382,11 +382,11 @@ export default function CompanyPageBody() {
       </section>
 
       {/* Security and reliability guarantees */}
-      <section className="py-18 md:py-24 px-4 md:px-12 bg-gradient-to-br from-[#d5f0e3] via-[#e2effc] to-[#d7e8ff] relative overflow-hidden">
-        <div className="absolute -top-20 left-1/4 w-[400px] h-[400px] rounded-[9999px] bg-[#0a5bbe]/[0.1] blur-[110px] pointer-events-none" />
-        <div className="absolute -bottom-24 right-1/5 w-[420px] h-[420px] rounded-[9999px] bg-[#13AA70]/[0.12] blur-[110px] pointer-events-none" />
+      <section className="py-18 md:py-24 px-4 md:px-12 bg-gradient-to-br from-mist via-paper to-mist relative overflow-hidden">
+        <div className="absolute -top-20 left-1/4 w-[400px] h-[400px] rounded-[9999px] bg-cobalt/[0.1] blur-[110px] pointer-events-none" />
+        <div className="absolute -bottom-24 right-1/5 w-[420px] h-[420px] rounded-[9999px] bg-sage/[0.12] blur-[110px] pointer-events-none" />
 
-        <div className="max-w-[1440px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="max-w-[1280px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Reliability metric highlights */}
           <div className="lg:col-span-5 relative py-4">
             {/* Concentric SVG Orbit Rings Behind Orbs */}
@@ -434,12 +434,12 @@ export default function CompanyPageBody() {
           {/* Security and reliability checklist */}
           <div className="lg:col-span-7 space-y-8">
             <div className="space-y-3 max-w-2xl">
-              <span className="inline-flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-[#004f2c]">
-                <span className="w-2 h-2 rounded-[9999px] bg-[#13AA70]" />
+              <span className="inline-flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-sage-deep">
+                <span className="w-2 h-2 rounded-[9999px] bg-sage" />
                 <span>Security &amp; Reliability Standards</span>
               </span>
 
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0f1b33] tracking-tight leading-tight">
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-ink tracking-tight leading-tight">
                 Quiet confidence under real-world load.
               </h2>
 
@@ -454,11 +454,11 @@ export default function CompanyPageBody() {
                   key={item.title}
                   className={`flex items-start gap-4 px-5 sm:px-6 py-4 rounded-[9999px] bg-white shadow-[0_14px_34px_-16px_rgba(15,27,51,0.16)] ${item.stagger}`}
                 >
-                  <span className="w-10 h-10 rounded-[9999px] bg-gradient-to-br from-[#0a5bbe] to-[#0d8a60] text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-10 h-10 rounded-[9999px] bg-gradient-to-br from-cobalt to-sage-deep text-white flex items-center justify-center shrink-0 mt-0.5">
                     <Icon name={item.icon} className="text-lg" />
                   </span>
                   <div className="min-w-0">
-                    <h3 className="text-sm sm:text-base font-extrabold text-[#0f1b33]">
+                    <h3 className="text-sm sm:text-base font-extrabold text-ink">
                       {item.title}
                     </h3>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-0.5">
@@ -475,16 +475,16 @@ export default function CompanyPageBody() {
       {/* Global delivery and expertise links */}
       <section
         id="final-cta"
-        className="py-18 md:py-24 px-4 md:px-12 bg-gradient-to-br from-[#161922] via-[#1d2432] to-[#122b33] text-white relative overflow-hidden"
+        className="py-18 md:py-24 px-4 md:px-12 bg-gradient-to-br from-night via-ink to-night text-white relative overflow-hidden"
       >
-        <div className="absolute -top-24 -left-16 w-[440px] h-[440px] rounded-[9999px] bg-[#13AA70]/16 blur-[120px] pointer-events-none" />
-        <div className="absolute -bottom-24 right-0 w-[440px] h-[440px] rounded-[9999px] bg-[#5e97fd]/16 blur-[120px] pointer-events-none" />
+        <div className="absolute -top-24 -left-16 w-[440px] h-[440px] rounded-[9999px] bg-sage/16 blur-[120px] pointer-events-none" />
+        <div className="absolute -bottom-24 right-0 w-[440px] h-[440px] rounded-[9999px] bg-cobalt-soft/16 blur-[120px] pointer-events-none" />
 
-        <div className="max-w-[1440px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="max-w-[1280px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left: Global Footprint & Core Expertise Pills */}
           <div className="lg:col-span-7 space-y-6">
-            <span className="inline-flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-[#9df5ba]">
-              <span className="w-2 h-2 rounded-[9999px] bg-[#9df5ba] animate-pulse" />
+            <span className="inline-flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-sage-soft">
+              <span className="w-2 h-2 rounded-[9999px] bg-sage-soft animate-pulse" />
               <span>Global Delivery • Six Core Specialties</span>
             </span>
 
@@ -501,7 +501,7 @@ export default function CompanyPageBody() {
                 <Link
                   key={srv.slug}
                   href={`/services/${srv.slug}`}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-[9999px] bg-white/10 hover:bg-[#9df5ba] text-xs font-bold text-white hover:text-[#00210f] backdrop-blur-md transition-all"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-[9999px] bg-white/10 hover:bg-sage-soft text-xs font-bold text-white hover:text-night backdrop-blur-md transition-all"
                 >
                   <Icon name={srv.icon} className="text-sm" />
                   <span>{srv.name}</span>
@@ -513,7 +513,7 @@ export default function CompanyPageBody() {
           {/* Project CTA card */}
           <div className="lg:col-span-5">
             <div className="p-8 sm:p-11 rounded-[54%_46%_58%_42%/44%_56%_44%_56%] bg-white/[0.08] backdrop-blur-xl shadow-[0_30px_80px_-24px_rgba(0,0,0,0.45)] space-y-6">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#9df5ba] block">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-sage-soft block">
                 Ready to Start?
               </span>
               <h3 className="text-2xl sm:text-3xl font-extrabold text-white leading-snug">
@@ -523,7 +523,7 @@ export default function CompanyPageBody() {
                 Share your workflow challenge or product goal—or write directly to{' '}
                 <a
                   href="mailto:sales@atherminds.com"
-                  className="font-bold text-[#9df5ba] underline underline-offset-4 hover:text-white transition-colors"
+                  className="font-bold text-sage-soft underline underline-offset-4 hover:text-white transition-colors"
                 >
                   sales@atherminds.com
                 </a>
@@ -533,7 +533,7 @@ export default function CompanyPageBody() {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   href="/contact"
-                  className="px-7 py-3.5 rounded-[9999px] bg-[#9df5ba] hover:bg-white text-[#00210f] font-bold text-xs sm:text-sm transition-all inline-flex items-center gap-2 shadow-md"
+                  className="px-7 py-3.5 rounded-[9999px] bg-sage-soft hover:bg-white text-night font-bold text-xs sm:text-sm transition-all inline-flex items-center gap-2 shadow-md"
                 >
                   <span>Contact Engineering</span>
                   <Icon name="arrow_forward" className="text-base" />

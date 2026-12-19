@@ -17,8 +17,8 @@ export default function ServiceLeadForm({ defaultService = 'Custom Software Deve
 
   if (submitted) {
     return (
-      <div className="p-8 rounded-2xl bg-white/10 border border-[#9df5ba]/30 backdrop-blur-md text-left flex flex-col gap-3">
-        <div className="flex items-center gap-2 text-[#9df5ba] font-bold text-sm uppercase tracking-wider">
+      <div className="p-8 rounded-2xl bg-white/10 border border-sage-soft/30 backdrop-blur-md text-left flex flex-col gap-3">
+        <div className="flex items-center gap-2 text-sage-soft font-bold text-sm uppercase tracking-wider">
           <Icon name="check_circle" className="text-xl" />
           <span>Request Received</span>
         </div>
@@ -46,7 +46,7 @@ export default function ServiceLeadForm({ defaultService = 'Custom Software Deve
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Your Name *"
-          className="w-full rounded-xl bg-white/10 border border-white/15 px-4 py-3.5 text-sm text-white placeholder:text-slate-400 focus:border-[#13AA70] focus:ring-1 focus:ring-[#13AA70] outline-none"
+          className="w-full rounded-xl bg-white/10 border border-white/15 px-4 py-3.5 text-sm text-white placeholder:text-slate-400 focus:border-sage focus:ring-1 focus:ring-sage outline-none"
         />
         <input
           type="email"
@@ -55,7 +55,7 @@ export default function ServiceLeadForm({ defaultService = 'Custom Software Deve
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Work Email *"
-          className="w-full rounded-xl bg-white/10 border border-white/15 px-4 py-3.5 text-sm text-white placeholder:text-slate-400 focus:border-[#13AA70] focus:ring-1 focus:ring-[#13AA70] outline-none"
+          className="w-full rounded-xl bg-white/10 border border-white/15 px-4 py-3.5 text-sm text-white placeholder:text-slate-400 focus:border-sage focus:ring-1 focus:ring-sage outline-none"
         />
       </div>
 
@@ -66,11 +66,11 @@ export default function ServiceLeadForm({ defaultService = 'Custom Software Deve
           value={brief}
           onChange={(e) => setBrief(e.target.value)}
           placeholder={`Goal for ${defaultService} (optional)`}
-          className="flex-1 rounded-xl bg-white/10 border border-white/15 px-4 py-3.5 text-sm text-white placeholder:text-slate-400 focus:border-[#13AA70] focus:ring-1 focus:ring-[#13AA70] outline-none"
+          className="flex-1 rounded-xl bg-white/10 border border-white/15 px-4 py-3.5 text-sm text-white placeholder:text-slate-400 focus:border-sage focus:ring-1 focus:ring-sage outline-none"
         />
         <button
           type="submit"
-          className="bg-[#0371D6] hover:bg-[#0a5bbe] text-white px-7 py-3.5 rounded-xl font-bold text-sm tracking-wide transition-all duration-300 hover:shadow-[0_0_25px_rgba(3,113,214,0.4)] active:scale-95 cursor-pointer inline-flex items-center justify-center gap-2 shrink-0"
+          className="bg-cobalt hover:bg-cobalt-deep text-white px-7 py-3.5 rounded-xl font-bold text-sm tracking-wide transition-all duration-300 hover:shadow-[0_0_25px_rgba(3,113,214,0.4)] active:scale-95 cursor-pointer inline-flex items-center justify-center gap-2 shrink-0"
         >
           <span>Get Free Estimate</span>
           <Icon name="arrow_forward" className="text-base" />

@@ -31,15 +31,15 @@ export const servicesList = [
         'Replace fragmented spreadsheets, rigid off-the-shelf SaaS, and disconnected legacy systems with bespoke enterprise software built around your exact workflows—complete with real-time ERP synchronization and 100% IP ownership.',
       primaryCta: 'Book Free Architecture Audit',
       trustSignals: [
-        { icon: 'verified', color: '#13AA70', text: '100% Source Code & IP Ownership' },
-        { icon: 'bolt', color: '#0371D6', text: '6–10 Week MVP Launch' },
-        { icon: 'security', color: '#004f2c', text: 'Zero-Trust Security Standards' },
+        { icon: 'verified', color: '#2E7D55', text: '100% Source Code & IP Ownership' },
+        { icon: 'bolt', color: '#2F6BCB', text: '6–10 Week MVP Launch' },
+        { icon: 'security', color: '#0E1A33', text: 'Zero-Trust Security Standards' },
       ],
       scorecardTitle: 'Atherminds Delivery Standard',
       metrics: [
-        { value: '99.99%', label: 'Availability Target', color: '#004f2c' },
-        { value: '<50ms', label: 'Core API Latency', color: '#0371D6' },
-        { value: '100%', label: 'Client IP Ownership', color: '#13AA70' },
+        { value: '99.99%', label: 'Availability Target', color: '#0E1A33' },
+        { value: '<50ms', label: 'Core API Latency', color: '#2F6BCB' },
+        { value: '100%', label: 'Client IP Ownership', color: '#2E7D55' },
         { value: '2-Wk', label: 'Agile Release Cadence', color: '#3c4459' },
       ],
       scorecardNote:
@@ -54,14 +54,14 @@ export const servicesList = [
     challenges: [
       {
         icon: 'table_chart',
-        color: '#0371D6',
+        color: '#2F6BCB',
         title: 'Outgrowing Spreadsheets & Manual Workarounds',
         description:
           'When critical pricing, scheduling, or inventory logic lives across dozens of fragile manual spreadsheets, human error and approval delays silently erode margins.',
       },
       {
         icon: 'link_off',
-        color: '#13AA70',
+        color: '#2E7D55',
         title: 'Disconnected ERP, CRM & Departmental Silos',
         description:
           'Off-the-shelf tools rarely talk cleanly to on-premise accounting, warehouse scanners, or industry compliance workflows—forcing staff into repetitive double entry.',
@@ -75,7 +75,7 @@ export const servicesList = [
       },
       {
         icon: 'lock_open',
-        color: '#004f2c',
+        color: '#0E1A33',
         title: 'Per-Seat SaaS Lock-In & Rigid Workflows',
         description:
           'Generic SaaS subscriptions force your business operations to bend around someone else’s roadmap while recurring user fees multiply as your team grows.',
@@ -219,15 +219,15 @@ export const servicesList = [
         'From revenue-generating B2B client portals to SaaS dashboards and AI-enhanced customer platforms, Atherminds builds responsive web applications that score near-perfect Core Web Vitals and turn organic traffic into qualified leads.',
       primaryCta: 'Plan Your Web Application',
       trustSignals: [
-        { icon: 'speed', color: '#13AA70', text: '95+ Core Web Vitals Readiness' },
-        { icon: 'travel_explore', color: '#0371D6', text: 'Technical SEO & Schema Built-In' },
-        { icon: 'devices', color: '#004f2c', text: 'Responsive Desktop & Mobile UX' },
+        { icon: 'speed', color: '#2E7D55', text: '95+ Core Web Vitals Readiness' },
+        { icon: 'travel_explore', color: '#2F6BCB', text: 'Technical SEO & Schema Built-In' },
+        { icon: 'devices', color: '#0E1A33', text: 'Responsive Desktop & Mobile UX' },
       ],
       scorecardTitle: 'Web Performance Benchmarks',
       metrics: [
-        { value: '<1.2s', label: 'First Contentful Paint', color: '#004f2c' },
-        { value: '99/100', label: 'SEO Architecture Score', color: '#0371D6' },
-        { value: '3.2x', label: 'Faster Lead Capture', color: '#13AA70' },
+        { value: '<1.2s', label: 'First Contentful Paint', color: '#0E1A33' },
+        { value: '99/100', label: 'SEO Architecture Score', color: '#2F6BCB' },
+        { value: '3.2x', label: 'Faster Lead Capture', color: '#2E7D55' },
         { value: '24/7', label: 'Edge CDN Caching', color: '#3c4459' },
       ],
       scorecardNote:
@@ -242,14 +242,14 @@ export const servicesList = [
     challenges: [
       {
         icon: 'hourglass_empty',
-        color: '#0371D6',
+        color: '#2F6BCB',
         title: 'Slow Page Loads Hurting SEO & Ad Spend',
         description:
           'Bloated templates and unoptimized scripts push bounce rates past 60% and waste paid Google & Meta search budgets before visitors even see your offer.',
       },
       {
         icon: 'web_asset_off',
-        color: '#13AA70',
+        color: '#2E7D55',
         title: 'Static Sites with Zero Customer Self-Service',
         description:
           'Visitors still have to call or email for quotes, order status, schedules, or fee invoices instead of handling them directly inside a sleek portal.',
@@ -263,7 +263,7 @@ export const servicesList = [
       },
       {
         icon: 'search_off',
-        color: '#004f2c',
+        color: '#0E1A33',
         title: 'Poor Search Visibility & Missing Structure',
         description:
           'Single-page client-rendered sites without SSR metadata, XML sitemaps, or structured JSON-LD fail to rank for high-intent commercial keywords.',
@@ -407,15 +407,15 @@ export const servicesList = [
         'Put your business operations, customer self-service, and real-time alerts directly in your users’ pockets. We engineer smooth cross-platform and native mobile apps that work even in low-connectivity environments and sync seamlessly with your ERP.',
       primaryCta: 'Discuss Your Mobile App',
       trustSignals: [
-        { icon: 'phone_iphone', color: '#13AA70', text: 'Single-Codebase iOS & Android' },
-        { icon: 'wifi_off', color: '#0371D6', text: 'Offline-First Field Sync' },
-        { icon: 'notifications_active', color: '#004f2c', text: 'Push Alerts & Biometric Auth' },
+        { icon: 'phone_iphone', color: '#2E7D55', text: 'Single-Codebase iOS & Android' },
+        { icon: 'wifi_off', color: '#2F6BCB', text: 'Offline-First Field Sync' },
+        { icon: 'notifications_active', color: '#0E1A33', text: 'Push Alerts & Biometric Auth' },
       ],
       scorecardTitle: 'Mobile Engineering Standards',
       metrics: [
-        { value: '60fps', label: 'Fluid UI Frame Rate', color: '#004f2c' },
-        { value: '40%', label: 'Faster Dual-OS Launch', color: '#0371D6' },
-        { value: '99.9%', label: 'Crash-Free Sessions', color: '#13AA70' },
+        { value: '60fps', label: 'Fluid UI Frame Rate', color: '#0E1A33' },
+        { value: '40%', label: 'Faster Dual-OS Launch', color: '#2F6BCB' },
+        { value: '99.9%', label: 'Crash-Free Sessions', color: '#2E7D55' },
         { value: 'Offline', label: 'Local Queue Sync', color: '#3c4459' },
       ],
       scorecardNote:
@@ -430,14 +430,14 @@ export const servicesList = [
     challenges: [
       {
         icon: 'signal_wifi_bad',
-        color: '#0371D6',
+        color: '#2F6BCB',
         title: 'Broken Field Operations in Low-Network Zones',
         description:
           'Cold storages, rural campuses, factory floors, and delivery routes often drop cellular signal—halting web forms that lack offline queuing.',
       },
       {
         icon: 'receipt_long',
-        color: '#13AA70',
+        color: '#2E7D55',
         title: 'Delayed Field Order & Inspection Reporting',
         description:
           'WhatsApp photos and paper receipts cause billing delays, missing QC checks, and lost sales visibility until end-of-day manual entry.',
@@ -451,7 +451,7 @@ export const servicesList = [
       },
       {
         icon: 'notifications_off',
-        color: '#004f2c',
+        color: '#0E1A33',
         title: 'Low Retention Without Instant Mobile Touchpoints',
         description:
           'Without native push notifications, biometric sign-in, and one-tap actions, customers and dealers forget to engage or reorder.',
@@ -594,15 +594,15 @@ export const servicesList = [
         'Whether launching a venture-backed SaaS platform or turning your internal domain expertise into a commercial software product, Atherminds acts as your senior engineering partner—designing multi-tenant architecture, UX, billing, and AI differentiation.',
       primaryCta: 'Launch Your Product Roadmap',
       trustSignals: [
-        { icon: 'rocket', color: '#13AA70', text: 'Rapid 6-Week MVP Validation' },
-        { icon: 'layers', color: '#0371D6', text: 'Multi-Tenant SaaS Ready' },
-        { icon: 'auto_awesome', color: '#004f2c', text: 'AI Capabilities Built Native' },
+        { icon: 'rocket', color: '#2E7D55', text: 'Rapid 6-Week MVP Validation' },
+        { icon: 'layers', color: '#2F6BCB', text: 'Multi-Tenant SaaS Ready' },
+        { icon: 'auto_awesome', color: '#0E1A33', text: 'AI Capabilities Built Native' },
       ],
       scorecardTitle: 'Product Velocity Metrics',
       metrics: [
-        { value: '6 Wks', label: 'MVP to Beta Users', color: '#004f2c' },
-        { value: 'Multi', label: 'Tenant Isolation', color: '#0371D6' },
-        { value: '99.95%', label: 'SaaS Uptime Target', color: '#13AA70' },
+        { value: '6 Wks', label: 'MVP to Beta Users', color: '#0E1A33' },
+        { value: 'Multi', label: 'Tenant Isolation', color: '#2F6BCB' },
+        { value: '99.95%', label: 'SaaS Uptime Target', color: '#2E7D55' },
         { value: '100%', label: 'IP & Patent Clean', color: '#3c4459' },
       ],
       scorecardNote:
@@ -617,14 +617,14 @@ export const servicesList = [
     challenges: [
       {
         icon: 'money_off',
-        color: '#0371D6',
+        color: '#2F6BCB',
         title: 'Over-Engineered Builds Burning Runway',
         description:
           'Spending 9 months building unvalidated features delays customer feedback and drains capital before first revenue.',
       },
       {
         icon: 'group_off',
-        color: '#13AA70',
+        color: '#2E7D55',
         title: 'Single-Tenant Shortcuts Blocking Enterprise Sales',
         description:
           'Quick prototypes built without tenant isolation, SSO, or audit logs have to be rewritten the moment a large customer signs.',
@@ -638,7 +638,7 @@ export const servicesList = [
       },
       {
         icon: 'bug_report',
-        color: '#004f2c',
+        color: '#0E1A33',
         title: 'Fragile Codebases Slowing Feature Iteration',
         description:
           'Missing automated tests and unclear module boundaries turn every new feature sprint into a high-risk regression fire.',
@@ -782,15 +782,15 @@ export const servicesList = [
         'Move off fragile single-server hosting and unpredictable on-premise hardware. Atherminds designs self-healing AWS and Google Cloud environments with automated backups, Infrastructure-as-Code, and strict security governance.',
       primaryCta: 'Request a Cloud Audit',
       trustSignals: [
-        { icon: 'cloud_sync', color: '#13AA70', text: 'Zero-Downtime Cloud Migration' },
-        { icon: 'savings', color: '#0371D6', text: 'Up to 35% Cloud Cost Reduction' },
-        { icon: 'verified_user', color: '#004f2c', text: 'Automated Disaster Recovery' },
+        { icon: 'cloud_sync', color: '#2E7D55', text: 'Zero-Downtime Cloud Migration' },
+        { icon: 'savings', color: '#2F6BCB', text: 'Up to 35% Cloud Cost Reduction' },
+        { icon: 'verified_user', color: '#0E1A33', text: 'Automated Disaster Recovery' },
       ],
       scorecardTitle: 'Cloud Reliability Targets',
       metrics: [
-        { value: '99.99%', label: 'Multi-AZ Uptime', color: '#004f2c' },
-        { value: '-35%', label: 'Avg. Infra Cost Savings', color: '#0371D6' },
-        { value: '<5m', label: 'Automated Recovery RPO', color: '#13AA70' },
+        { value: '99.99%', label: 'Multi-AZ Uptime', color: '#0E1A33' },
+        { value: '-35%', label: 'Avg. Infra Cost Savings', color: '#2F6BCB' },
+        { value: '<5m', label: 'Automated Recovery RPO', color: '#2E7D55' },
         { value: '100%', label: 'Terraform IaC Managed', color: '#3c4459' },
       ],
       scorecardNote:
@@ -805,14 +805,14 @@ export const servicesList = [
     challenges: [
       {
         icon: 'warning',
-        color: '#0371D6',
+        color: '#2F6BCB',
         title: 'Single Points of Failure & Fragile Servers',
         description:
           'Hosting databases and web apps on one manual VPS risks hours of downtime during hardware faults or traffic spikes.',
       },
       {
         icon: 'payments',
-        color: '#13AA70',
+        color: '#2E7D55',
         title: 'Over-Provisioned & Spiraling Cloud Bills',
         description:
           'Idle instances, unoptimized storage tiers, and missing auto-scaling inflate monthly AWS/GCP bills without adding capacity.',
@@ -826,7 +826,7 @@ export const servicesList = [
       },
       {
         icon: 'gpp_maybe',
-        color: '#004f2c',
+        color: '#0E1A33',
         title: 'Unverified Backups & Open Network Exposure',
         description:
           'Lack of private VPC isolation, automated encrypted snapshots, and IAM least-privilege puts corporate and customer data at risk.',
@@ -970,15 +970,15 @@ export const servicesList = [
         'Stop copying invoices, leads, lab specs, and stock counts between disconnected apps. Atherminds engineers resilient API middleware, ERP sync agents, webhook pipelines, and automated AI workflows that keep every system unified in real time.',
       primaryCta: 'Automate Your Workflows',
       trustSignals: [
-        { icon: 'sync', color: '#13AA70', text: 'Real-Time Bidirectional Sync' },
-        { icon: 'replay', color: '#0371D6', text: 'Idempotent Retries & Zero Data Loss' },
-        { icon: 'fact_check', color: '#004f2c', text: 'Full Audit Logs & Alerting' },
+        { icon: 'sync', color: '#2E7D55', text: 'Real-Time Bidirectional Sync' },
+        { icon: 'replay', color: '#2F6BCB', text: 'Idempotent Retries & Zero Data Loss' },
+        { icon: 'fact_check', color: '#0E1A33', text: 'Full Audit Logs & Alerting' },
       ],
       scorecardTitle: 'Automation Reliability Metrics',
       metrics: [
-        { value: '90%', label: 'Manual Entry Eliminated', color: '#004f2c' },
-        { value: '<1s', label: 'Webhook Event Processing', color: '#0371D6' },
-        { value: '0', label: 'Dropped Sync Payloads', color: '#13AA70' },
+        { value: '90%', label: 'Manual Entry Eliminated', color: '#0E1A33' },
+        { value: '<1s', label: 'Webhook Event Processing', color: '#2F6BCB' },
+        { value: '0', label: 'Dropped Sync Payloads', color: '#2E7D55' },
         { value: '24/7', label: 'Dead-Letter Queue Guard', color: '#3c4459' },
       ],
       scorecardNote:
@@ -993,14 +993,14 @@ export const servicesList = [
     challenges: [
       {
         icon: 'content_copy',
-        color: '#0371D6',
+        color: '#2F6BCB',
         title: 'Hours Lost Re-Keying Invoices & Leads',
         description:
           'Sales, finance, and operations teams spend hours exporting CSVs and typing the same customer records across 4–5 separate platforms.',
       },
       {
         icon: 'sync_problem',
-        color: '#13AA70',
+        color: '#2E7D55',
         title: 'Inventory & Ledger Mismatches',
         description:
           'When e-commerce, field apps, and accounting software fall out of sync, teams sell out-of-stock batches or chase already-paid invoices.',
@@ -1014,7 +1014,7 @@ export const servicesList = [
       },
       {
         icon: 'mark_email_unread',
-        color: '#004f2c',
+        color: '#0E1A33',
         title: 'Slow Lead Follow-Up Across Channels',
         description:
           'Website inquiries, WhatsApp messages, and ad leads sit unrouted in shared inboxes instead of triggering instant CRM assignment and quotes.',

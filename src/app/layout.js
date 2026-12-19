@@ -1,11 +1,26 @@
 import './globals.css';
-import { Plus_Jakarta_Sans } from 'next/font/google';
+import {
+  Bricolage_Grotesque,
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+} from 'next/font/google';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
   display: 'swap',
   variable: '--font-jakarta',
+});
+
+const bricolageGrotesque = Bricolage_Grotesque({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-display',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-mono',
 });
 
 export const metadata = {
@@ -50,7 +65,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#f7f9fb',
+  themeColor: '#0E1A33',
   width: 'device-width',
   initialScale: 1,
 };
@@ -66,14 +81,17 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" className={plusJakartaSans.variable}>
+    <html
+      lang="en"
+      className={`${plusJakartaSans.variable} ${bricolageGrotesque.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="antialiased min-h-screen flex flex-col relative overflow-x-hidden font-body-md bg-gradient-to-br from-[#f0f4f8] via-[#e6f0fa] to-[#f0fff4] m-0 p-0 pb-0 text-on-surface">
+      <body className="antialiased min-h-screen flex flex-col relative overflow-x-hidden font-sans bg-paper text-ink m-0 p-0">
         {children}
       </body>
     </html>

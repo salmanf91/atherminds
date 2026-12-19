@@ -135,10 +135,10 @@ export default function MethodologyPageBody() {
       <section className="py-16 md:py-24 px-4 md:px-12 bg-white relative">
         <div className="max-w-6xl mx-auto space-y-14">
           <div className="text-center max-w-2xl mx-auto space-y-2.5">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-[0.24em] text-[#0a5bbe]">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-[0.24em] text-cobalt">
               From First Call to Go-Live
             </span>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-[#0f1b33] tracking-tight">
+            <h2 className="text-3xl md:text-4xl font-extrabold text-ink tracking-tight">
               Four Predictable Stages — No Hidden Steps
             </h2>
             <p className="text-sm sm:text-base text-slate-600">
@@ -148,7 +148,7 @@ export default function MethodologyPageBody() {
 
           <div className="relative">
             {/* Vertical Spine Line Down the Center (Desktop) */}
-            <div className="hidden lg:block absolute left-1/2 top-4 bottom-4 w-px -translate-x-1/2 bg-gradient-to-b from-[#0a5bbe]/40 via-[#0d8a60]/50 to-[#162442]/30" />
+            <div className="hidden lg:block absolute left-1/2 top-4 bottom-4 w-px -translate-x-1/2 bg-gradient-to-b from-cobalt/40 via-sage-deep/50 to-ink/30" />
 
             <div className="space-y-12 lg:space-y-16">
               {TIMELINE_CHAPTERS.map((ch, idx) => {
@@ -169,26 +169,26 @@ export default function MethodologyPageBody() {
                           textLeft ? 'lg:justify-end' : 'lg:justify-start'
                         }`}
                       >
-                        <span className="px-3 py-1 rounded-full bg-[#ebf7f2] text-[#0c5d43] text-[11px] font-mono font-bold">
+                        <span className="px-3 py-1 rounded-full bg-sage-mist text-sage-deep text-[11px] font-mono font-bold">
                           {ch.timing}
                         </span>
-                        <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0a5bbe]">
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider text-cobalt">
                           {ch.phase}
                         </span>
                       </div>
 
-                      <h3 className="text-xl md:text-2xl font-extrabold text-[#0f1b33] leading-snug">
+                      <h3 className="text-xl md:text-2xl font-extrabold text-ink leading-snug">
                         {ch.title}
                       </h3>
                       <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{ch.desc}</p>
-                      <p className="text-xs font-mono font-bold text-[#0c5d43]">
+                      <p className="text-xs font-mono font-bold text-sage-deep">
                         ✓ {ch.highlight}
                       </p>
                     </div>
 
                     {/* Center Milestone Medallion */}
                     <div className="lg:col-span-1 lg:order-2 flex lg:justify-center">
-                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#0f1b33] via-[#0a5bbe] to-[#0d8a60] text-white font-mono text-sm font-extrabold flex items-center justify-center shadow-[0_10px_25px_-6px_rgba(10,91,190,0.45)] ring-4 ring-white z-10">
+                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-ink via-cobalt to-sage-deep text-white font-mono text-sm font-extrabold flex items-center justify-center shadow-[0_10px_25px_-6px_rgba(10,91,190,0.45)] ring-4 ring-white z-10">
                         {ch.num}
                       </div>
                     </div>
@@ -199,17 +199,17 @@ export default function MethodologyPageBody() {
                         textLeft ? 'lg:order-3 lg:pl-4' : 'lg:order-1 lg:pr-4'
                       }`}
                     >
-                      <div className="rounded-2xl bg-[#f6f8fb] border border-slate-200/80 p-5 sm:p-6 space-y-3">
-                        <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#0a5bbe] block">
+                      <div className="rounded-2xl bg-paper border border-line p-5 sm:p-6 space-y-3">
+                        <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-cobalt block">
                           {ch.snapshotTitle}
                         </span>
                         <ul className="space-y-2">
                           {ch.snapshotLines.map((line) => (
                             <li
                               key={line}
-                              className="flex items-start gap-2.5 text-xs sm:text-sm font-semibold text-[#0f1b33]"
+                              className="flex items-start gap-2.5 text-xs sm:text-sm font-semibold text-ink"
                             >
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#0d8a60] mt-1.5 shrink-0" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-sage-deep mt-1.5 shrink-0" />
                               <span>{line}</span>
                             </li>
                           ))}
@@ -225,7 +225,7 @@ export default function MethodologyPageBody() {
       </section>
 
       {/* Client code and cloud custody overview */}
-      <section className="py-16 md:py-22 px-4 md:px-12 bg-gradient-to-br from-[#0b1528] via-[#102347] to-[#092b36] text-white relative overflow-hidden">
+      <section className="py-16 md:py-22 px-4 md:px-12 bg-gradient-to-br from-ink via-ink to-night text-white relative overflow-hidden">
         <div
           className="absolute inset-0 opacity-[0.06] pointer-events-none"
           style={{
@@ -233,10 +233,10 @@ export default function MethodologyPageBody() {
             backgroundSize: '28px 28px',
           }}
         />
-        <div className="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-[#0a5bbe]/20 blur-[120px] pointer-events-none" />
-        <div className="absolute -bottom-24 right-1/4 w-96 h-96 rounded-full bg-[#0d8a60]/18 blur-[120px] pointer-events-none" />
+        <div className="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-cobalt/20 blur-[120px] pointer-events-none" />
+        <div className="absolute -bottom-24 right-1/4 w-96 h-96 rounded-full bg-sage-deep/18 blur-[120px] pointer-events-none" />
 
-        <div className="max-w-[1440px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        <div className="max-w-[1280px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           {/* LEFT (6 cols): Interactive SVG Client Custody Diagram */}
           <div className="lg:col-span-6 flex flex-col items-center">
             <div className="w-full max-w-[480px] relative">
@@ -246,7 +246,7 @@ export default function MethodologyPageBody() {
                   cx="210"
                   cy="160"
                   r="118"
-                  stroke="#9df5ba"
+                  stroke="#4EA775"
                   strokeWidth="1.2"
                   strokeDasharray="6 6"
                   opacity="0.25"
@@ -255,7 +255,7 @@ export default function MethodologyPageBody() {
                   cx="210"
                   cy="160"
                   r="78"
-                  stroke="#5e97fd"
+                  stroke="#2F6BCB"
                   strokeWidth="1.2"
                   strokeDasharray="4 4"
                   opacity="0.35"
@@ -288,14 +288,14 @@ export default function MethodologyPageBody() {
                 />
 
                 {/* Central Client Vault Core */}
-                <circle cx="210" cy="160" r="52" fill="#0d8a60" fillOpacity="0.18" stroke="#9df5ba" strokeWidth="2.2" />
-                <text x="210" y="152" textAnchor="middle" fill="#9df5ba" fontSize="9.5" fontWeight="bold" fontFamily="monospace">
+                <circle cx="210" cy="160" r="52" fill="#2E7D55" fillOpacity="0.18" stroke="#4EA775" strokeWidth="2.2" />
+                <text x="210" y="152" textAnchor="middle" fill="#8CE0AE" fontSize="9.5" fontWeight="bold" fontFamily="monospace">
                   YOUR COMPANY
                 </text>
                 <text x="210" y="168" textAnchor="middle" fill="#ffffff" fontSize="11.5" fontWeight="bold">
                   100% CUSTODY
                 </text>
-                <text x="210" y="183" textAnchor="middle" fill="#9df5ba" fontSize="9">
+                <text x="210" y="183" textAnchor="middle" fill="#8CE0AE" fontSize="9">
                   Zero Lock-In ✓
                 </text>
 
@@ -363,7 +363,7 @@ export default function MethodologyPageBody() {
               {/* Dynamic Custody Proof Ribbon Below Map */}
               <div className="mt-2 px-4 py-2.5 rounded-full bg-white/[0.06] border border-white/12 flex items-center justify-between gap-2 text-[11px] font-mono">
                 <span className="text-slate-300">PROOF IN HAND</span>
-                <span className="text-[#9df5ba] font-bold truncate">{selectedRule.proof}</span>
+                <span className="text-sage-soft font-bold truncate">{selectedRule.proof}</span>
               </div>
             </div>
           </div>
@@ -371,7 +371,7 @@ export default function MethodologyPageBody() {
           {/* RIGHT (6 cols): Open Interactive Rule Selector */}
           <div className="lg:col-span-6 space-y-8">
             <div className="space-y-2">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.24em] text-[#9df5ba]">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.24em] text-sage-soft">
                 Built-In Ownership Rules
               </span>
               <h2 className="text-2xl md:text-4xl font-extrabold tracking-tight text-white">
@@ -393,14 +393,14 @@ export default function MethodologyPageBody() {
                     onMouseEnter={() => setActiveRule(idx)}
                     className={`w-full text-left py-5 pl-5 border-l-2 transition-all cursor-pointer flex items-start justify-between gap-4 ${
                       active
-                        ? 'border-[#9df5ba] bg-white/[0.06]'
+                        ? 'border-sage-soft bg-white/[0.06]'
                         : 'border-white/10 opacity-75 hover:opacity-100'
                     }`}
                   >
                     <div className="flex items-start gap-4">
                       <span
                         className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
-                          active ? 'bg-[#0d8a60] text-white' : 'bg-white/10 text-[#9df5ba]'
+                          active ? 'bg-sage-deep text-white' : 'bg-white/10 text-sage-soft'
                         }`}
                       >
                         <Icon name={rule.icon} className="text-lg" />
@@ -413,7 +413,7 @@ export default function MethodologyPageBody() {
                       </div>
                     </div>
 
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#9df5ba]/15 text-[10px] font-mono font-bold text-[#9df5ba] shrink-0 mt-1">
+                    <span className="px-2.5 py-0.5 rounded-full bg-sage-soft/15 text-[10px] font-mono font-bold text-sage-soft shrink-0 mt-1">
                       {rule.badge}
                     </span>
                   </button>
@@ -425,15 +425,15 @@ export default function MethodologyPageBody() {
       </section>
 
       {/* Agency comparison and roadmap request CTA */}
-      <section className="py-16 md:py-22 px-4 md:px-12 bg-[#f4f7fc]">
-        <div className="max-w-[1440px] mx-auto space-y-16">
+      <section className="py-16 md:py-22 px-4 md:px-12 bg-mist">
+        <div className="max-w-[1280px] mx-auto space-y-16">
           {/* Open Ruled Comparison Ledger */}
           <div className="space-y-8">
             <div className="max-w-2xl">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-[#0a5bbe]">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-cobalt">
                 Side-by-Side Clarity
               </span>
-              <h2 className="text-2xl md:text-3xl font-extrabold text-[#0f1b33] tracking-tight mt-1">
+              <h2 className="text-2xl md:text-3xl font-extrabold text-ink tracking-tight mt-1">
                 What Changes With the Atherminds Process
               </h2>
             </div>
@@ -442,8 +442,8 @@ export default function MethodologyPageBody() {
               <div className="min-w-[640px] border-t border-slate-300/80 divide-y divide-slate-200/90">
                 <div className="grid grid-cols-12 py-3.5 text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500">
                   <div className="col-span-5">What Matters to You</div>
-                  <div className="col-span-3 text-[#9a4815]">Typical Experience</div>
-                  <div className="col-span-4 text-[#0c5d43]">Atherminds Standard</div>
+                  <div className="col-span-3 text-ink">Typical Experience</div>
+                  <div className="col-span-4 text-sage-deep">Atherminds Standard</div>
                 </div>
 
                 {LEDGER_ROWS.map((row) => (
@@ -451,10 +451,10 @@ export default function MethodologyPageBody() {
                     key={row.question}
                     className="grid grid-cols-12 py-4 items-center gap-4 text-xs sm:text-sm"
                   >
-                    <div className="col-span-5 font-bold text-[#0f1b33]">{row.question}</div>
+                    <div className="col-span-5 font-bold text-ink">{row.question}</div>
                     <div className="col-span-3 text-slate-500">{row.typical}</div>
-                    <div className="col-span-4 font-bold text-[#0a5bbe] flex items-center gap-2">
-                      <Icon name="check_circle" className="text-base text-[#0d8a60]" />
+                    <div className="col-span-4 font-bold text-cobalt flex items-center gap-2">
+                      <Icon name="check_circle" className="text-base text-sage-deep" />
                       <span>{row.atherminds}</span>
                     </div>
                   </div>
@@ -469,10 +469,10 @@ export default function MethodologyPageBody() {
             className="pt-10 border-t border-slate-300/70 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
           >
             <div className="lg:col-span-6 space-y-2">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-[#0c5d43]">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-sage-deep">
                 Start With Stage 01
               </span>
-              <h3 className="text-2xl md:text-3xl font-extrabold text-[#0f1b33] tracking-tight">
+              <h3 className="text-2xl md:text-3xl font-extrabold text-ink tracking-tight">
                 See How This Process Fits Your Idea
               </h3>
               <p className="text-xs sm:text-sm text-slate-600">
@@ -482,7 +482,7 @@ export default function MethodologyPageBody() {
 
             <div className="lg:col-span-6 space-y-3">
               {sent ? (
-                <div className="inline-flex items-center gap-2 text-sm font-bold px-5 py-3 rounded-full text-[#0c5d43] bg-[#ebf7f2] border border-[#b7e4d3]">
+                <div className="inline-flex items-center gap-2 text-sm font-bold px-5 py-3 rounded-full text-sage-deep bg-sage-mist border border-sage/30">
                   <Icon name="check_circle" className="text-lg" />
                   <span>Received — we will reply to {email} within 24 hours.</span>
                 </div>
@@ -498,11 +498,11 @@ export default function MethodologyPageBody() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Your work email *"
                     aria-label="Work email"
-                    className="flex-1 bg-transparent border-0 px-4 py-2.5 text-sm text-[#0f1b33] placeholder:text-slate-400 outline-none"
+                    className="flex-1 bg-transparent border-0 px-4 py-2.5 text-sm text-ink placeholder:text-slate-400 outline-none"
                   />
                   <button
                     type="submit"
-                    className="bg-[#0a5bbe] hover:bg-[#162442] text-white px-6 py-2.5 rounded-xl sm:rounded-full font-bold text-xs sm:text-sm cursor-pointer transition-colors shrink-0 inline-flex items-center justify-center gap-1.5"
+                    className="bg-cobalt hover:bg-ink text-white px-6 py-2.5 rounded-xl sm:rounded-full font-bold text-xs sm:text-sm cursor-pointer transition-colors shrink-0 inline-flex items-center justify-center gap-1.5"
                   >
                     <span>Send Me a Roadmap</span>
                     <Icon name="arrow_forward" className="text-base" />
@@ -511,10 +511,10 @@ export default function MethodologyPageBody() {
               )}
 
               <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500">
-                <Link href="/company" className="hover:text-[#0a5bbe] font-semibold">
+                <Link href="/company" className="hover:text-cobalt-deep font-semibold">
                   About Atherminds →
                 </Link>
-                <Link href="/#case-studies" className="hover:text-[#0a5bbe] font-semibold">
+                <Link href="/#case-studies" className="hover:text-cobalt-deep font-semibold">
                   View Case Studies →
                 </Link>
               </div>

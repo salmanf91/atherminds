@@ -140,10 +140,10 @@ function MobileSketch({ id }) {
     return (
       <svg viewBox="0 0 96 68" className="w-16 h-auto shrink-0" fill="none">
         <rect x="14" y="10" width="22" height="44" rx="4" stroke="#1e293b" strokeWidth="2" fill="#ffffff" />
-        <text x="25" y="36" textAnchor="middle" fill="#0a5bbe" fontSize="8.5" fontWeight="bold">iOS</text>
-        <rect x="60" y="10" width="22" height="44" rx="4" stroke="#0d8a60" strokeWidth="2" fill="#ffffff" />
+        <text x="25" y="36" textAnchor="middle" fill="#2F6BCB" fontSize="8.5" fontWeight="bold">iOS</text>
+        <rect x="60" y="10" width="22" height="44" rx="4" stroke="#2E7D55" strokeWidth="2" fill="#ffffff" />
         <text x="71" y="36" textAnchor="middle" fill="#0c5d43" fontSize="7.5" fontWeight="bold">AND</text>
-        <path d="M38 32 L58 32" stroke="#0d8a60" strokeWidth="2.4" strokeDasharray="3 2" className="sketch-stroke" />
+        <path d="M38 32 L58 32" stroke="#2E7D55" strokeWidth="2.4" strokeDasharray="3 2" className="sketch-stroke" />
       </svg>
     );
   }
@@ -153,17 +153,17 @@ function MobileSketch({ id }) {
         <path d="M18 28 Q34 12 50 28" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" />
         <path d="M16 15 L52 34" stroke="#9a3412" strokeWidth="2" strokeLinecap="round" />
         <rect x="50" y="14" width="28" height="44" rx="5" stroke="#1e293b" strokeWidth="2" fill="#ffffff" />
-        <path d="M58 36 L63 41 L72 30" stroke="#0d8a60" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="sketch-stroke" />
+        <path d="M58 36 L63 41 L72 30" stroke="#2E7D55" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="sketch-stroke" />
       </svg>
     );
   }
   return (
     <svg viewBox="0 0 96 68" className="w-16 h-auto shrink-0" fill="none">
       <rect x="18" y="14" width="40" height="40" rx="5" stroke="#1e293b" strokeWidth="2" fill="#ffffff" />
-      <path d="M27 24 L27 44 M34 24 L34 44 M40 24 L40 44 M47 24 L47 44" stroke="#0a5bbe" strokeWidth="2" />
-      <path d="M14 34 L62 34" stroke="#0d8a60" strokeWidth="2.2" strokeLinecap="round" className="sketch-stroke" />
-      <circle cx="74" cy="24" r="9" stroke="#0d8a60" strokeWidth="2" fill="#ffffff" />
-      <path d="M74 20 L74 26 M74 28.5 L74 29" stroke="#0d8a60" strokeWidth="2" strokeLinecap="round" />
+      <path d="M27 24 L27 44 M34 24 L34 44 M40 24 L40 44 M47 24 L47 44" stroke="#2F6BCB" strokeWidth="2" />
+      <path d="M14 34 L62 34" stroke="#2E7D55" strokeWidth="2.2" strokeLinecap="round" className="sketch-stroke" />
+      <circle cx="74" cy="24" r="9" stroke="#2E7D55" strokeWidth="2" fill="#ffffff" />
+      <path d="M74 20 L74 26 M74 28.5 L74 29" stroke="#2E7D55" strokeWidth="2" strokeLinecap="round" />
     </svg>
   );
 }
@@ -175,16 +175,16 @@ export default function MobileAppBody() {
   return (
     <>
       {/* Mobile app deliverables and 4-step guide */}
-      <section className="py-14 md:py-20 px-4 md:px-12 bg-gradient-to-b from-[#ffffff] to-[#f6f8fb]">
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+      <section className="py-14 md:py-20 px-4 md:px-12 bg-gradient-to-b from-white to-paper">
+        <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* Core mobile app capabilities */}
           <div className="lg:col-span-7 flex flex-col justify-between gap-6 py-2">
             <div className="space-y-4 border-b border-slate-200/90 pb-4">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#0a5bbe]">
+                <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-cobalt">
                   Android &amp; iPhone Apps
                 </span>
-                <h2 className="text-2xl md:text-3xl font-extrabold text-[#0f1b33] tracking-tight mt-1">
+                <h2 className="text-2xl md:text-3xl font-extrabold text-ink tracking-tight mt-1">
                   Run Your Business From Your Pocket
                 </h2>
               </div>
@@ -199,8 +199,8 @@ export default function MobileAppBody() {
                       onClick={() => setActiveTab(tab)}
                       className={`pb-2 text-xs sm:text-sm font-bold transition-all cursor-pointer border-b-2 inline-flex items-center gap-1.5 ${
                         active
-                          ? 'text-[#0a5bbe] border-[#0a5bbe]'
-                          : 'text-slate-500 border-transparent hover:text-[#0f1b33]'
+                          ? 'text-cobalt border-cobalt'
+                          : 'text-slate-500 border-transparent hover:text-ink'
                       }`}
                     >
                       <Icon name={APP_CAPABILITIES[tab].icon} className="text-base" />
@@ -214,13 +214,13 @@ export default function MobileAppBody() {
             <div className="space-y-5 flex-1 flex flex-col justify-center">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-[#0f1b33]">
+                  <h3 className="text-lg sm:text-xl font-extrabold text-ink">
                     {current.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 mt-0.5">{current.subtitle}</p>
                 </div>
 
-                <span className="px-3.5 py-1.5 rounded-full bg-[#ebf7f2] border border-[#b7e4d3] text-xs font-mono font-bold text-[#0c5d43] shrink-0">
+                <span className="px-3.5 py-1.5 rounded-full bg-sage-mist border border-sage/30 text-xs font-mono font-bold text-sage-deep shrink-0">
                   ✓ {current.badge}
                 </span>
               </div>
@@ -229,18 +229,18 @@ export default function MobileAppBody() {
                 {current.items.map((row, idx) => (
                   <div key={row.title} className="py-4 flex items-start justify-between gap-4">
                     <div className="flex items-start gap-4">
-                      <span className="text-base font-mono font-extrabold text-[#0a5bbe]/70 pt-0.5 shrink-0">
+                      <span className="text-base font-mono font-extrabold text-cobalt/70 pt-0.5 shrink-0">
                         0{idx + 1}
                       </span>
                       <div>
-                        <p className="text-sm sm:text-base font-bold text-[#0f1b33]">{row.title}</p>
+                        <p className="text-sm sm:text-base font-bold text-ink">{row.title}</p>
                         <p className="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">
                           {row.desc}
                         </p>
                       </div>
                     </div>
 
-                    <span className="px-3 py-1 rounded-full bg-[#e9f7f2] text-[11px] font-mono font-bold text-[#0c5d43] shrink-0 mt-0.5">
+                    <span className="px-3 py-1 rounded-full bg-sage-mist text-[11px] font-mono font-bold text-sage-deep shrink-0 mt-0.5">
                       {row.tag}
                     </span>
                   </div>
@@ -250,7 +250,7 @@ export default function MobileAppBody() {
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs font-mono text-slate-500">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0d8a60]" />
+                <span className="w-2 h-2 rounded-full bg-sage-deep" />
                 <span>Custom designed for your customers or internal team</span>
               </div>
               <span>Syncs with Web Portals &amp; ERP</span>
@@ -266,37 +266,37 @@ export default function MobileAppBody() {
 
       {/* Mobile experience principles */}
       <section
-        className="py-12 md:py-16 px-4 md:px-12 bg-[#faf8f5] border-y border-[#e7e2da] relative overflow-hidden"
+        className="py-12 md:py-16 px-4 md:px-12 bg-mist border-y border-line relative overflow-hidden"
         style={{
           backgroundImage: 'radial-gradient(#d6d0c6 1px, transparent 1px)',
           backgroundSize: '26px 26px',
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-[#faf8f5]/80 via-[#faf8f5]/35 to-[#faf8f5]/80 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-mist/80 via-mist/35 to-mist/80 pointer-events-none" />
 
-        <div className="max-w-[1440px] mx-auto relative z-10 space-y-8">
+        <div className="max-w-[1280px] mx-auto relative z-10 space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#0a5bbe]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-cobalt">
                 Why Businesses Go Mobile
               </span>
-              <h2 className="text-2xl md:text-3xl font-extrabold text-[#0f1b33] tracking-tight mt-0.5">
+              <h2 className="text-2xl md:text-3xl font-extrabold text-ink tracking-tight mt-0.5">
                 Work Anywhere — Never Wait for the Office PC
               </h2>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 text-xs font-mono font-bold self-start">
-              <span className="px-3 py-1 rounded-full bg-[#fdf7f0] border border-[#e7d6c3] text-[#8a4b1f]">
+              <span className="px-3 py-1 rounded-full bg-paper border border-line text-ink">
                 Paper + Evening Entry
               </span>
               <span className="text-slate-400">➔</span>
-              <span className="px-3 py-1 rounded-full bg-[#ebf7f2] border border-[#b7e4d3] text-[#0c5d43]">
+              <span className="px-3 py-1 rounded-full bg-sage-mist border border-sage/30 text-sage-deep">
                 1 Pocket App • Live Sync
               </span>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#e2dcd2] border-t border-[#e2dcd2] pt-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-line border-t border-line pt-8">
             {MOBILE_ADVANTAGES.map((item, idx) => (
               <div
                 key={item.id}
@@ -304,10 +304,10 @@ export default function MobileAppBody() {
               >
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#0c5d43] bg-[#ebf7f2] border border-[#b7e4d3] px-2.5 py-0.5 rounded-full">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-sage-deep bg-sage-mist border border-sage/30 px-2.5 py-0.5 rounded-full">
                       {item.num} • {item.tag}
                     </span>
-                    <h3 className="text-base sm:text-lg font-bold text-[#0f1b33] mt-2 leading-snug">
+                    <h3 className="text-base sm:text-lg font-bold text-ink mt-2 leading-snug">
                       {item.title}
                     </h3>
                   </div>
@@ -316,7 +316,7 @@ export default function MobileAppBody() {
 
                 <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
 
-                <p className="text-[11px] font-mono font-semibold text-[#8a4b1f]">
+                <p className="text-[11px] font-mono font-semibold text-ink">
                   {item.replaces}
                 </p>
               </div>
@@ -326,31 +326,31 @@ export default function MobileAppBody() {
       </section>
 
       {/* App release and deployment steps */}
-      <section className="py-14 md:py-20 px-4 md:px-12 bg-gradient-to-b from-[#eef3fa] via-[#f3f6fc] to-[#f7f9fb]">
-        <div className="max-w-[1440px] mx-auto space-y-12">
+      <section className="py-14 md:py-20 px-4 md:px-12 bg-gradient-to-b from-mist via-paper to-paper">
+        <div className="max-w-[1280px] mx-auto space-y-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl">
-              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#0a5bbe]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-cobalt">
                 App Store &amp; Play Store Launch
               </span>
-              <h2 className="text-2xl md:text-4xl font-extrabold text-[#0f1b33] tracking-tight mt-1">
+              <h2 className="text-2xl md:text-4xl font-extrabold text-ink tracking-tight mt-1">
                 From First Sketch to Verified Store Release
               </h2>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 self-start">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0f1b33]">
-                <Icon name="phone_iphone" className="text-base text-[#0a5bbe]" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-ink">
+                <Icon name="phone_iphone" className="text-base text-cobalt" />
                 Apple App Store
               </span>
               <span className="text-slate-300">•</span>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0f1b33]">
-                <Icon name="android" className="text-base text-[#0d8a60]" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-ink">
+                <Icon name="android" className="text-base text-sage-deep" />
                 Google Play
               </span>
               <Link
                 href="/#case-studies"
-                className="ml-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/95 hover:bg-[#162442] text-[#0a5bbe] hover:text-white border border-[#0a5bbe]/20 text-xs font-bold shadow-xs transition-all"
+                className="ml-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/95 hover:bg-ink text-cobalt hover:text-white border border-cobalt/20 text-xs font-bold shadow-xs transition-all"
               >
                 <span>See Client Work</span>
                 <Icon name="arrow_forward" className="text-sm" />
@@ -362,37 +362,37 @@ export default function MobileAppBody() {
             {LAUNCH_STEPS.map((st, idx) => {
               const barWidths = ['w-1/4', 'w-1/2', 'w-3/4', 'w-full'];
               const barColors = [
-                'bg-[#0a5bbe]',
-                'bg-[#0a5bbe]',
-                'bg-gradient-to-r from-[#0a5bbe] to-[#0d8a60]',
-                'bg-[#0d8a60]',
+                'bg-cobalt',
+                'bg-cobalt',
+                'bg-gradient-to-r from-cobalt to-sage-deep',
+                'bg-sage-deep',
               ];
               return (
                 <div key={st.step} className="flex flex-col justify-between gap-4">
                   <div className="space-y-4">
-                    <div className="h-1.5 w-full rounded-full bg-[#dce5f2] overflow-hidden">
+                    <div className="h-1.5 w-full rounded-full bg-cobalt-mist overflow-hidden">
                       <div className={`h-full rounded-full ${barWidths[idx]} ${barColors[idx]}`} />
                     </div>
 
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-4xl font-black font-mono tracking-tight text-[#0a5bbe]/25">
+                      <span className="text-4xl font-black font-mono tracking-tight text-cobalt/25">
                         {st.step}
                       </span>
-                      <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0c5d43]">
+                      <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-sage-deep">
                         {st.week}
                       </span>
                     </div>
 
                     <div className="space-y-1.5">
-                      <h3 className="text-lg font-bold text-[#0f1b33] leading-snug">{st.title}</h3>
+                      <h3 className="text-lg font-bold text-ink leading-snug">{st.title}</h3>
                       <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                         {st.detail}
                       </p>
                     </div>
                   </div>
 
-                  <p className="text-[11px] font-mono font-semibold text-[#0a5bbe] flex items-center gap-1.5 pt-2 border-t border-[#dce5f2]">
-                    <Icon name="check" className="text-sm text-[#0d8a60]" />
+                  <p className="text-[11px] font-mono font-semibold text-cobalt flex items-center gap-1.5 pt-2 border-t border-line">
+                    <Icon name="check" className="text-sm text-sage-deep" />
                     <span>{st.deliverable}</span>
                   </p>
                 </div>

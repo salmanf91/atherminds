@@ -140,7 +140,7 @@ function ErpNextSketch({ id }) {
         <text x="48" y="43" textAnchor="middle" fill="#004f2c" fontSize="13" fontWeight="bold">
           ₹0
         </text>
-        <path d="M68 24 L86 16" stroke="#0d8a60" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="3 3" />
+        <path d="M68 24 L86 16" stroke="#2E7D55" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="3 3" />
       </svg>
     );
   }
@@ -148,17 +148,17 @@ function ErpNextSketch({ id }) {
     return (
       <svg viewBox="0 0 110 76" className="w-24 h-auto shrink-0" fill="none">
         <ellipse cx="54" cy="40" rx="38" ry="22" fill="rgba(10, 91, 190, 0.08)" />
-        <rect x="20" y="18" width="68" height="42" rx="6" stroke="#0a5bbe" strokeWidth="2" fill="#ffffff" />
-        <path d="M30 31 H78 M30 41 H64 M30 50 H52" stroke="#0d8a60" strokeWidth="2" strokeLinecap="round" />
+        <rect x="20" y="18" width="68" height="42" rx="6" stroke="#2F6BCB" strokeWidth="2" fill="#ffffff" />
+        <path d="M30 31 H78 M30 41 H64 M30 50 H52" stroke="#2E7D55" strokeWidth="2" strokeLinecap="round" />
       </svg>
     );
   }
   return (
     <svg viewBox="0 0 110 76" className="w-24 h-auto shrink-0" fill="none">
       <ellipse cx="54" cy="40" rx="38" ry="22" fill="rgba(10, 91, 190, 0.08)" />
-      <rect x="16" y="26" width="26" height="24" rx="5" stroke="#0a5bbe" strokeWidth="2" fill="#ffffff" />
-      <rect x="68" y="26" width="26" height="24" rx="5" stroke="#0d8a60" strokeWidth="2" fill="#ffffff" />
-      <path d="M44 34 L66 34 M66 42 L44 42" stroke="#0a5bbe" strokeWidth="2.2" strokeLinecap="round" />
+      <rect x="16" y="26" width="26" height="24" rx="5" stroke="#2F6BCB" strokeWidth="2" fill="#ffffff" />
+      <rect x="68" y="26" width="26" height="24" rx="5" stroke="#2E7D55" strokeWidth="2" fill="#ffffff" />
+      <path d="M44 34 L66 34 M66 42 L44 42" stroke="#2F6BCB" strokeWidth="2.2" strokeLinecap="round" />
     </svg>
   );
 }
@@ -170,16 +170,16 @@ export default function ErpNextBody() {
   return (
     <>
       {/* Interactive ERPNext module explorer and 4-step guide */}
-      <section className="py-14 md:py-20 px-4 md:px-12 bg-gradient-to-b from-[#ffffff] to-[#f6f8fb]">
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+      <section className="py-14 md:py-20 px-4 md:px-12 bg-gradient-to-b from-white to-paper">
+        <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* Module selector */}
           <div className="lg:col-span-7 flex flex-col justify-between gap-7 py-2">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200/90 pb-5">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#0a5bbe]">
+                <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-cobalt">
                   Inside ERPNext
                 </span>
-                <h2 className="text-2xl md:text-3xl font-extrabold text-[#0f1b33] tracking-tight mt-1">
+                <h2 className="text-2xl md:text-3xl font-extrabold text-ink tracking-tight mt-1">
                   {current.title}
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-600 mt-1">{current.subtitle}</p>
@@ -195,8 +195,8 @@ export default function ErpNextBody() {
                       onClick={() => setActiveTab(tab)}
                       className={`pb-1.5 text-xs sm:text-sm font-bold transition-all cursor-pointer border-b-2 whitespace-nowrap ${
                         isActive
-                          ? 'text-[#0a5bbe] border-[#0a5bbe]'
-                          : 'text-slate-500 border-transparent hover:text-[#0f1b33]'
+                          ? 'text-cobalt border-cobalt'
+                          : 'text-slate-500 border-transparent hover:text-ink'
                       }`}
                     >
                       {tab}
@@ -210,14 +210,14 @@ export default function ErpNextBody() {
               {current.items.map((item) => (
                 <div
                   key={item.title}
-                  className="py-5 pl-4 border-l-2 border-transparent hover:border-[#0a5bbe] transition-all flex items-start justify-between gap-4 group"
+                  className="py-5 pl-4 border-l-2 border-transparent hover:border-cobalt transition-all flex items-start justify-between gap-4 group"
                 >
                   <div className="flex items-start gap-4">
-                    <span className="text-xl font-mono font-extrabold text-[#0a5bbe]/70 group-hover:text-[#0a5bbe] transition-colors pt-0.5 shrink-0">
+                    <span className="text-xl font-mono font-extrabold text-cobalt/70 group-hover:text-cobalt transition-colors pt-0.5 shrink-0">
                       {item.num}
                     </span>
                     <div>
-                      <h3 className="text-base md:text-lg font-bold text-[#0f1b33] group-hover:text-[#0a5bbe] transition-colors">
+                      <h3 className="text-base md:text-lg font-bold text-ink group-hover:text-cobalt transition-colors">
                         {item.title}
                       </h3>
                       <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
@@ -226,7 +226,7 @@ export default function ErpNextBody() {
                     </div>
                   </div>
 
-                  <span className="px-3 py-1 rounded-full bg-[#e9f7f2] text-[11px] font-mono font-bold text-[#0c5d43] shrink-0 mt-1">
+                  <span className="px-3 py-1 rounded-full bg-sage-mist text-[11px] font-mono font-bold text-sage-deep shrink-0 mt-1">
                     {item.tag}
                   </span>
                 </div>
@@ -235,10 +235,10 @@ export default function ErpNextBody() {
 
             <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-slate-500 pt-2">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0d8a60]" />
+                <span className="w-2 h-2 rounded-full bg-sage-deep" />
                 <span>Hosted in your own cloud • 100% data ownership</span>
               </div>
-              <span className="font-bold text-[#0c5d43]">{current.badge}</span>
+              <span className="font-bold text-sage-deep">{current.badge}</span>
             </div>
           </div>
 
@@ -251,37 +251,37 @@ export default function ErpNextBody() {
 
       {/* Key implementation pillars */}
       <section
-        className="py-14 md:py-18 px-4 md:px-12 bg-[#faf8f5] border-y border-[#e7e2da] relative overflow-hidden"
+        className="py-14 md:py-18 px-4 md:px-12 bg-mist border-y border-line relative overflow-hidden"
         style={{
           backgroundImage: 'radial-gradient(#d6d0c6 1px, transparent 1px)',
           backgroundSize: '26px 26px',
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-[#faf8f5]/80 via-[#faf8f5]/35 to-[#faf8f5]/80 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-mist/80 via-mist/35 to-mist/80 pointer-events-none" />
 
-        <div className="max-w-[1440px] mx-auto relative z-10 space-y-10">
+        <div className="max-w-[1280px] mx-auto relative z-10 space-y-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#0a5bbe]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-cobalt">
                 Why Businesses Choose ERPNext
               </span>
-              <h2 className="text-2xl md:text-4xl font-extrabold text-[#0f1b33] tracking-tight mt-1">
+              <h2 className="text-2xl md:text-4xl font-extrabold text-ink tracking-tight mt-1">
                 Full Enterprise Control Without Per-Seat Rent
               </h2>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 text-xs font-mono font-bold self-start">
-              <span className="px-3.5 py-1.5 rounded-full bg-[#fdf7f0] border border-[#e7d6c3] text-[#8a4b1f]">
+              <span className="px-3.5 py-1.5 rounded-full bg-paper border border-line text-ink">
                 Sheets + Seat Rent
               </span>
               <span className="text-slate-400">➔</span>
-              <span className="px-3.5 py-1.5 rounded-full bg-[#ebf7f2] border border-[#b7e4d3] text-[#0c5d43]">
+              <span className="px-3.5 py-1.5 rounded-full bg-sage-mist border border-sage/30 text-sage-deep">
                 1 Owned ERPNext Hub
               </span>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#e2dcd2] border-t border-[#e2dcd2] pt-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-line border-t border-line pt-8">
             {ERPNEXT_ADVANTAGES.map((item, idx) => (
               <div
                 key={item.id}
@@ -289,10 +289,10 @@ export default function ErpNextBody() {
               >
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#0c5d43] bg-[#ebf7f2] border border-[#b7e4d3] px-2.5 py-0.5 rounded-full">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-sage-deep bg-sage-mist border border-sage/30 px-2.5 py-0.5 rounded-full">
                       {item.num} • {item.tag}
                     </span>
-                    <h3 className="text-lg font-bold text-[#0f1b33] mt-2 leading-snug">
+                    <h3 className="text-lg font-bold text-ink mt-2 leading-snug">
                       {item.title}
                     </h3>
                   </div>
@@ -301,7 +301,7 @@ export default function ErpNextBody() {
 
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{item.desc}</p>
 
-                <p className="text-[11px] font-mono font-semibold text-[#8a4b1f] pt-2 border-t border-[#e7e2da]">
+                <p className="text-[11px] font-mono font-semibold text-ink pt-2 border-t border-line">
                   {item.replaces}
                 </p>
               </div>
@@ -311,37 +311,37 @@ export default function ErpNextBody() {
       </section>
 
       {/* Phased ERPNext rollout schedule */}
-      <section className="py-16 md:py-22 px-4 md:px-12 bg-gradient-to-b from-[#eef3fa] via-[#f3f6fc] to-[#f7f9fb]">
-        <div className="max-w-[1440px] mx-auto space-y-12">
+      <section className="py-16 md:py-22 px-4 md:px-12 bg-gradient-to-b from-mist via-paper to-paper">
+        <div className="max-w-[1280px] mx-auto space-y-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl">
-              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#0a5bbe]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-cobalt">
                 Calm Implementation Process
               </span>
-              <h2 className="text-2xl md:text-4xl font-extrabold text-[#0f1b33] tracking-tight mt-1">
+              <h2 className="text-2xl md:text-4xl font-extrabold text-ink tracking-tight mt-1">
                 Go Live Smoothly Without Stopping Daily Billing
               </h2>
             </div>
 
             <Link
               href="/case-studies"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/95 hover:bg-[#162442] text-[#0a5bbe] hover:text-white border border-[#0a5bbe]/20 text-xs font-bold shadow-xs transition-all self-start shrink-0"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/95 hover:bg-ink text-cobalt hover:text-white border border-cobalt/20 text-xs font-bold shadow-xs transition-all self-start shrink-0"
             >
               <span>See Case Studies</span>
               <Icon name="arrow_forward" className="text-base" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12 border-t border-[#d5dfee] pt-10">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12 border-t border-line pt-10">
             {ROLLOUT_STAGES.map((st) => (
               <div key={st.step} className="space-y-3">
                 <div className="flex items-center gap-3">
-                  <span className="text-3xl font-black font-mono text-[#0a5bbe]/35">{st.step}</span>
-                  <span className="px-3 py-0.5 rounded-full bg-[#e9f7f2] text-[10px] font-mono font-bold uppercase tracking-wider text-[#0c5d43]">
+                  <span className="text-3xl font-black font-mono text-cobalt/35">{st.step}</span>
+                  <span className="px-3 py-0.5 rounded-full bg-sage-mist text-[10px] font-mono font-bold uppercase tracking-wider text-sage-deep">
                     {st.timing}
                   </span>
                 </div>
-                <h3 className="text-lg md:text-xl font-bold text-[#0f1b33]">{st.title}</h3>
+                <h3 className="text-lg md:text-xl font-bold text-ink">{st.title}</h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{st.detail}</p>
               </div>
             ))}

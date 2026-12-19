@@ -32,7 +32,7 @@ const ENGAGEMENT_MODELS = [
     bestFor: 'Launching a clear V1 product or replacing a manual workflow fast.',
     cadence: '4–8 Weeks Typical',
     icon: 'bolt',
-    gradient: 'from-[#0a5bbe] to-[#0371D6]',
+    gradient: 'from-cobalt to-cobalt-deep',
     deliverables: [
       'Clickable screen previews approved before full build',
       'Weekly live test URL shared every Friday',
@@ -48,7 +48,7 @@ const ENGAGEMENT_MODELS = [
     bestFor: 'Growing companies evolving core products, APIs, and customer apps.',
     cadence: 'Weekly Releases',
     icon: 'groups',
-    gradient: 'from-[#004f2c] to-[#13AA70]',
+    gradient: 'from-ink to-sage-deep',
     deliverables: [
       'Direct collaboration with senior engineers—no middle layers',
       'Continuous feature sprints & automated quality checks',
@@ -64,7 +64,7 @@ const ENGAGEMENT_MODELS = [
     bestFor: 'Teams experiencing slow pages, scaling limits, or integration friction.',
     cadence: '1–2 Weeks',
     icon: 'troubleshoot',
-    gradient: 'from-[#0f1b33] to-[#0a5bbe]',
+    gradient: 'from-ink to-cobalt',
     deliverables: [
       'Bottleneck & database performance inspection report',
       'Cloud cost, reliability & security risk checklist',
@@ -173,7 +173,7 @@ export default function ContactPageBody() {
       {/* Contact overview and project enquiry form */}
       <section
         id="final-cta"
-        className="py-14 md:py-22 px-4 md:px-12 bg-gradient-to-b from-[#ffffff] via-[#f7faff] to-[#eef4fb] relative overflow-hidden"
+        className="py-14 md:py-22 px-4 md:px-12 bg-gradient-to-b from-white via-paper to-mist relative overflow-hidden"
       >
         {/* Flowing Kinetic Energy Line */}
         <svg
@@ -190,27 +190,27 @@ export default function ContactPageBody() {
           />
           <defs>
             <linearGradient id="contactFlowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#0a5bbe" stopOpacity="0.1" />
-              <stop offset="50%" stopColor="#0a5bbe" stopOpacity="0.65" />
-              <stop offset="100%" stopColor="#13AA70" stopOpacity="0.7" />
+              <stop offset="0%" stopColor="#2F6BCB" stopOpacity="0.1" />
+              <stop offset="50%" stopColor="#2F6BCB" stopOpacity="0.65" />
+              <stop offset="100%" stopColor="#4EA775" stopOpacity="0.7" />
             </linearGradient>
           </defs>
         </svg>
-        <div className="absolute -top-24 right-1/5 w-[440px] h-[440px] rounded-full bg-[#0a5bbe]/[0.05] blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-0 left-1/6 w-[400px] h-[400px] rounded-full bg-[#13AA70]/[0.06] blur-[120px] pointer-events-none" />
+        <div className="absolute -top-24 right-1/5 w-[440px] h-[440px] rounded-full bg-cobalt/[0.05] blur-[120px] pointer-events-none" />
+        <div className="absolute bottom-0 left-1/6 w-[400px] h-[400px] rounded-full bg-sage/[0.06] blur-[120px] pointer-events-none" />
 
-        <div className="max-w-[1440px] mx-auto relative z-10">
+        <div className="max-w-[1280px] mx-auto relative z-10">
           {/* Header and direct email action */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-slate-200/90">
             <div className="space-y-3 max-w-2xl">
-              <div className="inline-flex items-center gap-2.5 text-xs font-mono font-bold uppercase tracking-[0.22em] text-[#004f2c]">
-                <span className="w-2 h-2 rounded-[9999px] bg-[#13AA70] animate-pulse" />
+              <div className="inline-flex items-center gap-2.5 text-xs font-mono font-bold uppercase tracking-[0.22em] text-sage-deep">
+                <span className="w-2 h-2 rounded-[9999px] bg-sage animate-pulse" />
                 <span>Direct Engineering Desk</span>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0f1b33] tracking-tight leading-[1.1]">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink tracking-tight leading-[1.1]">
                 Bring us the problem.{' '}
-                <span className="bg-gradient-to-r from-[#0a5bbe] to-[#0d8a60] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-cobalt to-sage-deep bg-clip-text text-transparent">
                   Leave with a blueprint.
                 </span>
               </h2>
@@ -224,7 +224,7 @@ export default function ContactPageBody() {
                 </span>
                 <a
                   href="mailto:sales@atherminds.com"
-                  className="text-xl sm:text-2xl font-extrabold text-[#0f1b33] hover:text-[#0a5bbe] transition-colors tracking-tight"
+                  className="text-xl sm:text-2xl font-extrabold text-ink hover:text-cobalt-deep transition-colors tracking-tight"
                 >
                   sales@atherminds.com
                 </a>
@@ -233,7 +233,7 @@ export default function ContactPageBody() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="self-start sm:self-center px-4 py-2 rounded-full bg-[#0f1b33] hover:bg-[#0a5bbe] text-white text-xs font-mono font-bold cursor-pointer transition-colors inline-flex items-center gap-1.5 shrink-0"
+                className="self-start sm:self-center px-4 py-2 rounded-full bg-ink hover:bg-cobalt-deep text-white text-xs font-mono font-bold cursor-pointer transition-colors inline-flex items-center gap-1.5 shrink-0"
               >
                 <Icon name={copiedEmail ? 'check' : 'content_copy'} className="text-sm" />
                 <span>{copiedEmail ? 'Copied ✓' : 'Copy Email'}</span>
@@ -258,12 +258,12 @@ export default function ContactPageBody() {
                 <div className="relative pl-6 border-l border-slate-300 space-y-6">
                   {PROCESS_STEPS.map((step) => (
                     <div key={step.num} className="relative">
-                      <span className="absolute -left-[29px] top-1 w-2.5 h-2.5 rounded-[9999px] bg-[#0a5bbe] ring-4 ring-[#f7faff]" />
+                      <span className="absolute -left-[29px] top-1 w-2.5 h-2.5 rounded-[9999px] bg-cobalt ring-4 ring-paper" />
                       <div className="flex items-baseline gap-2.5">
-                        <span className="text-[11px] font-mono font-extrabold text-[#0a5bbe]">
+                        <span className="text-[11px] font-mono font-extrabold text-cobalt">
                           {step.num}
                         </span>
-                        <h3 className="text-sm font-bold text-[#0f1b33]">{step.title}</h3>
+                        <h3 className="text-sm font-bold text-ink">{step.title}</h3>
                       </div>
                       <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-0.5">
                         {step.desc}
@@ -283,12 +283,12 @@ export default function ContactPageBody() {
                     <span
                       key={item.label}
                       className={`inline-flex items-center gap-1.5 font-bold transition-colors ${
-                        item.ready ? 'text-[#004f2c]' : 'text-slate-400'
+                        item.ready ? 'text-sage-deep' : 'text-slate-400'
                       }`}
                     >
                       <span
                         className={`w-2 h-2 rounded-[9999px] transition-colors ${
-                          item.ready ? 'bg-[#13AA70]' : 'bg-slate-300'
+                          item.ready ? 'bg-sage' : 'bg-slate-300'
                         }`}
                       />
                       <span>{item.label}</span>
@@ -300,15 +300,15 @@ export default function ContactPageBody() {
               {/* Clean Inline Trust Strip */}
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-4 border-t border-slate-200/80 text-xs font-medium text-slate-600">
                 <span className="inline-flex items-center gap-1.5">
-                  <Icon name="verified_user" className="text-base text-[#13AA70]" />
+                  <Icon name="verified_user" className="text-base text-sage-deep" />
                   Mutual NDA Ready
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Icon name="code" className="text-base text-[#0a5bbe]" />
+                  <Icon name="code" className="text-base text-cobalt" />
                   100% IP Ownership
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Icon name="public" className="text-base text-[#004f2c]" />
+                  <Icon name="public" className="text-base text-sage-deep" />
                   Global Delivery
                 </span>
               </div>
@@ -318,18 +318,18 @@ export default function ContactPageBody() {
             <div className="lg:col-span-7">
               {submitted ? (
                 <div className="py-4 space-y-8">
-                  <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#004f2c]">
-                    <Icon name="check_circle" className="text-lg text-[#13AA70]" />
+                  <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.2em] text-sage-deep">
+                    <Icon name="check_circle" className="text-lg text-sage-deep" />
                     <span>Dispatch Logged for Engineering Review</span>
                   </div>
 
                   <div className="space-y-3">
-                    <h3 className="text-3xl sm:text-4xl font-extrabold text-[#0f1b33] tracking-tight leading-tight">
+                    <h3 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight leading-tight">
                       Thank you, {name}.
                     </h3>
                     <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
                       Your project note has been routed to our engineering leads. We will follow up at{' '}
-                      <strong className="text-[#0f1b33]">{email}</strong> with next steps.
+                      <strong className="text-ink">{email}</strong> with next steps.
                     </p>
                   </div>
 
@@ -338,13 +338,13 @@ export default function ContactPageBody() {
                       <span className="block text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-1">
                         Organization
                       </span>
-                      <span className="font-bold text-[#0f1b33]">{company.trim() || 'Not specified'}</span>
+                      <span className="font-bold text-ink">{company.trim() || 'Not specified'}</span>
                     </div>
                     <div>
                       <span className="block text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-1">
                         Confidentiality
                       </span>
-                      <span className="font-bold text-[#004f2c]">
+                      <span className="font-bold text-sage-deep">
                         {ndaRequested ? 'Mutual NDA Requested' : 'Standard Confidential Review'}
                       </span>
                     </div>
@@ -354,13 +354,13 @@ export default function ContactPageBody() {
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="px-7 py-3.5 rounded-full bg-[#0f1b33] hover:bg-[#0a5bbe] text-white text-xs sm:text-sm font-bold cursor-pointer transition-colors"
+                      className="px-7 py-3.5 rounded-full bg-ink hover:bg-cobalt-deep text-white text-xs sm:text-sm font-bold cursor-pointer transition-colors"
                     >
                       Send Another Note
                     </button>
                     <Link
                       href="/methodology"
-                      className="text-xs sm:text-sm font-bold text-[#0a5bbe] hover:text-[#0f1b33] underline decoration-[#0a5bbe]/35 underline-offset-4 transition-colors"
+                      className="text-xs sm:text-sm font-bold text-cobalt hover:text-ink underline decoration-cobalt/35 underline-offset-4 transition-colors"
                     >
                       Explore Our 4-Stage Process →
                     </Link>
@@ -373,8 +373,8 @@ export default function ContactPageBody() {
                     <span className="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-slate-500">
                       Project Dispatch Sheet
                     </span>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#004f2c]">
-                      <Icon name="lock" className="text-sm text-[#13AA70]" />
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-sage-deep">
+                      <Icon name="lock" className="text-sm text-sage-deep" />
                       NDA Confidential
                     </span>
                   </div>
@@ -394,26 +394,26 @@ export default function ContactPageBody() {
                               <span
                                 className={`text-[11px] font-mono font-extrabold transition-colors ${
                                   isFocused
-                                    ? 'text-[#0a5bbe]'
+                                    ? 'text-cobalt'
                                     : isFilled
-                                    ? 'text-[#0d8a60]'
+                                    ? 'text-sage-deep'
                                     : 'text-slate-400'
                                 }`}
                               >
                                 {field.num}
                               </span>
-                              <span className="text-xs sm:text-sm font-bold text-[#0f1b33]">
+                              <span className="text-xs sm:text-sm font-bold text-ink">
                                 {field.label}
-                                {field.required && <span className="text-[#0a5bbe] ml-0.5">*</span>}
+                                {field.required && <span className="text-cobalt ml-0.5">*</span>}
                               </span>
                             </div>
 
                             <div
                               className={`flex-1 flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white border border-b-2 transition-all duration-200 shadow-[0_1px_3px_rgba(15,27,51,0.03)] cursor-text ${
                                 isFocused
-                                  ? 'border-[#0a5bbe] border-b-[#0a5bbe] ring-2 ring-[#0a5bbe]/15'
+                                  ? 'border-cobalt border-b-cobalt ring-2 ring-cobalt/15'
                                   : isFilled
-                                  ? 'border-slate-200 border-b-[#13AA70]'
+                                  ? 'border-slate-200 border-b-sage'
                                   : 'border-slate-200/90 border-b-slate-300 hover:border-slate-300'
                               }`}
                             >
@@ -425,14 +425,14 @@ export default function ContactPageBody() {
                                 onFocus={() => setActiveField(field.id)}
                                 onBlur={() => setActiveField((prev) => (prev === field.id ? null : prev))}
                                 onChange={(e) => field.onChange(e.target.value)}
-                                className="w-full border-0 bg-transparent p-0 text-sm sm:text-base font-semibold text-[#0f1b33] focus:ring-0 outline-none"
+                                className="w-full border-0 bg-transparent p-0 text-sm sm:text-base font-semibold text-ink focus:ring-0 outline-none"
                               />
 
                               <span className="shrink-0 w-5 flex justify-end">
                                 {isFilled ? (
-                                  <Icon name="check" className="text-base text-[#13AA70]" />
+                                  <Icon name="check" className="text-base text-sage-deep" />
                                 ) : isFocused ? (
-                                  <span className="w-2 h-2 rounded-[9999px] bg-[#0a5bbe] animate-pulse" />
+                                  <span className="w-2 h-2 rounded-[9999px] bg-cobalt animate-pulse" />
                                 ) : (
                                   <Icon name="edit" className="text-sm text-slate-300" />
                                 )}
@@ -453,15 +453,15 @@ export default function ContactPageBody() {
                           <span
                             className={`text-[11px] font-mono font-extrabold transition-colors ${
                               activeField === 'brief'
-                                ? 'text-[#0a5bbe]'
+                                ? 'text-cobalt'
                                 : brief.trim()
-                                ? 'text-[#0d8a60]'
+                                ? 'text-sage-deep'
                                 : 'text-slate-400'
                             }`}
                           >
                             05
                           </span>
-                          <span className="text-xs sm:text-sm font-bold text-[#0f1b33]">
+                          <span className="text-xs sm:text-sm font-bold text-ink">
                             Project Details
                           </span>
                         </div>
@@ -469,9 +469,9 @@ export default function ContactPageBody() {
                         <div
                           className={`flex-1 flex items-start gap-3 px-4 py-3 rounded-xl bg-white border border-b-2 transition-all duration-200 shadow-[0_1px_3px_rgba(15,27,51,0.03)] cursor-text ${
                             activeField === 'brief'
-                              ? 'border-[#0a5bbe] border-b-[#0a5bbe] ring-2 ring-[#0a5bbe]/15'
+                              ? 'border-cobalt border-b-cobalt ring-2 ring-cobalt/15'
                               : brief.trim()
-                              ? 'border-slate-200 border-b-[#13AA70]'
+                              ? 'border-slate-200 border-b-sage'
                               : 'border-slate-200/90 border-b-slate-300 hover:border-slate-300'
                           }`}
                         >
@@ -482,14 +482,14 @@ export default function ContactPageBody() {
                             onFocus={() => setActiveField('brief')}
                             onBlur={() => setActiveField((prev) => (prev === 'brief' ? null : prev))}
                             onChange={(e) => setBrief(e.target.value)}
-                            className="w-full border-0 bg-transparent p-0 text-sm sm:text-base font-medium text-[#0f1b33] focus:ring-0 outline-none resize-y leading-relaxed"
+                            className="w-full border-0 bg-transparent p-0 text-sm sm:text-base font-medium text-ink focus:ring-0 outline-none resize-y leading-relaxed"
                           />
 
                           <span className="shrink-0 w-5 flex justify-end pt-0.5">
                             {brief.trim() ? (
-                              <Icon name="check" className="text-base text-[#13AA70]" />
+                              <Icon name="check" className="text-base text-sage-deep" />
                             ) : activeField === 'brief' ? (
-                              <span className="w-2 h-2 rounded-[9999px] bg-[#0a5bbe] animate-pulse" />
+                              <span className="w-2 h-2 rounded-[9999px] bg-cobalt animate-pulse" />
                             ) : (
                               <Icon name="edit" className="text-sm text-slate-300" />
                             )}
@@ -506,7 +506,7 @@ export default function ContactPageBody() {
                         type="checkbox"
                         checked={ndaRequested}
                         onChange={(e) => setNdaRequested(e.target.checked)}
-                        className="w-4 h-4 rounded border-slate-300 text-[#0a5bbe] focus:ring-[#0a5bbe]"
+                        className="w-4 h-4 rounded border-slate-300 text-cobalt focus:ring-cobalt"
                       />
                       <span>Send a mutual NDA before we discuss detailed specifications</span>
                     </label>
@@ -526,7 +526,7 @@ export default function ContactPageBody() {
                   <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                     <button
                       type="submit"
-                      className="px-9 py-4 rounded-full bg-gradient-to-r from-[#0a5bbe] to-[#0d8a60] hover:from-[#0f1b33] hover:to-[#0a5bbe] text-white font-bold text-sm sm:text-base tracking-wide shadow-[0_18px_40px_-12px_rgba(10,91,190,0.45)] cursor-pointer transition-all inline-flex items-center justify-center gap-2.5 self-start"
+                      className="px-9 py-4 rounded-full bg-gradient-to-r from-cobalt to-sage-deep hover:from-ink hover:to-cobalt-deep text-white font-bold text-sm sm:text-base tracking-wide shadow-[0_18px_40px_-12px_rgba(10,91,190,0.45)] cursor-pointer transition-all inline-flex items-center justify-center gap-2.5 self-start"
                     >
                       <span>Send Project Brief</span>
                       <Icon name="arrow_forward" className="text-lg" />
@@ -544,10 +544,10 @@ export default function ContactPageBody() {
       </section>
 
       {/* Engagement models section */}
-      <section className="py-20 md:py-26 px-4 md:px-12 bg-gradient-to-br from-[#14161b] via-[#1b1e26] to-[#121922] text-white relative overflow-hidden">
+      <section className="py-20 md:py-26 px-4 md:px-12 bg-gradient-to-br from-night via-ink to-night text-white relative overflow-hidden">
         {/* Soft Ambient Blurs */}
-        <div className="absolute -top-24 right-1/6 w-[440px] h-[440px] rounded-[9999px] bg-[#5e97fd]/[0.14] blur-[120px] pointer-events-none" />
-        <div className="absolute -bottom-24 left-1/6 w-[440px] h-[440px] rounded-[9999px] bg-[#13AA70]/[0.14] blur-[120px] pointer-events-none" />
+        <div className="absolute -top-24 right-1/6 w-[440px] h-[440px] rounded-[9999px] bg-cobalt-soft/[0.14] blur-[120px] pointer-events-none" />
+        <div className="absolute -bottom-24 left-1/6 w-[440px] h-[440px] rounded-[9999px] bg-sage/[0.14] blur-[120px] pointer-events-none" />
 
         {/* Flowing Curved Background Ribbon */}
         <svg
@@ -563,19 +563,19 @@ export default function ContactPageBody() {
           />
           <defs>
             <linearGradient id="sculptRibbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#5e97fd" stopOpacity="0.18" />
-              <stop offset="50%" stopColor="#5e97fd" stopOpacity="0.65" />
-              <stop offset="100%" stopColor="#9df5ba" stopOpacity="0.7" />
+              <stop offset="0%" stopColor="#4AA3BA" stopOpacity="0.18" />
+              <stop offset="50%" stopColor="#4AA3BA" stopOpacity="0.65" />
+              <stop offset="100%" stopColor="#4EA775" stopOpacity="0.7" />
             </linearGradient>
           </defs>
         </svg>
 
-        <div className="max-w-[1440px] mx-auto relative z-10 space-y-14">
+        <div className="max-w-[1280px] mx-auto relative z-10 space-y-14">
           {/* Open Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <span className="inline-flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-[#9df5ba]">
-                <span className="w-2 h-2 rounded-[9999px] bg-[#9df5ba] animate-pulse" />
+              <span className="inline-flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-sage-soft">
+                <span className="w-2 h-2 rounded-[9999px] bg-sage-soft animate-pulse" />
                 <span>Flexible Engagement Models</span>
               </span>
               <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
@@ -592,7 +592,7 @@ export default function ContactPageBody() {
               </Link>
               <Link
                 href="/methodology"
-                className="px-5 py-2.5 rounded-[9999px] bg-[#9df5ba] hover:bg-white text-xs font-bold text-[#14161b] transition-all"
+                className="px-5 py-2.5 rounded-[9999px] bg-sage-soft hover:bg-white text-xs font-bold text-night transition-all"
               >
                 4-Stage Methodology →
               </Link>
@@ -632,7 +632,7 @@ export default function ContactPageBody() {
                           <span
                             className={`text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight transition-all duration-300 ${
                               isSelected
-                                ? 'bg-gradient-to-r from-[#9df5ba] via-[#7dd3fc] to-[#5e97fd] bg-clip-text text-transparent'
+                                ? 'bg-gradient-to-r from-sage-soft via-cobalt-soft to-cobalt-soft bg-clip-text text-transparent'
                                 : 'text-white/35 group-hover:text-white/80'
                             }`}
                           >
@@ -640,7 +640,7 @@ export default function ContactPageBody() {
                           </span>
 
                           {isSelected && (
-                            <span className="px-3 py-1 rounded-[9999px] bg-white/10 text-[11px] font-mono font-bold text-[#9df5ba]">
+                            <span className="px-3 py-1 rounded-[9999px] bg-white/10 text-[11px] font-mono font-bold text-sage-soft">
                               {model.cadence}
                             </span>
                           )}
@@ -683,7 +683,7 @@ export default function ContactPageBody() {
                             <Icon name={current.icon} className="text-2xl" />
                           </span>
                           <div>
-                            <span className="block text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#9df5ba]">
+                            <span className="block text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-sage-soft">
                               {current.num} · {current.tag}
                             </span>
                             <span className="block text-sm font-extrabold text-white">
@@ -703,7 +703,7 @@ export default function ContactPageBody() {
                             key={item}
                             className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[9999px] bg-white/10 text-xs font-semibold text-slate-100"
                           >
-                            <Icon name="check_circle" className="text-sm text-[#9df5ba]" />
+                            <Icon name="check_circle" className="text-sm text-sage-soft" />
                             <span>{item}</span>
                           </span>
                         ))}

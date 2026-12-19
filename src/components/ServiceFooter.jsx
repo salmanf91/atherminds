@@ -8,7 +8,7 @@ export default function ServiceFooter() {
 
   return (
     <footer id="company" className="glass-nav border-t border-black/10 w-full py-12 px-4 md:px-12 relative z-10 bg-white m-0 mb-0">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12 max-w-[1440px] mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12 max-w-[1280px] mx-auto">
         {/* Brand & Mission */}
         <div className="col-span-1 md:col-span-2 flex flex-col gap-4">
           <Link href="/" className="flex items-center gap-2 self-start">
@@ -21,17 +21,17 @@ export default function ServiceFooter() {
               />
             ) : (
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#004f2c] to-[#13AA70] flex items-center justify-center text-white font-bold text-lg">
+                <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-ink to-sage-deep flex items-center justify-center text-white font-bold text-lg">
                   A
                 </div>
-                <span className="font-bold text-xl tracking-tight text-[#191c1e]">
+                <span className="font-bold text-xl tracking-tight text-ink">
                   Atherminds
                 </span>
               </div>
             )}
           </Link>
 
-          <p className="text-on-surface-variant text-sm md:text-base max-w-sm mt-1 font-medium leading-relaxed">
+          <p className="text-slate-ink text-sm md:text-base max-w-sm mt-1 font-medium leading-relaxed">
             Precision in Infrastructure. We build the silent engines that power modern enterprise intelligence.
           </p>
 
@@ -42,48 +42,48 @@ export default function ServiceFooter() {
 
         {/* Expertise Services Column */}
         <div className="col-span-1 flex flex-col gap-3">
-          <h4 className="text-xs uppercase tracking-wider text-on-surface mb-2 font-bold">
+          <h4 className="text-xs uppercase tracking-wider text-ink mb-2 font-bold">
             Expertise
           </h4>
           <Link
             href="/services/custom-software-development"
-            className="text-sm text-on-surface-variant hover:text-[#004f2c] transition-colors font-medium"
+            className="text-sm text-slate-ink hover:text-sage-deep transition-colors font-medium"
           >
             Custom Software Development
           </Link>
           <Link
             href="/services/web-applications"
-            className="text-sm text-on-surface-variant hover:text-[#004f2c] transition-colors font-medium"
+            className="text-sm text-slate-ink hover:text-sage-deep transition-colors font-medium"
           >
             Web Applications
           </Link>
           <Link
             href="/services/mobile-app-development"
-            className="text-sm text-on-surface-variant hover:text-[#004f2c] transition-colors font-medium"
+            className="text-sm text-slate-ink hover:text-sage-deep transition-colors font-medium"
           >
             Mobile App Development
           </Link>
           <Link
             href="/services/product-engineering"
-            className="text-sm text-on-surface-variant hover:text-[#004f2c] transition-colors font-medium"
+            className="text-sm text-slate-ink hover:text-sage-deep transition-colors font-medium"
           >
             Product Engineering
           </Link>
           <Link
             href="/services/cloud-solutions"
-            className="text-sm text-on-surface-variant hover:text-[#004f2c] transition-colors font-medium"
+            className="text-sm text-slate-ink hover:text-sage-deep transition-colors font-medium"
           >
             Cloud Solutions
           </Link>
           <Link
             href="/services/api-integration-automation"
-            className="text-sm text-on-surface-variant hover:text-[#004f2c] transition-colors font-medium"
+            className="text-sm text-slate-ink hover:text-sage-deep transition-colors font-medium"
           >
             API Integration &amp; Automation
           </Link>
           <Link
             href="/services/erpnext-implementation"
-            className="text-sm text-on-surface-variant hover:text-[#004f2c] transition-colors font-medium"
+            className="text-sm text-slate-ink hover:text-sage-deep transition-colors font-medium"
           >
             ERPNext Implementation
           </Link>
@@ -91,42 +91,42 @@ export default function ServiceFooter() {
 
         {/* Company Column */}
         <div className="col-span-1 flex flex-col gap-3">
-          <h4 className="text-xs uppercase tracking-wider text-on-surface mb-2 font-bold">
+          <h4 className="text-xs uppercase tracking-wider text-ink mb-2 font-bold">
             Company
           </h4>
           <Link
             href="/"
-            className="text-sm text-on-surface-variant hover:text-[#004f2c] transition-colors font-medium"
+            className="text-sm text-slate-ink hover:text-sage-deep transition-colors font-medium"
           >
             Home
           </Link>
           <Link
             href="/methodology"
-            className="text-sm text-on-surface-variant hover:text-[#004f2c] transition-colors font-medium"
+            className="text-sm text-slate-ink hover:text-sage-deep transition-colors font-medium"
           >
             Methodology
           </Link>
           <Link
             href="/case-studies"
-            className="text-sm text-on-surface-variant hover:text-[#004f2c] transition-colors font-medium"
+            className="text-sm text-slate-ink hover:text-sage-deep transition-colors font-medium"
           >
             Case Studies
           </Link>
           <Link
             href="/#architecture"
-            className="text-sm text-on-surface-variant hover:text-[#004f2c] transition-colors font-medium"
+            className="text-sm text-slate-ink hover:text-sage-deep transition-colors font-medium"
           >
             Architecture
           </Link>
           <Link
             href="/company"
-            className="text-sm text-on-surface-variant hover:text-[#004f2c] transition-colors font-medium"
+            className="text-sm text-slate-ink hover:text-sage-deep transition-colors font-medium"
           >
             About Company
           </Link>
           <Link
             href="/contact"
-            className="text-sm text-on-surface-variant hover:text-[#004f2c] transition-colors font-medium"
+            className="text-sm text-slate-ink hover:text-sage-deep transition-colors font-medium"
           >
             Contact Engineering
           </Link>

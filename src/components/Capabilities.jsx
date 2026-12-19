@@ -18,7 +18,7 @@ export default function Capabilities() {
   return (
     <section
       id="solutions"
-      className="py-18 md:py-24 px-4 md:px-12 relative overflow-hidden bg-gradient-to-br from-[#002f69] via-[#0a5bbe] to-[#00210f]"
+      className="py-18 md:py-24 px-4 md:px-12 relative overflow-hidden bg-gradient-to-br from-ink via-ink to-night"
     >
       {/* Background Dot Matrix Pattern */}
       <div
@@ -62,9 +62,9 @@ export default function Capabilities() {
               <stop offset="100%" stopColor="#ffffff" stopOpacity="0.1" />
             </linearGradient>
             <linearGradient id="grad2" x1="0%" x2="100%" y1="0%" y2="0%">
-              <stop offset="0%" stopColor="#9df5ba" stopOpacity="0.1" />
-              <stop offset="50%" stopColor="#9df5ba" stopOpacity="0.8" />
-              <stop offset="100%" stopColor="#9df5ba" stopOpacity="0.1" />
+              <stop offset="0%" stopColor="#4EA775" stopOpacity="0.1" />
+              <stop offset="50%" stopColor="#4EA775" stopOpacity="0.8" />
+              <stop offset="100%" stopColor="#4EA775" stopOpacity="0.1" />
             </linearGradient>
             <linearGradient id="grad3" x1="0%" x2="100%" y1="0%" y2="0%">
               <stop offset="0%" stopColor="#adc6ff" stopOpacity="0.1" />
@@ -75,7 +75,7 @@ export default function Capabilities() {
         </svg>
       </div>
 
-      <div className="max-w-[1440px] mx-auto relative z-10 space-y-12">
+      <div className="max-w-[1280px] mx-auto relative z-10 space-y-12">
         {/* Centered Editorial Header */}
         <div className="max-w-3xl mx-auto text-center space-y-3">
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
@@ -98,13 +98,13 @@ export default function Capabilities() {
           >
             <path
               d="M 40 36 Q 220 96, 390 44 T 740 86 T 1090 46 T 1360 88"
-              stroke="#7dd3fc"
+              stroke="#4AA3BA"
               strokeWidth="1.5"
               strokeDasharray="6 6"
             />
             <path
               d="M 40 232 Q 220 290, 390 242 T 740 286 T 1090 244 T 1360 282"
-              stroke="#d8e2ff"
+              stroke="#4AA3BA"
               strokeWidth="1.5"
               strokeDasharray="6 6"
             />
@@ -130,19 +130,19 @@ export default function Capabilities() {
 
                 {/* Service icon badge */}
                 <div className="relative flex items-center gap-4">
-                  <div className="w-11 h-11 rotate-45 rounded-[7px] bg-gradient-to-br from-white/25 to-white/[0.06] backdrop-blur-md shadow-[0_10px_28px_-6px_rgba(0,0,0,0.4)] group-hover:from-[#7dd3fc] group-hover:to-white group-hover:shadow-[0_0_28px_rgba(125,211,252,0.55)] transition-all duration-300 flex items-center justify-center shrink-0">
-                    <Icon name={srv.icon} className="-rotate-45 text-white group-hover:text-[#002f69] text-xl transition-colors" />
+                  <div className="w-11 h-11 rotate-45 rounded-[7px] bg-gradient-to-br from-white/25 to-white/[0.06] backdrop-blur-md shadow-[0_10px_28px_-6px_rgba(0,0,0,0.4)] group-hover:from-cobalt-soft group-hover:to-white group-hover:shadow-[0_0_28px_rgba(125,211,252,0.55)] transition-all duration-300 flex items-center justify-center shrink-0">
+                    <Icon name={srv.icon} className="-rotate-45 text-white group-hover:text-ink text-xl transition-colors" />
                   </div>
                 </div>
 
                 {/* Title and accent underline */}
                 <div className="relative space-y-1.5 pt-1">
-                  <h3 className="text-lg sm:text-xl font-extrabold text-white group-hover:text-[#7dd3fc] transition-colors leading-snug">
+                  <h3 className="text-lg sm:text-xl font-extrabold text-white group-hover:text-cobalt-soft transition-colors leading-snug">
                     {srv.name}
                   </h3>
                   <svg
                     viewBox="0 0 140 10"
-                    className="w-24 h-2.5 text-[#7dd3fc]/60 group-hover:text-white transition-colors"
+                    className="w-24 h-2.5 text-cobalt-soft/60 group-hover:text-white transition-colors"
                     fill="none"
                   >
                     <path
@@ -158,7 +158,7 @@ export default function Capabilities() {
                   {srv.shortDesc}
                 </p>
 
-                <span className="relative inline-flex items-center gap-1.5 text-xs font-bold text-[#d8e2ff] group-hover:text-white transition-colors pt-0.5">
+                <span className="relative inline-flex items-center gap-1.5 text-xs font-bold text-cobalt-soft group-hover:text-white transition-colors pt-0.5">
                   <span>Explore</span>
                   <Icon name="arrow_forward" className="text-sm group-hover:translate-x-1.5 transition-transform" />
                 </span>
@@ -180,13 +180,13 @@ export default function Capabilities() {
               />
 
               <div className="relative flex items-center gap-4">
-                <div className="w-11 h-11 rotate-45 rounded-[7px] bg-white shadow-[0_0_30px_rgba(255,255,255,0.4)] group-hover:bg-[#7dd3fc] transition-all duration-300 flex items-center justify-center shrink-0">
-                  <Icon name="chat" className="-rotate-45 text-[#002f69] text-xl" />
+                <div className="w-11 h-11 rotate-45 rounded-[7px] bg-white shadow-[0_0_30px_rgba(255,255,255,0.4)] group-hover:bg-cobalt-soft transition-all duration-300 flex items-center justify-center shrink-0">
+                  <Icon name="chat" className="-rotate-45 text-ink text-xl" />
                 </div>
               </div>
 
               <div className="relative space-y-1.5 pt-1">
-                <h3 className="text-lg sm:text-xl font-extrabold text-[#d8e2ff] group-hover:text-white transition-colors leading-snug">
+                <h3 className="text-lg sm:text-xl font-extrabold text-cobalt-soft group-hover:text-white transition-colors leading-snug">
                   Not sure what fits?
                 </h3>
                 <svg
@@ -209,7 +209,7 @@ export default function Capabilities() {
 
               <div className="relative pt-1">
                 <span
-                  className="inline-flex items-center gap-2 px-6 py-2.5 bg-white group-hover:bg-[#d8e2ff] text-[#002f69] text-xs font-extrabold transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 bg-white group-hover:bg-cobalt-mist text-ink text-xs font-extrabold transition-colors"
                   style={{
                     clipPath: 'polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%)',
                   }}

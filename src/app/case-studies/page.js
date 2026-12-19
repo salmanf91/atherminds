@@ -46,7 +46,7 @@ export default function CaseStudiesPage() {
   };
 
   return (
-    <div className="relative w-full overflow-hidden flex flex-col min-h-screen bg-[#f7f9fb]">
+    <div className="relative w-full overflow-hidden flex flex-col min-h-screen bg-paper">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}

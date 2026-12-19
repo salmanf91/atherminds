@@ -12,9 +12,9 @@ export default function SocialProof() {
   ];
 
   return (
-    <section className="py-14 px-4 border-y border-[#dbe6f5] relative overflow-hidden bg-[#eef4fb]">
-      <div className="max-w-[1440px] mx-auto flex flex-col items-center relative z-10">
-        <p className="text-xs uppercase font-bold tracking-[0.2em] text-[#0a5bbe]/70 mb-8 text-center">
+    <section className="py-14 px-4 border-y border-line relative overflow-hidden bg-mist">
+      <div className="max-w-[1280px] mx-auto flex flex-col items-center relative z-10">
+        <p className="text-xs uppercase font-bold tracking-[0.2em] text-cobalt/70 mb-8 text-center">
           Proven Delivery Across Core Business Systems
         </p>
 
@@ -32,7 +32,7 @@ export default function SocialProof() {
             {[...industries, ...industries, ...industries].map((item, i) => (
               <div
                 key={i}
-                className="text-[#0f1b33]/30 text-2xl md:text-3xl font-extrabold tracking-tight hover:text-[#0a5bbe] transition-colors cursor-default select-none font-sans"
+                className="text-ink/30 text-2xl md:text-3xl font-extrabold tracking-tight hover:text-cobalt-deep transition-colors cursor-default select-none font-sans"
               >
                 {item}
               </div>

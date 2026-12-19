@@ -12,34 +12,34 @@ export default function Hero() {
     {
       badgeText: '100% Client-Owned Software',
       badgeColor: '#13AA70',
-      badgeBg: 'bg-[#13AA70]/10',
-      badgeBorder: 'border-[#13AA70]/20',
+      badgeBg: 'bg-sage/10',
+      badgeBorder: 'border-sage/20',
       titlePrimary: 'Custom Software & ERP',
       titleSecondary: 'Built Around Your Team.',
-      titleSecondaryColor: 'text-[#0371D6]',
+      titleSecondaryColor: 'text-cobalt',
       description:
         'Replace disconnected spreadsheets and rigid SaaS tools with fast web portals, mobile apps, ERPNext systems, and automated Tally sync—with zero per-seat fees.',
       primaryButtonText: 'Start Your Project',
       primaryHref: '/contact',
       secondaryButtonText: 'View Case Studies',
       secondaryHref: '/case-studies',
-      buttonColor: 'bg-[#0371D6] hover:bg-[#0a5bbe] text-white',
+      buttonColor: 'bg-cobalt hover:bg-cobalt-deep text-white',
     },
     {
       badgeText: 'Weekly Friday Live Demos',
       badgeColor: '#0a5bbe',
-      badgeBg: 'bg-secondary/10',
+      badgeBg: 'bg-cobalt/10',
       badgeBorder: 'border-secondary/20',
       titlePrimary: 'Clear Scope. Calm',
       titleSecondary: 'Weekly Delivery.',
-      titleSecondaryColor: 'text-[#004f2c]',
+      titleSecondaryColor: 'text-sage-deep',
       description:
         'Approve clickable screen previews before coding begins, test real working updates every Friday, and launch with zero downtime.',
       primaryButtonText: 'See Our Methodology',
       primaryHref: '/methodology',
       secondaryButtonText: 'About Company',
       secondaryHref: '/company',
-      buttonColor: 'bg-[#004f2c] hover:bg-[#006a3c] text-white',
+      buttonColor: 'bg-cobalt hover:bg-sage-deep text-white',
     },
     {
       badgeText: 'SEO, CRM & Cloud Scale',
@@ -48,14 +48,14 @@ export default function Hero() {
       badgeBorder: 'border-tertiary/20',
       titlePrimary: 'Platforms Engineered',
       titleSecondary: 'For Growth & Speed.',
-      titleSecondaryColor: 'text-[#0371D6]',
+      titleSecondaryColor: 'text-cobalt',
       description:
         'From SEO-ready e-commerce storefronts and custom lead dashboards to resilient AWS and Google Cloud infrastructure built for 99.99% reliability.',
       primaryButtonText: 'Explore Solutions',
       primaryHref: '#solutions',
       secondaryButtonText: 'Contact Engineering',
       secondaryHref: '/contact',
-      buttonColor: 'bg-[#0371D6] hover:bg-[#0a5bbe] text-white',
+      buttonColor: 'bg-cobalt hover:bg-cobalt-deep text-white',
     },
   ];
 
@@ -230,7 +230,7 @@ export default function Hero() {
                 </div>
 
                 {/* Main Headline */}
-                <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-on-surface leading-[1.15]">
+                <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-ink leading-[1.15]">
                   {slide.titlePrimary} <br />
                   <span className={`${slide.titleSecondaryColor} drop-shadow-sm`}>
                     {slide.titleSecondary}
@@ -238,7 +238,7 @@ export default function Hero() {
                 </h1>
 
                 {/* Subtitle / Narrative */}
-                <p className="text-base sm:text-lg md:text-xl text-on-surface-variant max-w-2xl font-normal leading-relaxed">
+                <p className="text-base sm:text-lg md:text-xl text-slate-ink max-w-2xl font-normal leading-relaxed">
                   {slide.description}
                 </p>
 
@@ -264,10 +264,10 @@ export default function Hero() {
 
                   <Link
                     href={slide.secondaryHref}
-                    className="glass-card border border-white/70 bg-white/50 text-[#004493] px-6 py-3.5 rounded font-medium text-sm tracking-wide hover:bg-white/80 transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-2 shadow-sm cursor-pointer"
+                    className="glass-card border border-white/70 bg-white/50 text-cobalt-deep px-6 py-3.5 rounded font-medium text-sm tracking-wide hover:bg-white/80 transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-2 shadow-sm cursor-pointer"
                   >
                     <span>{slide.secondaryButtonText}</span>
-                    <Icon name="arrow_outward" className="text-[18px] text-[#0371D6]" />
+                    <Icon name="arrow_outward" className="text-[18px] text-cobalt" />
                   </Link>
                 </div>
               </div>
@@ -286,7 +286,7 @@ export default function Hero() {
                 onClick={() => setCurrentSlide(index)}
                 className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
                   isActive
-                    ? 'bg-[#004f2c] w-8 shadow-sm'
+                    ? 'bg-cobalt w-8 shadow-sm'
                     : 'bg-black/20 w-2.5 hover:bg-black/40'
                 }`}
               />

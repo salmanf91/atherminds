@@ -47,7 +47,7 @@ export default function Navbar({ onContactClick }) {
         scrolled ? 'nav-scrolled bg-white/90 backdrop-blur-xl shadow-sm' : 'bg-white/80 backdrop-blur-md'
       }`}
     >
-      <div className="flex justify-between items-center w-full max-w-[1440px] mx-auto h-20 px-4 md:px-12">
+      <div className="flex justify-between items-center w-full max-w-[1280px] mx-auto h-20 px-4 md:px-12">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-2 group">
           {!imageError ? (
@@ -59,10 +59,10 @@ export default function Navbar({ onContactClick }) {
             />
           ) : (
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#004f2c] to-[#13AA70] flex items-center justify-center text-white font-bold text-lg shadow-sm">
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-ink to-sage-deep flex items-center justify-center text-white font-bold text-lg shadow-sm">
                 A
               </div>
-              <span className="font-bold text-xl tracking-tight text-[#191c1e]">
+              <span className="font-bold text-xl tracking-tight text-ink">
                 Atherminds
               </span>
             </div>
@@ -74,7 +74,7 @@ export default function Navbar({ onContactClick }) {
           <Link
             href="/"
             className={`transition-colors duration-200 font-semibold text-xs tracking-wider uppercase ${
-              pathname === '/' ? 'text-[#0a5bbe]' : 'text-on-surface hover:text-[#0a5bbe]'
+              pathname === '/' ? 'text-cobalt' : 'text-ink hover:text-cobalt-deep'
             }`}
           >
             Home
@@ -92,8 +92,8 @@ export default function Navbar({ onContactClick }) {
               aria-expanded={servicesOpen}
               className={`inline-flex items-center gap-1 transition-colors duration-200 font-semibold text-xs tracking-wider uppercase py-2 bg-transparent border-0 cursor-pointer focus:outline-none ${
                 pathname?.startsWith('/services')
-                  ? 'text-[#004f2c]'
-                  : 'text-on-surface hover:text-[#0a5bbe]'
+                  ? 'text-sage-deep'
+                  : 'text-ink hover:text-cobalt-deep'
               }`}
             >
               <span>Services</span>
@@ -113,8 +113,8 @@ export default function Navbar({ onContactClick }) {
                         onClick={() => setServicesOpen(false)}
                         className={`px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-colors ${
                           active
-                            ? 'bg-[#0371D6]/10 text-[#0371D6]'
-                            : 'text-on-surface hover:bg-slate-100'
+                            ? 'bg-cobalt/10 text-cobalt'
+                            : 'text-ink hover:bg-slate-100'
                         }`}
                       >
                         {srv.label}
@@ -129,7 +129,7 @@ export default function Navbar({ onContactClick }) {
           <Link
             href="/methodology"
             className={`transition-colors duration-200 font-semibold text-xs tracking-wider uppercase ${
-              pathname === '/methodology' ? 'text-[#004f2c]' : 'text-on-surface hover:text-[#0a5bbe]'
+              pathname === '/methodology' ? 'text-sage-deep' : 'text-ink hover:text-cobalt-deep'
             }`}
           >
             Methodology
@@ -138,7 +138,7 @@ export default function Navbar({ onContactClick }) {
           <Link
             href="/case-studies"
             className={`transition-colors duration-200 font-semibold text-xs tracking-wider uppercase ${
-              pathname === '/case-studies' ? 'text-[#004f2c]' : 'text-on-surface hover:text-[#0a5bbe]'
+              pathname === '/case-studies' ? 'text-sage-deep' : 'text-ink hover:text-cobalt-deep'
             }`}
           >
             Case Studies
@@ -148,7 +148,7 @@ export default function Navbar({ onContactClick }) {
             href="/company"
             onClick={() => setMobileMenuOpen(false)}
             className={`transition-colors duration-200 font-semibold text-xs tracking-wider uppercase ${
-              pathname === '/company' ? 'text-[#004f2c]' : 'text-on-surface hover:text-[#0a5bbe]'
+              pathname === '/company' ? 'text-sage-deep' : 'text-ink hover:text-cobalt-deep'
             }`}
           >
             Company
@@ -159,7 +159,7 @@ export default function Navbar({ onContactClick }) {
         <div className="hidden md:flex items-center">
           <Link
             href="/contact"
-            className="bg-[#0371D6] hover:bg-[#0a5bbe] text-white px-5 py-2.5 rounded font-medium text-xs tracking-wide transition-all duration-200 hover:shadow-lg hover:shadow-blue-500/25 active:scale-95 flex items-center gap-2 cursor-pointer"
+            className="bg-cobalt hover:bg-cobalt-deep text-white px-5 py-2.5 rounded font-medium text-xs tracking-wide transition-all duration-200 hover:shadow-lg hover:shadow-blue-500/25 active:scale-95 flex items-center gap-2 cursor-pointer"
           >
             Contact Engineering
           </Link>
@@ -168,7 +168,7 @@ export default function Navbar({ onContactClick }) {
         {/* Mobile Menu Toggle Button */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden text-on-surface p-2 rounded-lg hover:bg-black/5 transition-colors focus:outline-none"
+          className="md:hidden text-ink p-2 rounded-lg hover:bg-black/5 transition-colors focus:outline-none"
           aria-label="Toggle navigation menu"
         >
             <Icon name={mobileMenuOpen ? 'close' : 'menu'} className="text-2xl" />
@@ -181,11 +181,11 @@ export default function Navbar({ onContactClick }) {
           <Link
             href="/"
             onClick={() => setMobileMenuOpen(false)}
-            className="text-on-surface font-semibold text-sm tracking-wider uppercase py-2 border-b border-black/5"
+            className="text-ink font-semibold text-sm tracking-wider uppercase py-2 border-b border-black/5"
           >
             Home
           </Link>
-          <span className="text-[#004f2c] font-bold text-sm tracking-wider uppercase py-2 border-b border-black/5">
+          <span className="text-sage-deep font-bold text-sm tracking-wider uppercase py-2 border-b border-black/5">
             Services
           </span>
           {serviceLinks.map((srv) => (
@@ -193,7 +193,7 @@ export default function Navbar({ onContactClick }) {
               key={srv.slug}
               href={`/services/${srv.slug}`}
               onClick={() => setMobileMenuOpen(false)}
-              className="text-sm font-medium py-1.5 pl-3 border-b border-black/5 text-on-surface-variant"
+              className="text-sm font-medium py-1.5 pl-3 border-b border-black/5 text-slate-ink"
             >
               {srv.label}
             </Link>
@@ -201,7 +201,7 @@ export default function Navbar({ onContactClick }) {
           <Link
             href="/methodology"
             onClick={() => setMobileMenuOpen(false)}
-            className="text-on-surface font-semibold text-sm tracking-wider uppercase py-2 border-b border-black/5"
+            className="text-ink font-semibold text-sm tracking-wider uppercase py-2 border-b border-black/5"
           >
             Methodology
           </Link>
@@ -209,7 +209,7 @@ export default function Navbar({ onContactClick }) {
             href="/case-studies"
             onClick={() => setMobileMenuOpen(false)}
             className={`font-semibold text-sm tracking-wider uppercase py-2 border-b border-black/5 ${
-              pathname === '/case-studies' ? 'text-[#004f2c]' : 'text-on-surface'
+              pathname === '/case-studies' ? 'text-sage-deep' : 'text-ink'
             }`}
           >
             Case Studies
@@ -218,7 +218,7 @@ export default function Navbar({ onContactClick }) {
             href="/company"
             onClick={() => setMobileMenuOpen(false)}
             className={`font-semibold text-sm tracking-wider uppercase py-2 border-b border-black/5 ${
-              pathname === '/company' ? 'text-[#004f2c]' : 'text-on-surface'
+              pathname === '/company' ? 'text-sage-deep' : 'text-ink'
             }`}
           >
             Company
@@ -226,7 +226,7 @@ export default function Navbar({ onContactClick }) {
           <Link
             href="/contact"
             onClick={() => setMobileMenuOpen(false)}
-            className="bg-[#0371D6] text-white w-full py-3 rounded font-semibold text-sm tracking-wide text-center mt-2 shadow-md cursor-pointer block"
+            className="bg-cobalt text-white w-full py-3 rounded font-semibold text-sm tracking-wide text-center mt-2 shadow-md cursor-pointer block"
           >
             Contact Engineering
           </Link>

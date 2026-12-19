@@ -64,26 +64,26 @@ export default function CaseStudies() {
   return (
     <section
       id="case-studies"
-      className="py-16 md:py-20 px-4 md:px-12 relative overflow-hidden bg-[#f7f9fb] text-on-surface"
+      className="py-16 md:py-20 px-4 md:px-12 relative overflow-hidden bg-paper text-ink"
     >
-      <div className="max-w-[1440px] mx-auto relative z-10 space-y-10">
+      <div className="max-w-[1280px] mx-auto relative z-10 space-y-10">
         {/* Compact Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2 max-w-xl">
-            <span className="text-xs uppercase font-bold tracking-[0.2em] text-[#0371D6] block">
+            <span className="text-xs uppercase font-bold tracking-[0.2em] text-cobalt block">
               Case Studies
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-on-surface">
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-ink">
               Selected Client Work
             </h2>
-            <p className="text-sm sm:text-base text-on-surface-variant">
+            <p className="text-sm sm:text-base text-slate-ink">
               Practical builds across ERP, accounting automation, AI tools, CRM, and SEO-ready e-commerce.
             </p>
           </div>
 
           <Link
             href="/case-studies"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0f1b33] hover:bg-[#0a5bbe] text-white text-xs sm:text-sm font-bold transition-colors self-start md:self-auto shrink-0"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ink hover:bg-cobalt-deep text-white text-xs sm:text-sm font-bold transition-colors self-start md:self-auto shrink-0"
           >
             <span>Explore Full Case Studies</span>
             <Icon name="arrow_forward" className="text-base" />
@@ -112,7 +112,7 @@ export default function CaseStudies() {
                 </span>
 
                 <span
-                  className="w-12 h-12 rounded-2xl flex items-center justify-center bg-[#f7f9fb]"
+                  className="w-12 h-12 rounded-2xl flex items-center justify-center bg-paper"
                   style={{ color: current.accent }}
                 >
                   <Icon name={current.icon} className="text-3xl" />
@@ -120,10 +120,10 @@ export default function CaseStudies() {
               </div>
 
               <div className="relative z-10 space-y-2">
-                <h3 className="text-xl sm:text-2xl font-bold text-on-surface tracking-tight">
+                <h3 className="text-xl sm:text-2xl font-bold text-ink tracking-tight">
                   {current.title}
                 </h3>
-                <p className="text-sm text-on-surface-variant leading-relaxed">
+                <p className="text-sm text-slate-ink leading-relaxed">
                   {current.teaser}
                 </p>
               </div>
@@ -140,7 +140,7 @@ export default function CaseStudies() {
 
                 <Link
                   href="/case-studies"
-                  className="text-xs font-semibold text-slate-500 hover:text-on-surface transition-colors"
+                  className="text-xs font-semibold text-slate-500 hover:text-ink transition-colors"
                 >
                   All 5 Projects →
                 </Link>
@@ -173,7 +173,7 @@ export default function CaseStudies() {
                     <div className="min-w-0">
                       <span
                         className={`block text-sm sm:text-base font-bold truncate transition-colors ${
-                          isSelected ? 'text-on-surface' : 'text-on-surface/80'
+                          isSelected ? 'text-ink' : 'text-ink/80'
                         }`}
                       >
                         {item.title}
@@ -187,7 +187,7 @@ export default function CaseStudies() {
                   <Icon
                     name="arrow_forward"
                     className={`text-base shrink-0 transition-transform ${
-                      isSelected ? 'translate-x-0.5 text-[#0a5bbe]' : 'text-slate-300'
+                      isSelected ? 'translate-x-0.5 text-cobalt' : 'text-slate-300'
                     }`}
                   />
                 </button>

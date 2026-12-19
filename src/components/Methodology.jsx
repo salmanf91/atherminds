@@ -38,13 +38,13 @@ export default function Methodology() {
   return (
     <section
       id="methodology"
-      className="py-20 md:py-24 px-4 md:px-12 relative overflow-hidden bg-gradient-to-br from-[#002618] via-[#043b2c] to-[#07304d] text-white"
+      className="py-20 md:py-24 px-4 md:px-12 relative overflow-hidden bg-gradient-to-br from-ink via-ink to-night text-white"
     >
       {/* Subtle Ambient Glows */}
-      <div className="absolute -top-24 left-1/4 w-[440px] h-[440px] bg-[#13AA70]/16 blur-[125px] pointer-events-none" />
-      <div className="absolute -bottom-24 right-1/5 w-[440px] h-[440px] bg-[#3b82f6]/15 blur-[125px] pointer-events-none" />
+      <div className="absolute -top-24 left-1/4 w-[440px] h-[440px] bg-sage/16 blur-[125px] pointer-events-none" />
+      <div className="absolute -bottom-24 right-1/5 w-[440px] h-[440px] bg-cobalt/15 blur-[125px] pointer-events-none" />
 
-      <div className="max-w-[1440px] mx-auto relative z-10 space-y-14">
+      <div className="max-w-[1280px] mx-auto relative z-10 space-y-14">
         {/* Section header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-2.5 max-w-2xl">
@@ -58,7 +58,7 @@ export default function Methodology() {
 
           <Link
             href="/methodology"
-            className="self-start md:self-auto px-6 py-3 bg-white hover:bg-[#d8e2ff] text-[#002618] text-xs sm:text-sm font-extrabold transition-colors inline-flex items-center gap-2 shrink-0 group shadow-lg"
+            className="self-start md:self-auto px-6 py-3 bg-white hover:bg-cobalt-mist text-night text-xs sm:text-sm font-extrabold transition-colors inline-flex items-center gap-2 shrink-0 group shadow-lg"
             style={{
               clipPath: 'polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%)',
             }}
@@ -80,7 +80,7 @@ export default function Methodology() {
           >
             <path
               d="M 40 30 Q 240 95, 420 42 T 780 65 T 1140 36 T 1360 72"
-              stroke="#7dd3fc"
+              stroke="#4AA3BA"
               strokeWidth="2"
               strokeDasharray="6 6"
             />
@@ -95,7 +95,7 @@ export default function Methodology() {
                 {/* Stage icon badge */}
                 <div className="flex items-center gap-4">
                   <div className="w-11 h-11 rotate-45 rounded-[7px] bg-white/15 backdrop-blur-md shadow-[0_10px_28px_-8px_rgba(0,0,0,0.45)] group-hover:bg-white transition-all duration-300 flex items-center justify-center shrink-0">
-                    <Icon name={step.icon} className="-rotate-45 text-[#9df5ba] group-hover:text-[#002618] text-xl transition-colors" />
+                    <Icon name={step.icon} className="-rotate-45 text-sage-soft group-hover:text-night text-xl transition-colors" />
                   </div>
                 </div>
 
@@ -106,7 +106,7 @@ export default function Methodology() {
                   </h3>
                   <svg
                     viewBox="0 0 120 10"
-                    className="w-20 h-2 text-[#9df5ba]/65"
+                    className="w-20 h-2 text-sage-soft/65"
                     fill="none"
                   >
                     <path
