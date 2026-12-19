@@ -17,7 +17,7 @@ export default function Capabilities() {
   return (
     <section
       id="solutions"
-      className="py-18 md:py-24 px-4 md:px-12 relative overflow-hidden bg-gradient-to-br from-[#002f69] via-[#0a5bbe] to-[#00210f]"
+      className="py-16 md:py-24 px-5 sm:px-6 md:px-12 relative overflow-hidden bg-gradient-to-br from-[#002f69] via-[#0a5bbe] to-[#00210f]"
     >
       {/* Background Dot Matrix Pattern */}
       <div

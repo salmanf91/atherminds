@@ -63,7 +63,7 @@ export default function CaseStudies() {
   return (
     <section
       id="case-studies"
-      className="py-16 md:py-20 px-4 md:px-12 relative overflow-hidden bg-[#f7f9fb] text-on-surface"
+      className="py-16 md:py-20 px-5 sm:px-6 md:px-12 relative overflow-hidden bg-[#f7f9fb] text-on-surface"
     >
       <div className="max-w-[1440px] mx-auto relative z-10 space-y-10">
         {/* Compact Header */}

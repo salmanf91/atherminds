@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 export default function GlobalScale() {
   return (
-    <section className="py-22 px-4 md:px-12 relative overflow-hidden bg-gradient-to-br from-[#002618] via-[#043b2c] to-[#07304d] text-white">
+    <section className="py-16 md:py-20 px-5 sm:px-6 md:px-12 relative overflow-hidden bg-gradient-to-br from-[#002618] via-[#043b2c] to-[#07304d] text-white">
       <div className="absolute -top-24 left-1/4 w-[440px] h-[440px] bg-[#13AA70]/18 blur-[120px] pointer-events-none" />
       <div className="absolute -bottom-24 right-1/5 w-[440px] h-[440px] bg-[#3b82f6]/15 blur-[120px] pointer-events-none" />
 

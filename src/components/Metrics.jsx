@@ -11,7 +11,7 @@ export default function Metrics() {
   return (
     <section
       id="specs"
-      className="py-24 px-4 md:px-12 relative bg-gradient-to-b from-[#f4f8fd] to-[#e9f1fb]"
+      className="py-16 md:py-24 px-5 sm:px-6 md:px-12 relative bg-gradient-to-b from-[#f4f8fd] to-[#e9f1fb]"
     >
       <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center relative z-10">
         {/* Left Column: Live Progress Bars */}

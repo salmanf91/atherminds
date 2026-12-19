@@ -12,7 +12,7 @@ export default function SocialProof() {
   ];
 
   return (
-    <section className="py-14 px-4 border-y border-[#dbe6f5] relative overflow-hidden bg-[#eef4fb]">
+    <section className="py-14 px-5 sm:px-6 border-y border-[#dbe6f5] relative overflow-hidden bg-[#eef4fb]">
       <div className="max-w-[1440px] mx-auto flex flex-col items-center relative z-10">
         <p className="text-xs uppercase font-bold tracking-[0.2em] text-[#0a5bbe]/70 mb-8 text-center">
           Proven Delivery Across Core Business Systems

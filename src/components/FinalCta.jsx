@@ -24,7 +24,7 @@ export default function FinalCta() {
   return (
     <section
       id="final-cta"
-      className="py-20 md:py-24 px-4 md:px-12 relative overflow-hidden bg-gradient-to-br from-[#011c40] via-[#06396b] to-[#04473b] text-white"
+      className="py-16 md:py-24 px-5 sm:px-6 md:px-12 relative overflow-hidden bg-gradient-to-br from-[#011c40] via-[#06396b] to-[#04473b] text-white"
     >
       {/* Subtle Ambient Light Glows */}
       <div className="absolute -top-24 left-1/4 w-[480px] h-[480px] bg-[#3b82f6]/18 blur-[130px] pointer-events-none" />

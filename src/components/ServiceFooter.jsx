@@ -7,7 +7,7 @@ export default function ServiceFooter() {
   const [imgError, setImgError] = useState(false);
 
   return (
-    <footer id="company" className="glass-nav border-t border-black/10 w-full py-12 px-4 md:px-12 relative z-10 bg-white m-0 mb-0">
+    <footer id="company" className="glass-nav border-t border-black/10 w-full py-12 px-5 sm:px-6 md:px-12 relative z-10 bg-white m-0 mb-0">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12 max-w-[1440px] mx-auto">
         {/* Brand & Mission */}
         <div className="col-span-1 md:col-span-2 flex flex-col gap-4">
