@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { servicesList } from '@/data/servicesData';
 import { COMPANY, getWhatsAppHref } from '@/data/company';
 import { SparkDivider, SparkMark } from '@/components/SparkMotif';
+import MobileActionBar from '@/components/MobileActionBar';
 
 /**
  * Shared dark footer used across Home and all inner pages.
@@ -12,7 +13,7 @@ export default function Footer() {
   const isExternalWhatsapp = Boolean(COMPANY.whatsappNumber);
 
   return (
-    <footer className="w-full bg-night bg-grain text-white border-t border-line-dark">
+    <footer className="w-full bg-night bg-grain text-white border-t border-line-dark pb-20 lg:pb-0">
       <div className="container-page px-5 sm:px-6 md:px-12 py-14 space-y-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           {/* Brand wordmark and summary */}
@@ -129,6 +130,7 @@ export default function Footer() {
           </p>
         </div>
       </div>
+      <MobileActionBar />
     </footer>
   );
 }

@@ -251,6 +251,10 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
   @keyframes sketch-draw {
     0% {
       stroke-dashoffset: 400;
