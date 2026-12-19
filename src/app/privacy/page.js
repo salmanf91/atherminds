@@ -28,6 +28,7 @@ export default function PrivacyPolicyPage() {
           metricLabel="POLICY STATUS"
           metricValue="DRAFT FOR REVIEW"
           ctaLabel="Contact Us"
+          ctaHref="/contact"
           parentLabel=""
           parentHref=""
           theme="ocean"

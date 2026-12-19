@@ -87,6 +87,7 @@ export default function ServiceBanner({
   metricLabel = 'SYSTEM SLA',
   metricValue = '99.99% LIVE',
   ctaLabel = 'Start Building',
+  ctaHref = '#final-cta',
   parentLabel = 'Services',
   parentHref = '',
   theme = 'ocean',
@@ -179,13 +180,23 @@ export default function ServiceBanner({
             </div>
           </div>
 
-          <a
-            href="#final-cta"
-            className={`group px-5 py-3 rounded-full font-bold text-xs sm:text-sm tracking-wide transition-all duration-300 inline-flex items-center gap-2 shrink-0 ${t.ctaClass}`}
-          >
-            <span>{ctaLabel}</span>
-            <Icon name="arrow_forward" className="text-base group-hover:translate-x-0.5 transition-transform" />
-          </a>
+          {ctaHref.startsWith('#') ? (
+            <a
+              href={ctaHref}
+              className={`group px-5 py-3 rounded-full font-bold text-xs sm:text-sm tracking-wide transition-all duration-300 inline-flex items-center gap-2 shrink-0 ${t.ctaClass}`}
+            >
+              <span>{ctaLabel}</span>
+              <Icon name="arrow_forward" className="text-base group-hover:translate-x-0.5 transition-transform" />
+            </a>
+          ) : (
+            <Link
+              href={ctaHref}
+              className={`group px-5 py-3 rounded-full font-bold text-xs sm:text-sm tracking-wide transition-all duration-300 inline-flex items-center gap-2 shrink-0 ${t.ctaClass}`}
+            >
+              <span>{ctaLabel}</span>
+              <Icon name="arrow_forward" className="text-base group-hover:translate-x-0.5 transition-transform" />
+            </Link>
+          )}
         </div>
       </div>
     </section>

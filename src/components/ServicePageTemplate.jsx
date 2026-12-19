@@ -37,7 +37,8 @@ export default function ServicePageTemplate({
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://atherminds.com' },
-      { '@type': 'ListItem', position: 2, name: service.name, item: canonicalUrl },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://atherminds.com/services' },
+      { '@type': 'ListItem', position: 3, name: service.name, item: canonicalUrl },
     ],
   };
 
@@ -82,6 +83,7 @@ export default function ServicePageTemplate({
           metricLabel="RELIABILITY"
           metricValue="99.99% ONLINE"
           ctaLabel="Get Estimate"
+          parentHref="/services"
           theme="ocean"
         />
 

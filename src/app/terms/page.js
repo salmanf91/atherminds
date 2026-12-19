@@ -28,6 +28,7 @@ export default function TermsPage() {
           metricLabel="TERMS STATUS"
           metricValue="DRAFT FOR REVIEW"
           ctaLabel="Contact Us"
+          ctaHref="/contact"
           parentLabel=""
           parentHref=""
           theme="ocean"

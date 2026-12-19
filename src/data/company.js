@@ -15,7 +15,7 @@ export const COMPANY = {
   // TODO(owner): Add verified business phone number (e.g., '+91 824 XXXX XXX').
   phone: '8748077464',
   // TODO(owner): Add tel:+91... link once verified phone is set.
-  phoneHref: '',
+  phoneHref: 'tel:+918748077464',
   email: 'sales@atherminds.com',
   // TODO(owner): Add verified WhatsApp number without '+' (e.g., '9198XXXXXXXX') to activate direct wa.me links.
   whatsappNumber: '8748077464',

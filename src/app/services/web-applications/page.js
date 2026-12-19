@@ -99,6 +99,7 @@ export default function WebApplicationsPage() {
           metricLabel="PAGE SPEED"
           metricValue="99 / 100 FAST"
           ctaLabel="Get Estimate"
+          parentHref="/services"
           theme="ocean"
         />
 

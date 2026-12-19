@@ -47,6 +47,12 @@ export default function sitemap() {
       changeFrequency: 'monthly',
       priority: 0.4,
     },
+    {
+      url: `${baseUrl}/services`,
+      lastModified: currentDate,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
     ...servicesList.map((srv) => ({
       url: `${baseUrl}/services/${srv.slug}`,
       lastModified: currentDate,
