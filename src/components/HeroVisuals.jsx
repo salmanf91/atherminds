@@ -24,21 +24,40 @@ function FrameChrome({ label, status = 'Ready' }) {
   );
 }
 
+const OVERVIEW_NODE_POSITIONS = [
+  { x: 108, y: 62, fallbackLabel: 'Custom Software' },
+  { x: 352, y: 62, fallbackLabel: 'Web Apps' },
+  { x: 74, y: 152, fallbackLabel: 'Mobile Apps' },
+  { x: 386, y: 152, fallbackLabel: 'Product Eng.' },
+  { x: 108, y: 242, fallbackLabel: 'Cloud Setup' },
+  { x: 352, y: 242, fallbackLabel: 'API & Tally' },
+  { x: 230, y: 256, fallbackLabel: 'ERPNext' },
+];
+
+const SHORT_NODE_LABELS = {
+  'custom-software-development': 'Custom Software',
+  'web-applications': 'Web Apps',
+  'mobile-app-development': 'Mobile Apps',
+  'product-engineering': 'Product Eng.',
+  'cloud-solutions': 'Cloud Setup',
+  'api-integration-automation': 'API & Tally',
+  'erpnext-implementation': 'ERPNext',
+};
+
 function OverviewVisual() {
-  const nodes = [
-    { x: 110, y: 66, label: servicesList[0]?.name.split(' ')[0] || 'Custom' },
-    { x: 350, y: 66, label: 'Web Apps' },
-    { x: 76, y: 155, label: 'Mobile' },
-    { x: 384, y: 155, label: 'Product' },
-    { x: 110, y: 244, label: 'Cloud' },
-    { x: 350, y: 244, label: 'API Sync' },
-    { x: 230, y: 266, label: 'ERPNext' },
-  ];
+  const nodes = OVERVIEW_NODE_POSITIONS.map((pos, idx) => {
+    const srv = servicesList[idx];
+    return {
+      x: pos.x,
+      y: pos.y,
+      label: (srv && SHORT_NODE_LABELS[srv.slug]) || srv?.name || pos.fallbackLabel,
+    };
+  });
 
   return (
     <div className="rounded-[16px] border border-white/10 bg-night/80 p-4 sm:p-5">
       <svg
-        viewBox="0 0 460 300"
+        viewBox="0 0 460 308"
         className="w-full h-auto spark-flow-reveal"
         fill="none"
         role="img"
