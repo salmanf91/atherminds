@@ -3,21 +3,21 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 
 /**
- * Shared accessible carousel controller obeying all autoplay safeguards:
- * - Pauses on hover, focus-within, active touch, hidden tab, or off-screen.
- * - Permanently stops autoplay for the visit after first manual click/swipe/key.
- * - Never autoplays under prefers-reduced-motion: reduce.
- * - Waits until browser idle AND element is visible via IntersectionObserver.
+ * Shared accessible carousel controller:
+ * - Starts autoplaying automatically once visible via IntersectionObserver.
+ * - Pauses while hovering/focusing the controls bar, while touching, when the tab
+ *   is hidden, or when scrolled out of view.
+ * - Does not autoplay under prefers-reduced-motion: reduce.
+ * - Stops autoplay for the visit after manual dot click, swipe, or arrow key.
  */
 export function useCarouselController(total, intervalMs) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [hasInteracted, setHasInteracted] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
-  const [isFocused, setIsFocused] = useState(false);
+  const [isControlsHovered, setIsControlsHovered] = useState(false);
+  const [isControlsFocused, setIsControlsFocused] = useState(false);
   const [isTouching, setIsTouching] = useState(false);
   const [isTabHidden, setIsTabHidden] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
-  const [isIdle, setIsIdle] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   const containerRef = useRef(null);
@@ -33,14 +33,6 @@ export function useCarouselController(total, intervalMs) {
     handleVisibility();
     document.addEventListener('visibilitychange', handleVisibility);
 
-    let idleId;
-    let timeoutId;
-    if (typeof window.requestIdleCallback === 'function') {
-      idleId = window.requestIdleCallback(() => setIsIdle(true), { timeout: 1500 });
-    } else {
-      timeoutId = window.setTimeout(() => setIsIdle(true), 600);
-    }
-
     const node = containerRef.current;
     let observer;
     if (node && typeof IntersectionObserver === 'function') {
@@ -49,22 +41,14 @@ export function useCarouselController(total, intervalMs) {
           const entry = entries[0];
           setIsVisible(Boolean(entry?.isIntersecting));
         },
-        { threshold: 0.2 }
+        { threshold: 0.1 }
       );
       observer.observe(node);
-    } else {
-      setIsVisible(true);
     }
 
     return () => {
       mq.removeEventListener('change', syncMotion);
       document.removeEventListener('visibilitychange', handleVisibility);
-      if (idleId !== undefined && typeof window.cancelIdleCallback === 'function') {
-        window.cancelIdleCallback(idleId);
-      }
-      if (timeoutId !== undefined) {
-        window.clearTimeout(timeoutId);
-      }
       observer?.disconnect();
     };
   }, []);
@@ -73,10 +57,9 @@ export function useCarouselController(total, intervalMs) {
     total > 1 &&
     !hasInteracted &&
     !reducedMotion &&
-    isIdle &&
     isVisible &&
-    !isHovered &&
-    !isFocused &&
+    !isControlsHovered &&
+    !isControlsFocused &&
     !isTouching &&
     !isTabHidden;
 
@@ -141,17 +124,20 @@ export function useCarouselController(total, intervalMs) {
   const containerProps = {
     ref: containerRef,
     onKeyDown: handleKeyDown,
-    onMouseEnter: () => setIsHovered(true),
-    onMouseLeave: () => setIsHovered(false),
-    onFocusCapture: () => setIsFocused(true),
-    onBlurCapture: (e) => {
-      if (!e.currentTarget.contains(e.relatedTarget)) {
-        setIsFocused(false);
-      }
-    },
     onTouchStart: handleTouchStart,
     onTouchEnd: handleTouchEnd,
     onTouchCancel: handleTouchCancel,
+  };
+
+  const controlsHoverProps = {
+    onMouseEnter: () => setIsControlsHovered(true),
+    onMouseLeave: () => setIsControlsHovered(false),
+    onFocusCapture: () => setIsControlsFocused(true),
+    onBlurCapture: (e) => {
+      if (!e.currentTarget.contains(e.relatedTarget)) {
+        setIsControlsFocused(false);
+      }
+    },
   };
 
   return {
@@ -160,6 +146,7 @@ export function useCarouselController(total, intervalMs) {
     isAutoplaying: canAutoplay,
     goToSlide,
     containerProps,
+    controlsHoverProps,
   };
 }
 
@@ -167,9 +154,9 @@ export function useCarouselController(total, intervalMs) {
  * CONTROL_STYLE = "dots": small 8px dots (active pill in cobalt/sage)
  * with at least 24x24px interactive hit area per button.
  */
-export function CarouselDots({ count, activeIndex, onSelect, className = '' }) {
+export function CarouselDots({ count, activeIndex, onSelect, hoverProps = {}, className = '' }) {
   return (
-    <div className={`flex items-center gap-1 ${className}`}>
+    <div {...hoverProps} className={`inline-flex items-center gap-1 ${className}`}>
       {Array.from({ length: count }).map((_, idx) => {
         const isActive = idx === activeIndex;
         return (

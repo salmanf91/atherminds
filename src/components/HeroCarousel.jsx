@@ -4,14 +4,12 @@ import { ButtonLink } from '@/components/ui/Button';
 import HeroVisual from '@/components/HeroVisuals';
 import { CarouselDots, useCarouselController } from '@/components/CarouselControls';
 
-const HERO_AUTOPLAY_MS = 7000;
+const HERO_AUTOPLAY_MS = 3500;
 
 export default function HeroCarousel({ slides }) {
   const total = slides.length;
-  const { activeIndex, isAutoplaying, goToSlide, containerProps } = useCarouselController(
-    total,
-    HERO_AUTOPLAY_MS
-  );
+  const { activeIndex, isAutoplaying, goToSlide, containerProps, controlsHoverProps } =
+    useCarouselController(total, HERO_AUTOPLAY_MS);
 
   return (
     <section
@@ -107,6 +105,7 @@ export default function HeroCarousel({ slides }) {
           count={total}
           activeIndex={activeIndex}
           onSelect={goToSlide}
+          hoverProps={controlsHoverProps}
           className="mt-8 -ml-2"
         />
       </div>

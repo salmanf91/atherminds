@@ -5,14 +5,12 @@ import { SparkMark } from '@/components/SparkMotif';
 import Icon from '@/components/Icon';
 import { CarouselDots, useCarouselController } from '@/components/CarouselControls';
 
-const AUTOPLAY_MS = 6000;
+const AUTOPLAY_MS = 3500;
 
 export default function WhyCustomSoftwareCarousel({ items }) {
   const total = items.length;
-  const { activeIndex, isAutoplaying, goToSlide, containerProps } = useCarouselController(
-    total,
-    AUTOPLAY_MS
-  );
+  const { activeIndex, isAutoplaying, goToSlide, containerProps, controlsHoverProps } =
+    useCarouselController(total, AUTOPLAY_MS);
 
   if (total === 0) return null;
 
@@ -87,6 +85,7 @@ export default function WhyCustomSoftwareCarousel({ items }) {
         count={total}
         activeIndex={activeIndex}
         onSelect={goToSlide}
+        hoverProps={controlsHoverProps}
         className="mt-4 -ml-2"
       />
     </div>

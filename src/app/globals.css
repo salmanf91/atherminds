@@ -221,15 +221,15 @@ body {
 }
 
 .hero-viewport {
-  height: clamp(520px, calc(100svh - var(--header-height)), 700px);
+  height: clamp(560px, 100svh, 900px);
   padding-top: var(--header-height);
 }
 
 @media (max-width: 639px) {
   .hero-viewport {
     height: auto;
-    min-height: min(520px, calc(100svh - var(--header-height)));
-    max-height: calc(100svh - var(--header-height));
+    min-height: min(560px, 100svh);
+    max-height: 100svh;
   }
 }
 
