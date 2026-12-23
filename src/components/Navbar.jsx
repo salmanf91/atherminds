@@ -68,7 +68,7 @@ export default function Navbar({ overDarkHero = true }) {
       id="main-nav"
       className={`fixed top-0 inset-x-0 z-50 h-20 w-full transition-[background-color,box-shadow,border-color] duration-200 ${headerClass}`}
     >
-      <div className="flex justify-between items-center w-full max-w-[1280px] mx-auto h-20 px-5 sm:px-6 md:px-12 gap-4">
+      <div className="relative flex justify-between items-center w-full max-w-[1280px] mx-auto h-20 px-5 sm:px-6 md:px-12 gap-4">
         {/* Brand logo — transparent PNG directly on surface, zero box/pill */}
         <Link
           href="/"
@@ -84,12 +84,12 @@ export default function Navbar({ overDarkHero = true }) {
         </Link>
 
         {/* Desktop navigation */}
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7 h-full">
           {renderNavLink('/', 'Home', pathname === '/')}
 
           {/* Services mega-menu */}
           <div
-            className="relative"
+            className="h-full flex items-center"
             onMouseEnter={() => setServicesOpen(true)}
             onMouseLeave={() => setServicesOpen(false)}
           >
@@ -109,7 +109,7 @@ export default function Navbar({ overDarkHero = true }) {
             </button>
 
             {servicesOpen && (
-              <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[960px] max-w-[calc(100vw-2rem)] z-50">
+              <div className="absolute top-full right-5 sm:right-6 md:right-12 pt-2 w-[960px] max-w-[calc(100%-2.5rem)] md:max-w-[calc(100%-6rem)] z-50">
                 <div className="bg-white text-ink rounded-2xl border border-line shadow-[var(--shadow-elevated)] p-4 max-h-[78vh] overflow-y-auto">
                   <div className="flex items-center justify-between px-2 pb-2.5 mb-2.5 border-b border-line">
                     <span className="type-mono-label text-sage-deep">Services</span>
