@@ -109,13 +109,13 @@ export default function Navbar({ overDarkHero = true }) {
             </button>
 
             {servicesOpen && (
-              <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[700px] z-50">
-                <div className="bg-white text-ink rounded-2xl border border-line shadow-[var(--shadow-elevated)] p-3.5 max-h-[76vh] overflow-y-auto">
+              <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[960px] max-w-[calc(100vw-2rem)] z-50">
+                <div className="bg-white text-ink rounded-2xl border border-line shadow-[var(--shadow-elevated)] p-4 max-h-[78vh] overflow-y-auto">
                   <div className="flex items-center justify-between px-2 pb-2.5 mb-2.5 border-b border-line">
                     <span className="type-mono-label text-sage-deep">Services</span>
                     <span className="text-xs text-slate-ink">Engineering, design &amp; growth</span>
                   </div>
-                  <div className="grid grid-cols-2 gap-1.5">
+                  <div className="grid grid-cols-3 gap-2">
                     {servicesList.map((srv) => {
                       const href = `/services/${srv.slug}`;
                       const active = pathname === href;

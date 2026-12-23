@@ -129,7 +129,7 @@ export default function CustomSoftwareBody() {
                 </h2>
               </div>
 
-              <div className="flex items-center gap-5 shrink-0">
+              <div className="inline-flex flex-wrap p-1 rounded-full bg-slate-100 border border-slate-200/80 self-start shrink-0">
                 {Object.keys(PROVIDED_PILLARS).map((tab) => {
                   const isActive = activeTab === tab;
                   return (
@@ -137,10 +137,10 @@ export default function CustomSoftwareBody() {
                       key={tab}
                       type="button"
                       onClick={() => setActiveTab(tab)}
-                      className={`pb-1.5 text-xs sm:text-sm font-bold transition-all cursor-pointer border-b-2 ${
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                         isActive
-                          ? 'text-cobalt border-cobalt'
-                          : 'text-slate-500 border-transparent hover:text-ink'
+                          ? 'bg-cobalt text-white shadow-xs'
+                          : 'text-slate-600 hover:text-ink'
                       }`}
                     >
                       {tab}

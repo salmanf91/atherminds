@@ -174,7 +174,7 @@ export default function ErpNextBody() {
         <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* Module selector */}
           <div className="lg:col-span-7 flex flex-col justify-between gap-7 py-2">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200/90 pb-5">
+            <div className="space-y-4 border-b border-slate-200/90 pb-5">
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-cobalt">
                   Inside ERPNext
@@ -185,7 +185,7 @@ export default function ErpNextBody() {
                 <p className="text-xs sm:text-sm text-slate-600 mt-1">{current.subtitle}</p>
               </div>
 
-              <div className="flex items-center gap-4 shrink-0">
+              <div className="inline-flex flex-wrap p-1 rounded-full bg-slate-100 border border-slate-200/80 self-start shrink-0">
                 {Object.keys(ERPNEXT_MODULES).map((tab) => {
                   const isActive = activeTab === tab;
                   return (
@@ -193,10 +193,10 @@ export default function ErpNextBody() {
                       key={tab}
                       type="button"
                       onClick={() => setActiveTab(tab)}
-                      className={`pb-1.5 text-xs sm:text-sm font-bold transition-all cursor-pointer border-b-2 whitespace-nowrap ${
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                         isActive
-                          ? 'text-cobalt border-cobalt'
-                          : 'text-slate-500 border-transparent hover:text-ink'
+                          ? 'bg-cobalt text-white shadow-xs'
+                          : 'text-slate-600 hover:text-ink'
                       }`}
                     >
                       {tab}
