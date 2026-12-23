@@ -233,10 +233,6 @@ body {
   }
 }
 
-.hero-visual-reveal {
-  animation: spark-line-draw 520ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
-}
-
 @keyframes marquee-scroll {
   from {
     transform: translateX(0);
@@ -326,7 +322,6 @@ body {
   .animate-radar,
   .animate-marquee,
   .spark-flow-reveal,
-  .hero-visual-reveal,
   .explainer-bounce,
   .explainer-rush,
   .sketch-stroke {

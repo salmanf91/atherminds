@@ -91,9 +91,11 @@ export default function HeroCarousel({ slides }) {
                   </div>
                 </div>
 
-                {/* Minimal abstract SVG visual (hidden below 480px so buttons stay above the fold) */}
+                {/* Previous rich illustrative visual (hidden below 480px so buttons stay above the fold) */}
                 <div className="hidden min-[480px]:flex items-center justify-center lg:justify-end">
-                  <HeroVisual visualType={slide.visualType} />
+                  <div className="w-full max-w-[460px]">
+                    <HeroVisual visualType={slide.visualType} />
+                  </div>
                 </div>
               </div>
             );

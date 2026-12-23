@@ -1,176 +1,233 @@
+import Icon from '@/components/Icon';
+import { servicesList } from '@/data/servicesData';
+
 /**
- * Minimal abstract inline SVGs for the 4 concept hero slides.
- * At most 3 shapes plus the brand sparkle, zero text labels, under 3KB each.
+ * Stylised HTML/CSS/SVG product visuals for the 4 concept hero slides.
+ * Generic labels only — zero fake figures or customer names.
+ * TODO(owner): Replace illustrative mockups with real product screenshots.
  */
 
-const SPARK_PATH =
-  'M0 -14 L3.8 -3.8 L14 0 L3.8 3.8 L0 14 L-3.8 3.8 L-14 0 L-3.8 -3.8 Z';
-
-function GradientDefs({ id }) {
+function FrameChrome({ label, status = 'Ready' }) {
   return (
-    <defs>
-      <linearGradient id={id} x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#7DB0FF" />
-        <stop offset="52%" stopColor="#4AA3BA" />
-        <stop offset="100%" stopColor="#8CE0AE" />
-      </linearGradient>
-    </defs>
+    <div className="px-4 py-2.5 border-b border-white/10 bg-ink/80 flex items-center justify-between gap-3">
+      <div className="flex items-center gap-1.5" aria-hidden="true">
+        <span className="w-2 h-2 rounded-full bg-white/20" />
+        <span className="w-2 h-2 rounded-full bg-white/20" />
+        <span className="w-2 h-2 rounded-full bg-sage-soft/75" />
+      </div>
+      <span className="font-mono text-[10px] text-ink-muted truncate">{label}</span>
+      <span className="font-mono text-[10px] font-semibold text-sage-soft uppercase tracking-wider shrink-0">
+        {status}
+      </span>
+    </div>
   );
 }
 
-function ModularBlocksVisual() {
+const OVERVIEW_NODE_POSITIONS = [
+  { x: 108, y: 62, fallbackLabel: 'Custom Software' },
+  { x: 352, y: 62, fallbackLabel: 'Web Apps' },
+  { x: 74, y: 152, fallbackLabel: 'Mobile Apps' },
+  { x: 386, y: 152, fallbackLabel: 'Product Eng.' },
+  { x: 108, y: 242, fallbackLabel: 'Cloud Setup' },
+  { x: 352, y: 242, fallbackLabel: 'API & Tally' },
+  { x: 230, y: 256, fallbackLabel: 'ERPNext' },
+];
+
+const SHORT_NODE_LABELS = {
+  'custom-software-development': 'Custom Software',
+  'web-applications': 'Web Apps',
+  'mobile-app-development': 'Mobile Apps',
+  'product-engineering': 'Product Eng.',
+  'cloud-solutions': 'Cloud Setup',
+  'api-integration-automation': 'API & Tally',
+  'erpnext-implementation': 'ERPNext',
+};
+
+function OverviewVisual() {
+  const nodes = OVERVIEW_NODE_POSITIONS.map((pos, idx) => {
+    const srv = servicesList[idx];
+    return {
+      x: pos.x,
+      y: pos.y,
+      label: (srv && SHORT_NODE_LABELS[srv.slug]) || srv?.name || pos.fallbackLabel,
+    };
+  });
+
   return (
-    <svg
-      viewBox="0 0 360 280"
-      className="w-full max-w-[380px] max-h-[46vh] h-auto hero-visual-reveal"
-      fill="none"
-      aria-hidden="true"
-    >
-      <GradientDefs id="heroGradBlocks" />
-      <rect
-        x="76"
-        y="44"
-        width="100"
-        height="192"
-        rx="18"
-        stroke="url(#heroGradBlocks)"
-        strokeWidth="2"
-        fill="rgba(47, 107, 203, 0.08)"
-      />
-      <rect
-        x="188"
-        y="44"
-        width="96"
-        height="90"
-        rx="18"
-        stroke="url(#heroGradBlocks)"
-        strokeWidth="2"
-        fill="rgba(74, 163, 186, 0.08)"
-      />
-      <rect
-        x="188"
-        y="146"
-        width="96"
-        height="90"
-        rx="18"
-        stroke="url(#heroGradBlocks)"
-        strokeWidth="2"
-        fill="rgba(78, 167, 117, 0.09)"
-      />
-      <path d={SPARK_PATH} transform="translate(182 140) scale(1.2)" fill="url(#heroGradBlocks)" />
-    </svg>
+    <div className="w-full rounded-[16px] border border-white/10 bg-night/80 p-4 sm:p-5 shadow-[var(--shadow-elevated)]">
+      <svg
+        viewBox="0 0 460 308"
+        className="w-full max-h-[46vh] h-auto spark-flow-reveal"
+        fill="none"
+        role="img"
+        aria-label="Diagram connecting all software services around one core system"
+      >
+        <defs>
+          <linearGradient id="heroOverviewGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#2F6BCB" />
+            <stop offset="52%" stopColor="#4AA3BA" />
+            <stop offset="100%" stopColor="#4EA775" />
+          </linearGradient>
+        </defs>
+
+        {nodes.map((node) => (
+          <line
+            key={`line-${node.label}`}
+            x1="230"
+            y1="150"
+            x2={node.x}
+            y2={node.y}
+            stroke="url(#heroOverviewGrad)"
+            strokeWidth="1.5"
+            strokeDasharray="4 6"
+            opacity="0.7"
+          />
+        ))}
+
+        {/* Center hub */}
+        <circle cx="230" cy="150" r="34" fill="#0E1A33" stroke="url(#heroOverviewGrad)" strokeWidth="2" />
+        <path
+          d="M230 130 L235.5 144.5 L250 150 L235.5 155.5 L230 170 L224.5 155.5 L210 150 L224.5 144.5 Z"
+          fill="url(#heroOverviewGrad)"
+        />
+
+        {/* Service sparkle nodes */}
+        {nodes.map((node) => (
+          <g key={node.label}>
+            <circle cx={node.x} cy={node.y} r="18" fill="#0A1326" stroke="rgba(247,249,251,0.18)" strokeWidth="1" />
+            <path
+              d={`M${node.x} ${node.y - 8} L${node.x + 2.2} ${node.y - 2.2} L${node.x + 8} ${node.y} L${node.x + 2.2} ${node.y + 2.2} L${node.x} ${node.y + 8} L${node.x - 2.2} ${node.y + 2.2} L${node.x - 8} ${node.y} L${node.x - 2.2} ${node.y - 2.2} Z`}
+              fill="url(#heroOverviewGrad)"
+            />
+            <text
+              x={node.x}
+              y={node.y + 30}
+              textAnchor="middle"
+              fill="#CBD5E1"
+              fontSize="11"
+              fontFamily="var(--font-mono), monospace"
+              fontWeight="600"
+            >
+              {node.label}
+            </text>
+          </g>
+        ))}
+      </svg>
+    </div>
   );
 }
 
-function ConnectedNodesVisual() {
+function CustomSoftwareVisual() {
+  const modules = ['Orders', 'Approvals', 'Billing', 'Reports'];
   return (
-    <svg
-      viewBox="0 0 360 280"
-      className="w-full max-w-[380px] max-h-[46vh] h-auto hero-visual-reveal"
-      fill="none"
-      aria-hidden="true"
-    >
-      <GradientDefs id="heroGradNodes" />
-      <path
-        d="M180 58 L180 140 M94 214 L180 140 M266 214 L180 140"
-        stroke="url(#heroGradNodes)"
-        strokeWidth="2"
-        strokeDasharray="5 7"
-      />
-      <circle
-        cx="180"
-        cy="58"
-        r="24"
-        stroke="url(#heroGradNodes)"
-        strokeWidth="2"
-        fill="#0A1326"
-      />
-      <circle
-        cx="94"
-        cy="214"
-        r="24"
-        stroke="url(#heroGradNodes)"
-        strokeWidth="2"
-        fill="#0A1326"
-      />
-      <circle
-        cx="266"
-        cy="214"
-        r="24"
-        stroke="url(#heroGradNodes)"
-        strokeWidth="2"
-        fill="#0A1326"
-      />
-      <path d={SPARK_PATH} transform="translate(180 140) scale(1.5)" fill="url(#heroGradNodes)" />
-    </svg>
+    <div className="w-full rounded-[16px] border border-white/10 bg-night overflow-hidden shadow-[var(--shadow-elevated)]">
+      <FrameChrome label="portal / workspace" status="Modular" />
+      <div className="p-5 grid grid-cols-12 gap-3.5">
+        <div className="col-span-4 rounded-[10px] border border-white/10 bg-ink/70 p-3 space-y-2">
+          <span className="block font-mono text-[10px] text-sage-soft uppercase">Modules</span>
+          {modules.map((mod, idx) => (
+            <div
+              key={mod}
+              className={`px-2.5 py-1.5 rounded-md text-xs font-medium ${
+                idx === 0 ? 'bg-cobalt text-white' : 'text-ink-muted bg-white/5'
+              }`}
+            >
+              {mod}
+            </div>
+          ))}
+        </div>
+        <div className="col-span-8 space-y-3">
+          <div className="rounded-[10px] border border-white/10 bg-ink/70 p-3.5 space-y-2">
+            <span className="block font-mono text-[10px] text-cobalt-soft uppercase">Active Workflow</span>
+            <div className="h-2.5 w-3/4 rounded-full bg-white/15" />
+            <div className="h-2.5 w-1/2 rounded-full bg-white/10" />
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="rounded-[10px] border border-white/10 bg-ink/70 p-3 space-y-1.5">
+              <span className="block font-mono text-[10px] text-ink-muted uppercase">Access</span>
+              <span className="block text-xs font-bold text-white">Role-based</span>
+            </div>
+            <div className="rounded-[10px] border border-white/10 bg-ink/70 p-3 space-y-1.5">
+              <span className="block font-mono text-[10px] text-ink-muted uppercase">Ownership</span>
+              <span className="block text-xs font-bold text-sage-soft">Your Repo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
-function DeviceSilhouettesVisual() {
+function WebAppsVisual() {
   return (
-    <svg
-      viewBox="0 0 360 280"
-      className="w-full max-w-[380px] max-h-[46vh] h-auto hero-visual-reveal"
-      fill="none"
-      aria-hidden="true"
-    >
-      <GradientDefs id="heroGradDevices" />
-      <rect
-        x="48"
-        y="52"
-        width="212"
-        height="148"
-        rx="18"
-        stroke="url(#heroGradDevices)"
-        strokeWidth="2"
-        fill="rgba(47, 107, 203, 0.08)"
-      />
-      <rect
-        x="224"
-        y="108"
-        width="88"
-        height="136"
-        rx="16"
-        stroke="url(#heroGradDevices)"
-        strokeWidth="2"
-        fill="#0E1A33"
-      />
-      <path d={SPARK_PATH} transform="translate(138 126) scale(1.3)" fill="url(#heroGradDevices)" />
-    </svg>
+    <div className="w-full rounded-[16px] border border-white/10 bg-night overflow-hidden shadow-[var(--shadow-elevated)]">
+      <FrameChrome label="portal.example.app" status="Responsive" />
+      <div className="p-5 space-y-4">
+        <div className="flex items-center gap-3">
+          <div className="flex-1 rounded-[10px] border border-white/10 bg-ink/70 p-4 space-y-2.5">
+            <span className="inline-block font-mono text-[10px] text-sage-soft uppercase">Desktop View</span>
+            <div className="h-3 w-2/3 rounded-full bg-cobalt-soft/45" />
+            <div className="grid grid-cols-3 gap-2 pt-1">
+              <div className="h-12 rounded-md bg-white/10" />
+              <div className="h-12 rounded-md bg-white/10" />
+              <div className="h-12 rounded-md bg-white/10" />
+            </div>
+          </div>
+          <div className="w-24 rounded-[12px] border border-white/15 bg-ink p-2.5 space-y-2 shrink-0">
+            <span className="block font-mono text-[9px] text-cobalt-soft uppercase text-center">Mobile</span>
+            <div className="h-2.5 w-full rounded-full bg-sage-soft/45" />
+            <div className="h-8 rounded bg-white/10" />
+            <div className="h-8 rounded bg-white/10" />
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
-function CloudSparkleVisual() {
+function CloudVisual() {
   return (
-    <svg
-      viewBox="0 0 360 280"
-      className="w-full max-w-[380px] max-h-[46vh] h-auto hero-visual-reveal"
-      fill="none"
-      aria-hidden="true"
-    >
-      <GradientDefs id="heroGradCloud" />
-      <path
-        d="M112 206 H252 C282 206 306 183 306 155 C306 129 285 107 259 105 C249 71 217 48 180 48 C136 48 99 81 95 124 C71 130 54 150 54 174 C54 192 80 206 112 206 Z"
-        stroke="url(#heroGradCloud)"
-        strokeWidth="2"
-        strokeLinejoin="round"
-        fill="rgba(47, 107, 203, 0.08)"
-      />
-      <path d={SPARK_PATH} transform="translate(180 142) scale(1.55)" fill="url(#heroGradCloud)" />
-    </svg>
+    <div className="w-full rounded-[16px] border border-white/10 bg-night overflow-hidden shadow-[var(--shadow-elevated)]">
+      <FrameChrome label="cloud / your-account" status="Managed" />
+      <div className="p-5">
+        <div className="rounded-[14px] border border-dashed border-cobalt-soft/45 bg-ink/50 p-4 space-y-4">
+          <div className="flex items-center justify-between">
+            <span className="font-mono text-[10px] text-cobalt-soft uppercase font-bold">
+              Your Cloud Boundary
+            </span>
+            <span className="font-mono text-[10px] text-sage-soft">Encrypted</span>
+          </div>
+          <div className="grid grid-cols-3 gap-3">
+            {[
+              { icon: 'dns', label: 'App Server' },
+              { icon: 'storage', label: 'Database' },
+              { icon: 'backup', label: 'Daily Backup' },
+            ].map((node) => (
+              <div
+                key={node.label}
+                className="rounded-[10px] border border-white/10 bg-night p-3 flex flex-col items-center text-center gap-1.5"
+              >
+                <Icon name={node.icon} className="text-lg text-sage-soft" />
+                <span className="text-[11px] font-semibold text-white">{node.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
 export default function HeroVisual({ visualType }) {
   switch (visualType) {
-    case 'connected-nodes':
-      return <ConnectedNodesVisual />;
-    case 'device-silhouettes':
-      return <DeviceSilhouettesVisual />;
-    case 'cloud-sparkle':
-      return <CloudSparkleVisual />;
-    case 'modular-blocks':
+    case 'custom-software':
+      return <CustomSoftwareVisual />;
+    case 'web-apps':
+      return <WebAppsVisual />;
+    case 'cloud':
+      return <CloudVisual />;
+    case 'overview':
     default:
-      return <ModularBlocksVisual />;
+      return <OverviewVisual />;
   }
 }

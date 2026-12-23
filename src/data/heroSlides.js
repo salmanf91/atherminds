@@ -1,5 +1,5 @@
 /**
- * 4 minimal concept slides for the home hero.
+ * 4 concept slides for the home hero.
  * Zero location names allowed. Each slide covers one or more slugs from servicesList.
  * // TODO(owner): confirm slide wording matches brand voice.
  */
@@ -11,8 +11,9 @@ export const HERO_SLIDES = [
       before: 'Software that fits',
       highlight: 'how you work.',
     },
-    subline: 'Built around your business workflows—not the other way round.',
-    visualType: 'modular-blocks',
+    subline:
+      'Replace scattered spreadsheets and rigid off-the-shelf tools with systems shaped around your exact workflows, approval rules, and daily operations—built cleanly for long-term maintainability.',
+    visualType: 'custom-software',
     covers: ['custom-software-development', 'product-engineering'],
   },
   {
@@ -22,8 +23,9 @@ export const HERO_SLIDES = [
       before: 'One',
       highlight: 'connected system.',
     },
-    subline: 'Your tools, data, and accounts working together without double entry.',
-    visualType: 'connected-nodes',
+    subline:
+      'Bring sales, purchasing, inventory, billing, and accounting into one connected workflow with reliable two-way sync across Tally, ERPNext, and internal tools—eliminating manual double entry.',
+    visualType: 'overview',
     covers: ['erpnext-implementation', 'api-integration-automation'],
   },
   {
@@ -33,8 +35,9 @@ export const HERO_SLIDES = [
       before: 'On every screen',
       highlight: 'your team uses.',
     },
-    subline: 'The same reliable system on desktop and mobile.',
-    visualType: 'device-silhouettes',
+    subline:
+      'Give field teams and customers the same dependable experience on desktop browsers and mobile apps, with responsive interfaces, offline-ready workflows, and real-time sync back to your core system.',
+    visualType: 'web-apps',
     covers: ['web-applications', 'mobile-app-development'],
   },
   {
@@ -44,8 +47,9 @@ export const HERO_SLIDES = [
       before: 'Yours to',
       highlight: 'own and grow.',
     },
-    subline: 'Runs in your own cloud account—you own the source code.',
-    visualType: 'cloud-sparkle',
+    subline:
+      'Deploy inside your own AWS or Google Cloud account with automated daily backups and clear monitoring. You own 100% of the source code with zero per-seat fees.',
+    visualType: 'cloud',
     covers: ['cloud-solutions'],
   },
 ];
