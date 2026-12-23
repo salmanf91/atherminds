@@ -1,5 +1,5 @@
 import ServicePageTemplate from '@/components/ServicePageTemplate';
-import StandardServiceBody from '@/components/services/StandardServiceBody';
+import DigitalMarketingBody from '@/components/services/DigitalMarketingBody';
 import { servicesMap } from '@/data/servicesData';
 
 const service = servicesMap['digital-marketing'];
@@ -35,7 +35,7 @@ export default function DigitalMarketingPage() {
       ctaSubtext="Tell us who you want to reach and we will outline a practical channel and tracking plan."
       buttonText="Plan My Campaign"
     >
-      <StandardServiceBody service={service} />
+      <DigitalMarketingBody />
     </ServicePageTemplate>
   );
 }

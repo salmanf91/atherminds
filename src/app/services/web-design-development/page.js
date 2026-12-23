@@ -1,8 +1,9 @@
 import ServicePageTemplate from '@/components/ServicePageTemplate';
-import StandardServiceBody from '@/components/services/StandardServiceBody';
+import WebDesignBody from '@/components/services/WebDesignBody';
 import { servicesMap } from '@/data/servicesData';
 
 const service = servicesMap['web-design-development'];
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://atherminds.com';
 
 export const metadata = {
   title: service.meta.title,
@@ -12,9 +13,9 @@ export const metadata = {
   openGraph: {
     title: service.meta.title,
     description: service.meta.description,
-    url: `https://atherminds.com/services/${service.slug}`,
+    url: `${siteUrl}/services/${service.slug}`,
     siteName: 'Atherminds',
-    locale: 'en_US',
+    locale: 'en_IN',
     type: 'website',
   },
   twitter: {
@@ -26,16 +27,24 @@ export const metadata = {
   robots: { index: true, follow: true },
 };
 
+const MANGALORE_AREA_SERVED = [
+  { '@type': 'City', name: 'Mangalore' },
+  { '@type': 'City', name: 'Mangaluru' },
+  { '@type': 'State', name: 'Karnataka' },
+  { '@type': 'Country', name: 'India' },
+];
+
 export default function WebDesignDevelopmentPage() {
   return (
     <ServicePageTemplate
       service={service}
-      faqHeading="Answers About Web Design & Development"
-      ctaHeading="Launch a Website Built to Convert"
-      ctaSubtext="Share your goals or current site link and we will reply with a clear redesign or build plan."
+      faqHeading="Answers About Web Design in Mangalore & Development"
+      ctaHeading="Launch a Fast Website Built to Convert"
+      ctaSubtext="Share your goals or current site link and our Mangalore (Mangaluru) team will reply with a clear redesign or build plan."
       buttonText="Start My Website"
+      areaServed={MANGALORE_AREA_SERVED}
     >
-      <StandardServiceBody service={service} />
+      <WebDesignBody />
     </ServicePageTemplate>
   );
 }

@@ -35,6 +35,8 @@ export const metadata = {
     'ERPNext Implementation India',
     'Tally ERP Sync',
     'Custom Software Development Mangaluru',
+    'Web Design Mangalore',
+    'Web Design Mangaluru',
     'Web Applications Karnataka',
     'Mobile App Development India',
     'API Integration Automation',
@@ -119,7 +121,42 @@ export default function RootLayout({ children }) {
           },
         }
       : {}),
-    areaServed: 'India',
+    areaServed: [
+      { '@type': 'City', name: 'Mangalore' },
+      { '@type': 'City', name: 'Mangaluru' },
+      { '@type': 'State', name: 'Karnataka' },
+      { '@type': 'Country', name: 'India' },
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Software, Web Design & Digital Growth Services',
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Web Design & Development',
+            url: `${SITE_URL}/services/web-design-development`,
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Digital Marketing',
+            url: `${SITE_URL}/services/digital-marketing`,
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'SEO',
+            url: `${SITE_URL}/services/seo`,
+          },
+        },
+      ],
+    },
   };
 
   const websiteJsonLd = {

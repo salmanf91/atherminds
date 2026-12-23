@@ -1157,13 +1157,16 @@ export const servicesList = [
       'Clean, fast business websites designed around your brand, mobile experience, and lead generation.',
     icon: 'design_services',
     meta: {
-      title: 'Web Design & Development Services | Fast Business Websites | Atherminds',
+      title: 'Web Design Mangalore & Mangaluru | Web Design & Development | Atherminds',
       description:
-        'Atherminds designs and builds responsive, SEO-ready business websites, landing pages, and brand storefronts focused on speed, clarity, and enquiries.',
+        'Looking for web design in Mangalore (Mangaluru), Karnataka? Atherminds designs and builds fast, responsive, SEO-ready business websites focused on clarity and enquiries.',
       keywords: [
+        'Web Design Mangalore',
+        'Web Design Mangaluru',
+        'Web Development Company Mangalore',
+        'Website Designers in Mangalore',
         'Web Design and Development',
-        'Business Website Design',
-        'Responsive Web Development',
+        'Responsive Web Design Karnataka',
         'Next.js Website Design',
         'Landing Page Design',
         'Website Redesign Services',
@@ -1316,6 +1319,11 @@ export const servicesList = [
     ],
     // TODO(owner): confirm FAQs and typical timelines
     faqs: [
+      {
+        question: 'Do you provide web design in Mangalore (Mangaluru) in person?',
+        answer:
+          'Yes. Our studio is located at Milestone 25, Balmatta, Mangaluru, Karnataka, and we work with businesses across Mangalore as well as remotely across India and globally.',
+      },
       {
         question: 'Can you redesign our existing website without losing our search rankings?',
         answer:

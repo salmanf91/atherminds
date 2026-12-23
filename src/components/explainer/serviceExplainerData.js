@@ -264,4 +264,118 @@ export const EXPLAINER_CONFIGS = {
       },
     ],
   },
+
+  'web-design-development': {
+    badge: 'Web Design',
+    steps: [
+      {
+        id: 0,
+        tag: 'Step 1 of 4',
+        title: 'Outdated Site Loses Trust',
+        bubble: 'Looks old!',
+        caption:
+          'Slow, cluttered templates frustrate mobile visitors in Mangalore and beyond—costing enquiries before they even read your offer.',
+      },
+      {
+        id: 1,
+        tag: 'Step 2 of 4',
+        title: 'Custom Brand Layout',
+        bubble: 'So clean!',
+        caption:
+          'We design clear, mobile-first layouts tailored to your brand, services, and main call to action.',
+      },
+      {
+        id: 2,
+        tag: 'Step 3 of 4',
+        title: 'Fast & SEO-Ready Code',
+        bubble: 'Loads fast!',
+        caption:
+          'Built with clean Next.js code, semantic headings, schema markup, and optimized images for smooth phone and desktop loading.',
+      },
+      {
+        id: 3,
+        tag: 'Step 4 of 4',
+        title: 'Launched & Owned by You',
+        bubble: 'More enquiries!',
+        caption:
+          'Deployed to your own domain and cloud account with enquiry forms, WhatsApp links, and 100% code ownership.',
+      },
+    ],
+  },
+
+  'digital-marketing': {
+    badge: 'Digital Marketing',
+    steps: [
+      {
+        id: 0,
+        tag: 'Step 1 of 4',
+        title: 'Unfocused Ad Spend',
+        bubble: 'Wrong clicks!',
+        caption:
+          'Broad targeting and generic homepages waste marketing budget on visitors who are unlikely to enquire.',
+      },
+      {
+        id: 1,
+        tag: 'Step 2 of 4',
+        title: 'Targeted Campaigns',
+        bubble: 'Right audience!',
+        caption:
+          'We set up focused Google Search and social campaigns inside your own ad accounts with clear audience filters.',
+      },
+      {
+        id: 2,
+        tag: 'Step 3 of 4',
+        title: 'Matched Landing Pages',
+        bubble: 'Clear offer!',
+        caption:
+          'Clicks land on fast, focused pages matched directly to the ad message with clear call, form, and WhatsApp actions.',
+      },
+      {
+        id: 3,
+        tag: 'Step 4 of 4',
+        title: 'Tracked Real Enquiries',
+        bubble: 'Clear ROI!',
+        caption:
+          'Every form fill, call click, and WhatsApp tap is tracked so monthly reports focus on actual leads—not vanity clicks.',
+      },
+    ],
+  },
+
+  seo: {
+    badge: 'SEO',
+    steps: [
+      {
+        id: 0,
+        tag: 'Step 1 of 4',
+        title: 'Hidden From Search',
+        bubble: 'Not found!',
+        caption:
+          'Crawl errors, slow mobile pages, and missing metadata keep strong businesses buried off page one.',
+      },
+      {
+        id: 1,
+        tag: 'Step 2 of 4',
+        title: 'Technical & Speed Audit',
+        bubble: 'Found the gaps!',
+        caption:
+          'We review indexing, sitemaps, canonicals, redirects, and Core Web Vitals directly in Search Console and code.',
+      },
+      {
+        id: 2,
+        tag: 'Step 3 of 4',
+        title: 'On-Page & Schema Fixes',
+        bubble: 'Clean structure!',
+        caption:
+          'Clear headings, service keywords, internal links, and JSON-LD schema help search engines understand every page.',
+      },
+      {
+        id: 3,
+        tag: 'Step 4 of 4',
+        title: 'Local & Content Growth',
+        bubble: 'Steady growth!',
+        caption:
+          'Consistent local business details and intent-focused content build sustainable organic visibility over time.',
+      },
+    ],
+  },
 };

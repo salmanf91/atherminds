@@ -1,5 +1,5 @@
 import ServicePageTemplate from '@/components/ServicePageTemplate';
-import StandardServiceBody from '@/components/services/StandardServiceBody';
+import SeoBody from '@/components/services/SeoBody';
 import { servicesMap } from '@/data/servicesData';
 
 const service = servicesMap['seo'];
@@ -35,7 +35,7 @@ export default function SeoPage() {
       ctaSubtext="Share your website URL and we will send a practical audit of technical, speed, and content opportunities."
       buttonText="Request SEO Audit"
     >
-      <StandardServiceBody service={service} />
+      <SeoBody />
     </ServicePageTemplate>
   );
 }
