@@ -41,9 +41,7 @@ export default function ServicesBento() {
             const isHeroTile = idx === 0;
             const span = isHeroTile
               ? 'md:col-span-12 lg:col-span-8'
-              : idx === 1
-              ? 'md:col-span-6 lg:col-span-4'
-              : idx <= 4
+              : idx <= 7
               ? 'md:col-span-6 lg:col-span-4'
               : 'md:col-span-6';
 

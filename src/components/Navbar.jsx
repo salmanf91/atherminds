@@ -109,13 +109,13 @@ export default function Navbar({ overDarkHero = true }) {
             </button>
 
             {servicesOpen && (
-              <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[680px] z-50">
-                <div className="bg-white text-ink rounded-2xl border border-line shadow-[var(--shadow-elevated)] p-4">
-                  <div className="flex items-center justify-between px-2 pb-3 mb-3 border-b border-line">
-                    <span className="type-mono-label text-sage-deep">Engineering Services</span>
-                    <span className="text-xs text-slate-ink">Custom-built &amp; client-owned</span>
+              <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[700px] z-50">
+                <div className="bg-white text-ink rounded-2xl border border-line shadow-[var(--shadow-elevated)] p-3.5 max-h-[76vh] overflow-y-auto">
+                  <div className="flex items-center justify-between px-2 pb-2.5 mb-2.5 border-b border-line">
+                    <span className="type-mono-label text-sage-deep">Services</span>
+                    <span className="text-xs text-slate-ink">Engineering, design &amp; growth</span>
                   </div>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-2 gap-1.5">
                     {servicesList.map((srv) => {
                       const href = `/services/${srv.slug}`;
                       const active = pathname === href;
@@ -124,7 +124,7 @@ export default function Navbar({ overDarkHero = true }) {
                           key={srv.slug}
                           href={href}
                           onClick={() => setServicesOpen(false)}
-                          className={`group flex items-start gap-3 p-3 rounded-xl transition-colors ${
+                          className={`group flex items-start gap-3 p-2.5 rounded-xl transition-colors ${
                             active
                               ? 'bg-cobalt-mist text-cobalt'
                               : 'hover:bg-mist text-ink'

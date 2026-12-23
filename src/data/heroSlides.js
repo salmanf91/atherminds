@@ -38,7 +38,7 @@ export const HERO_SLIDES = [
     subline:
       'Give field teams and customers the same dependable experience on desktop browsers and mobile apps, with responsive interfaces, offline-ready workflows, and real-time sync back to your core system.',
     visualType: 'web-apps',
-    covers: ['web-applications', 'mobile-app-development'],
+    covers: ['web-applications', 'mobile-app-development', 'web-design-development'],
   },
   {
     id: 'yours-to-own',
@@ -50,6 +50,6 @@ export const HERO_SLIDES = [
     subline:
       'Deploy inside your own AWS or Google Cloud account with automated daily backups and clear monitoring. You own 100% of the source code with zero per-seat fees.',
     visualType: 'cloud',
-    covers: ['cloud-solutions'],
+    covers: ['cloud-solutions', 'digital-marketing', 'seo'],
   },
 ];
