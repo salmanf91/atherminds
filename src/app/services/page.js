@@ -9,9 +9,9 @@ import { ButtonLink } from '@/components/ui/Button';
 import { servicesList } from '@/data/servicesData';
 
 export const metadata = {
-  title: 'Engineering Services | Custom Software, ERPNext, Web & Mobile | Atherminds',
+  title: 'Services | Software, ERPNext, Web Design, Digital Marketing & SEO | Atherminds',
   description:
-    'Explore Atherminds software engineering services: custom software, web applications, mobile apps, product engineering, cloud solutions, API automation, and ERPNext implementation.',
+    'Explore Atherminds services: custom software, web applications, mobile apps, product engineering, cloud solutions, API automation, ERPNext, web design & development, digital marketing, and SEO.',
   alternates: { canonical: '/services' },
   openGraph: {
     title: 'Engineering Services | Atherminds',
@@ -54,11 +54,11 @@ export default function ServicesIndexPage() {
       <main id="main-content" className="flex-1 flex flex-col">
         <ServiceBanner
           order="SERVICES"
-          title="Engineering Services"
-          subtitle="Custom software, ERPNext systems, Tally sync, fast web & mobile apps, and cloud infrastructure—100% client-owned."
+          title="Engineering & Growth Services"
+          subtitle="Custom software, ERPNext systems, Tally sync, web & mobile apps, cloud infrastructure, web design, digital marketing, and SEO."
           icon="layers"
           metricLabel="CAPABILITIES"
-          metricValue="7 CORE SERVICES"
+          metricValue="10 CORE SERVICES"
           ctaLabel="Start a Project"
           ctaHref="/contact"
           parentLabel=""

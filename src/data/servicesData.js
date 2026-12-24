@@ -1148,6 +1148,584 @@ export const servicesList = [
     ],
   },
   erpnextService,
+  {
+    slug: 'web-design-development',
+    order: '08',
+    bannerMetric: { label: 'DESIGN + BUILD', value: 'RESPONSIVE WEB' },
+    name: 'Web Design & Development',
+    shortDesc:
+      'Clean, fast business websites designed around your brand, mobile experience, and lead generation.',
+    icon: 'design_services',
+    meta: {
+      title: 'Web Design Mangalore & Mangaluru | Web Design & Development | Atherminds',
+      description:
+        'Looking for web design in Mangalore (Mangaluru), Karnataka? Atherminds designs and builds fast, responsive, SEO-ready business websites focused on clarity and enquiries.',
+      keywords: [
+        'Web Design Mangalore',
+        'Web Design Mangaluru',
+        'Web Development Company Mangalore',
+        'Website Designers in Mangalore',
+        'Web Design and Development',
+        'Responsive Web Design Karnataka',
+        'Next.js Website Design',
+        'Landing Page Design',
+        'Website Redesign Services',
+        'Atherminds',
+      ],
+    },
+    hero: {
+      badge: 'Expertise 08 • Web Design & Development',
+      headlineBefore: 'Websites Designed to ',
+      headlineHighlight: 'Look Sharp & Convert.',
+      subheadline:
+        'Stand out with a fast, mobile-first business website tailored to your brand—engineered for clear navigation, accessible typography, and effortless enquiry capture.',
+      primaryCta: 'Start a Website Project',
+      trustSignals: [
+        { icon: 'devices', color: '#2F6BCB', text: 'Mobile-First Responsive Design' },
+        { icon: 'speed', color: '#2E7D55', text: 'Fast Page Loads & Clean Code' },
+        { icon: 'verified', color: '#0E1A33', text: '100% Owned by Your Business' },
+      ],
+      scorecardTitle: 'Website Delivery Focus',
+      metrics: [
+        { value: 'Responsive', label: 'Phone to Desktop', color: '#0E1A33' },
+        { value: 'SEO-Ready', label: 'Clean Structure', color: '#2F6BCB' },
+        { value: 'Accessible', label: 'WCAG AA Contrast', color: '#2E7D55' },
+        { value: '100%', label: 'Source Code Owned', color: '#3c4459' },
+      ],
+      scorecardNote:
+        'Every website ships with semantic HTML, metadata, sitemap, analytics readiness, and full ownership of the code and hosting.',
+    },
+    challengesHeader: {
+      eyebrow: 'Why Upgrade Your Website',
+      title: 'Fix the Issues That Drive Visitors Away',
+      subtitle:
+        'Most visitors decide within seconds whether your business feels credible. Outdated templates, slow pages, and confusing layouts quietly cost you enquiries.',
+    },
+    challenges: [
+      {
+        icon: 'web_asset_off',
+        color: '#2F6BCB',
+        title: 'Outdated Look That Weakens First Impressions',
+        description:
+          'Generic, cluttered templates make established businesses look smaller than they are and fail to highlight what sets your offer apart.',
+      },
+      {
+        icon: 'signal_wifi_bad',
+        color: '#2E7D55',
+        title: 'Slow Loading on Mobile Networks',
+        description:
+          'Heavy page builders, oversized images, and bloated plugins frustrate mobile visitors and hurt both engagement and search visibility.',
+      },
+      {
+        icon: 'group_off',
+        color: '#0a5bbe',
+        title: 'Confusing Navigation & Low Enquiries',
+        description:
+          'When calls to action are buried and service pages lack clear structure, qualified visitors leave without reaching out.',
+      },
+      {
+        icon: 'lock_open',
+        color: '#0E1A33',
+        title: 'Hard-to-Update & Locked-In Builders',
+        description:
+          'Rigid drag-and-drop platforms make simple edits brittle and lock your content behind recurring vendor fees.',
+      },
+    ],
+    deliverablesHeader: {
+      eyebrow: 'Web Design & Build Scope',
+      title: 'Everything Needed to Launch a Modern Website',
+      subtitle:
+        'We handle visual design, responsive front-end engineering, technical SEO foundations, and deployment under one roof.',
+    },
+    deliverables: [
+      {
+        icon: 'palette',
+        badge: 'UI & Brand Design',
+        title: 'Custom Layouts & Visual Direction',
+        description:
+          'Purpose-built page designs using clear typography, balanced spacing, and accessible color palettes aligned with your brand identity.',
+      },
+      {
+        icon: 'devices',
+        badge: 'Responsive Build',
+        title: 'Mobile, Tablet & Desktop Engineering',
+        description:
+          'Pixel-clean layouts tested across common screen sizes so menus, forms, and visuals feel effortless on every device.',
+      },
+      {
+        icon: 'code',
+        badge: 'Performance',
+        title: 'Modern, Lightweight Codebase',
+        description:
+          'Built with Next.js and clean CSS for crisp rendering, optimized images, and minimal JavaScript overhead.',
+      },
+      {
+        icon: 'travel_explore',
+        badge: 'Search Foundations',
+        title: 'SEO-Friendly Structure & Schema',
+        description:
+          'Clean heading hierarchy, OpenGraph previews, XML sitemaps, canonical URLs, and structured data wired from day one.',
+      },
+      {
+        icon: 'ads_click',
+        badge: 'Lead Capture',
+        title: 'Enquiry Forms & Direct Contact Flows',
+        description:
+          'Clear call-to-action placement, validated contact forms, email routing, and optional WhatsApp or CRM integration.',
+      },
+      {
+        icon: 'cloud_done',
+        badge: 'Launch & Handover',
+        title: 'Hosting Setup, SSL & Analytics',
+        description:
+          'Deployment to your own domain and cloud account with HTTPS, redirects, and clean handover documentation.',
+      },
+    ],
+    industryOutcomes: [
+      {
+        sector: 'B2B & Service Companies',
+        accent: '#2F6BCB',
+        icon: 'work',
+        solution: 'Clear Service Hubs & Lead-Ready Company Sites',
+        impact: 'Helps prospective clients quickly understand what you do, review your capabilities, and book a consultation.',
+      },
+      {
+        sector: 'Clinics & Professional Practices',
+        accent: '#2E7D55',
+        icon: 'medical_services',
+        solution: 'Accessible, Trust-First Information Websites',
+        impact: 'Makes services, credentials, timings, and appointment enquiries easy to find on mobile phones.',
+      },
+      {
+        sector: 'Retail & D2C Brands',
+        accent: '#0a5bbe',
+        icon: 'storefront',
+        solution: 'Fast Product Showcases & Campaign Landing Pages',
+        impact: 'Presents catalogs cleanly and connects marketing campaigns directly to focused landing pages.',
+      },
+      {
+        sector: 'Startups & New Launches',
+        accent: '#0E1A33',
+        icon: 'rocket_launch',
+        solution: 'Polished Marketing Sites Ready to Grow',
+        impact: 'Gives early teams a sharp web presence that expands cleanly as new products and case studies launch.',
+      },
+    ],
+    techStack: [
+      { category: 'Design & Prototyping', items: ['Figma', 'Wireframes & User Flows', 'Design Systems', 'WCAG AA Contrast'] },
+      { category: 'Frontend Build', items: ['Next.js', 'React', 'Tailwind CSS', 'Optimized Images'] },
+      { category: 'SEO & Analytics', items: ['Semantic HTML', 'Structured Data (JSON-LD)', 'XML Sitemap', 'Analytics Setup'] },
+      { category: 'Hosting & Forms', items: ['Cloud Deployment', 'SSL & Domain Setup', 'Contact API Routing', 'Redirects & QA'] },
+    ],
+    // TODO(owner): confirm FAQs and typical timelines
+    faqs: [
+      {
+        question: 'Do you provide web design in Mangalore (Mangaluru) in person?',
+        answer:
+          'Yes. Our studio is located at Milestone 25, Balmatta, Mangaluru, Karnataka, and we work with businesses across Mangalore as well as remotely across India and globally.',
+      },
+      {
+        question: 'Can you redesign our existing website without losing our search rankings?',
+        answer:
+          'Yes. We map existing URLs, preserve important page content, set up clean 301 redirects for any changed paths, and carry forward metadata and sitemaps during launch.',
+      },
+      {
+        question: 'Will the website work properly on mobile phones and tablets?',
+        answer:
+          'Every site is built mobile-first and checked across phone, tablet, and desktop widths so text stays readable, buttons stay easy to tap, and nothing overflows.',
+      },
+      {
+        question: 'Do we own the design files and website source code?',
+        answer:
+          'Yes. Your business receives full ownership of the codebase, assets, domain configuration, and hosting setup—no proprietary lock-in.',
+      },
+      {
+        question: 'Can you connect contact forms to our email, WhatsApp, or CRM?',
+        answer:
+          'Yes. We wire validated enquiry forms directly to your business email, WhatsApp chat link, or CRM/ERP workflow so no lead gets missed.',
+      },
+    ],
+  },
+  {
+    slug: 'digital-marketing',
+    order: '09',
+    bannerMetric: { label: 'FOCUS', value: 'GROWTH & LEADS' },
+    name: 'Digital Marketing',
+    shortDesc:
+      'Targeted campaigns across search, social, and content built to bring relevant traffic and enquiries.',
+    icon: 'campaign',
+    meta: {
+      title: 'Digital Marketing Services | Search, Social & Lead Campaigns | Atherminds',
+      description:
+        'Plan, run, and measure digital marketing campaigns across Google Ads, social media, content, and conversion landing pages focused on real business enquiries.',
+      keywords: [
+        'Digital Marketing Services',
+        'Performance Marketing',
+        'Google Ads Management',
+        'Social Media Marketing',
+        'Lead Generation Campaigns',
+        'Content Marketing Strategy',
+        'Atherminds',
+      ],
+    },
+    hero: {
+      badge: 'Expertise 09 • Digital Marketing',
+      headlineBefore: 'Digital Campaigns Built Around ',
+      headlineHighlight: 'Qualified Enquiries.',
+      subheadline:
+        'Reach the right audience across search and social channels with clear messaging, focused landing pages, and transparent reporting tied to real leads—not vanity impressions.',
+      primaryCta: 'Plan a Campaign',
+      trustSignals: [
+        { icon: 'ads_click', color: '#2F6BCB', text: 'Search & Social Campaign Management' },
+        { icon: 'analytics', color: '#2E7D55', text: 'Clear Conversion Tracking & Reporting' },
+        { icon: 'security', color: '#0E1A33', text: 'Your Own Ad Accounts & Data' },
+      ],
+      scorecardTitle: 'Campaign Principles',
+      metrics: [
+        { value: 'Owned', label: 'Your Ad Accounts', color: '#0E1A33' },
+        { value: 'Tracked', label: 'End-to-End Events', color: '#2F6BCB' },
+        { value: 'Focused', label: 'Landing Pages', color: '#2E7D55' },
+        { value: 'Monthly', label: 'Plain-English Reports', color: '#3c4459' },
+      ],
+      scorecardNote:
+        'All campaigns run directly inside your own ad and analytics accounts so spend, creative assets, and audience data stay 100% under your control.',
+    },
+    challengesHeader: {
+      eyebrow: 'Why Campaigns Stall',
+      title: 'Stop Spending Budget Without Knowing What Works',
+      subtitle:
+        'Unfocused targeting, mismatched landing pages, and missing tracking quickly drain marketing budgets without delivering steady sales enquiries.',
+    },
+    challenges: [
+      {
+        icon: 'money_off',
+        color: '#2F6BCB',
+        title: 'Ad Spend Going to Irrelevant Clicks',
+        description:
+          'Broad keywords, vague audiences, and missing negative filters pull in traffic that is unlikely to enquire or buy.',
+      },
+      {
+        icon: 'web_asset_off',
+        color: '#2E7D55',
+        title: 'Ads Sending Visitors to Generic Pages',
+        description:
+          'Dropping paid visitors onto a crowded homepage instead of a tailored offer page leads to quick exits and wasted spend.',
+      },
+      {
+        icon: 'analytics',
+        color: '#0a5bbe',
+        title: 'Unclear Tracking & Vanity Reports',
+        description:
+          'Reports focused on clicks and impressions alone make it hard to tell which campaigns actually generate calls or form submissions.',
+      },
+      {
+        icon: 'warning',
+        color: '#0E1A33',
+        title: 'Inconsistent Messaging Across Channels',
+        description:
+          'Disconnected social posts, ads, and website copy confuse prospective customers and slow down trust-building.',
+      },
+    ],
+    deliverablesHeader: {
+      eyebrow: 'Digital Marketing Scope',
+      title: 'Practical Channels Managed With Clear Accountability',
+      subtitle:
+        'We combine campaign strategy, creative coordination, landing pages, and analytics so every channel pulls in the same direction.',
+    },
+    deliverables: [
+      {
+        icon: 'ads_click',
+        badge: 'Paid Search',
+        title: 'Search Ads Setup & Optimization',
+        description:
+          'Keyword research, ad copy variations, negative keyword hygiene, and ongoing bid/budget refinement inside your Google Ads account.',
+      },
+      {
+        icon: 'campaign',
+        badge: 'Social Media',
+        title: 'Paid & Organic Social Campaigns',
+        description:
+          'Audience targeting, content calendars, campaign creatives coordination, and retargeting across relevant social platforms.',
+      },
+      {
+        icon: 'dashboard_customize',
+        badge: 'Conversion Pages',
+        title: 'Campaign Landing Pages',
+        description:
+          'Fast, focused pages matched directly to each campaign message to turn visitors into enquiries and calls.',
+      },
+      {
+        icon: 'auto_stories',
+        badge: 'Content Strategy',
+        title: 'Brand & Educational Content Planning',
+        description:
+          'Topic plans, service explainers, and campaign messaging aligned to questions your prospective buyers actually ask.',
+      },
+      {
+        icon: 'mail',
+        badge: 'Retention',
+        title: 'Email & Lead Follow-Up Flows',
+        description:
+          'Structured welcome sequences, newsletter campaigns, and follow-up reminders connected to your enquiry forms.',
+      },
+      {
+        icon: 'query_stats',
+        badge: 'Measurement',
+        title: 'Conversion Tracking & Monthly Reviews',
+        description:
+          'Clean event setup for form fills, calls, and WhatsApp clicks paired with straightforward monthly performance summaries.',
+      },
+    ],
+    industryOutcomes: [
+      {
+        sector: 'B2B Services & Agencies',
+        accent: '#2F6BCB',
+        icon: 'work',
+        solution: 'High-Intent Search & LinkedIn Outreach Support',
+        impact: 'Focuses budget on decision-makers actively researching solutions rather than broad browsing traffic.',
+      },
+      {
+        sector: 'Local & Multi-Branch Businesses',
+        accent: '#2E7D55',
+        icon: 'domain',
+        solution: 'Location-Targeted Ads & Enquiry Funnels',
+        impact: 'Connects nearby searchers straight to call, direction, WhatsApp, or booking actions.',
+      },
+      {
+        sector: 'E-Commerce & Product Brands',
+        accent: '#0a5bbe',
+        icon: 'shopping_bag',
+        solution: 'Full-Funnel Product & Retargeting Campaigns',
+        impact: 'Coordinates awareness ads, product landing pages, and follow-up campaigns to keep your brand top of mind.',
+      },
+      {
+        sector: 'Education & Healthcare',
+        accent: '#0E1A33',
+        icon: 'school',
+        solution: 'Seasonal Intake & Awareness Campaigns',
+        impact: 'Supports admissions, consultations, and awareness drives with clear, mobile-friendly enquiry paths.',
+      },
+    ],
+    techStack: [
+      { category: 'Advertising Platforms', items: ['Google Ads', 'Meta Ads', 'LinkedIn Ads', 'YouTube Ads'] },
+      { category: 'Analytics & Tracking', items: ['Google Analytics 4', 'Google Tag Manager', 'UTM Frameworks', 'Conversion Events'] },
+      { category: 'Landing Pages', items: ['Next.js Landing Pages', 'A/B Copy Variants', 'Form Validation', 'CRM/Email Handoff'] },
+      { category: 'Reporting & Content', items: ['Content Calendars', 'Email Campaigns', 'Monthly Performance Docs', 'Funnel Audits'] },
+    ],
+    // TODO(owner): confirm FAQs, budgets, and channel mix
+    faqs: [
+      {
+        question: 'Do we pay ad spend directly to Google or Meta?',
+        answer:
+          'Yes. All campaigns run inside your own ad accounts with your own billing method, so you always have full visibility into spend and invoices.',
+      },
+      {
+        question: 'How do you track whether campaigns are producing real enquiries?',
+        answer:
+          'Before launching, we configure conversion tracking for form submissions, phone link clicks, and WhatsApp taps so reporting focuses on actual enquiries rather than clicks alone.',
+      },
+      {
+        question: 'Do you build dedicated landing pages for campaigns?',
+        answer:
+          'Yes. Because we also design and build websites in-house, we can launch fast landing pages tailored to each ad group and offer.',
+      },
+      {
+        question: 'Can we start with one channel and expand later?',
+        answer:
+          'Yes. Many teams start with high-intent search ads or a single social campaign, validate what converts best, and then expand into additional channels.',
+      },
+    ],
+  },
+  {
+    slug: 'seo',
+    order: '10',
+    bannerMetric: { label: 'VISIBILITY', value: 'TECHNICAL + CONTENT' },
+    name: 'SEO',
+    shortDesc:
+      'Technical fixes, on-page structure, and content planning to improve organic search visibility over time.',
+    icon: 'travel_explore',
+    meta: {
+      title: 'SEO Services | Technical, On-Page & Local Search | Atherminds',
+      description:
+        'Improve organic search visibility with technical SEO audits, on-page optimization, structured data, local SEO, and content roadmaps engineered for sustainable growth.',
+      keywords: [
+        'SEO Services',
+        'Technical SEO Audit',
+        'On-Page SEO',
+        'Local SEO',
+        'Search Engine Optimization',
+        'Schema Markup',
+        'Atherminds',
+      ],
+    },
+    hero: {
+      badge: 'Expertise 10 • SEO',
+      headlineBefore: 'Search Engine Optimization Built on ',
+      headlineHighlight: 'Clean Technical Foundations.',
+      subheadline:
+        'Help prospective customers find you naturally with thorough technical audits, clear on-page structure, structured data, and practical content plans—without spammy shortcuts.',
+      primaryCta: 'Request an SEO Audit',
+      trustSignals: [
+        { icon: 'manage_search', color: '#2F6BCB', text: 'Technical & On-Page Audits' },
+        { icon: 'speed', color: '#2E7D55', text: 'Core Web Vitals & Speed Focus' },
+        { icon: 'verified', color: '#0E1A33', text: 'White-Hat, Sustainable Practices' },
+      ],
+      scorecardTitle: 'SEO Delivery Standard',
+      metrics: [
+        { value: 'Technical', label: 'Crawl & Indexing', color: '#0E1A33' },
+        { value: 'On-Page', label: 'Titles & Structure', color: '#2F6BCB' },
+        { value: 'Schema', label: 'Rich JSON-LD Markup', color: '#2E7D55' },
+        { value: 'Transparent', label: 'Search Console Tracking', color: '#3c4459' },
+      ],
+      scorecardNote:
+        'We follow search engine guidelines strictly—fixing crawlability, speed, and relevance first so gains are built to last.',
+    },
+    challengesHeader: {
+      eyebrow: 'Why Pages Stay Hidden',
+      title: 'Fix Technical & Content Gaps Holding Back Organic Search',
+      subtitle:
+        'Great services often stay invisible in search results because of crawl errors, slow pages, thin copy, or unclear page hierarchy.',
+    },
+    challenges: [
+      {
+        icon: 'search_off',
+        color: '#2F6BCB',
+        title: 'Indexing, Redirect & Crawl Errors',
+        description:
+          'Broken links, duplicate URLs, missing canonical tags, and messy sitemaps stop search engines from indexing your key pages properly.',
+      },
+      {
+        icon: 'speed',
+        color: '#2E7D55',
+        title: 'Slow Page Experience & Mobile Issues',
+        description:
+          'Layout shifts, unoptimized images, and slow server responses frustrate users and hold back organic visibility.',
+      },
+      {
+        icon: 'edit',
+        color: '#0a5bbe',
+        title: 'Unclear Headings, Metadata & Content Gaps',
+        description:
+          'Pages without focused keywords, descriptive titles, or clear answers fail to match what prospective buyers actually search for.',
+      },
+      {
+        icon: 'warning',
+        color: '#0E1A33',
+        title: 'Missing Local & Structured Signals',
+        description:
+          'Incomplete business profiles, inconsistent contact details, and missing schema markup reduce visibility for relevant local and service searches.',
+      },
+    ],
+    deliverablesHeader: {
+      eyebrow: 'SEO Scope',
+      title: 'Practical Optimization Across Code, Content & Local Search',
+      subtitle:
+        'Because our team builds websites directly, we can both diagnose SEO issues and implement technical fixes cleanly in code.',
+    },
+    deliverables: [
+      {
+        icon: 'manage_search',
+        badge: 'Technical SEO',
+        title: 'Crawl, Indexing & Site Health Audits',
+        description:
+          'Reviews of robots.txt, XML sitemaps, canonical tags, redirect chains, broken links, and Search Console coverage issues.',
+      },
+      {
+        icon: 'code',
+        badge: 'On-Page Optimization',
+        title: 'Titles, Headings & Internal Linking',
+        description:
+          'Clear meta titles, descriptions, semantic heading hierarchy, alt text, and internal links connecting related service pages.',
+      },
+      {
+        icon: 'hub',
+        badge: 'Structured Data',
+        title: 'JSON-LD Schema Implementation',
+        description:
+          'Clean Organization, Service, Breadcrumb, and FAQ schema markup so search engines understand your pages accurately.',
+      },
+      {
+        icon: 'speed',
+        badge: 'Performance',
+        title: 'Core Web Vitals & Mobile Tuning',
+        description:
+          'Targeted improvements for image sizing, font loading, script weight, and layout stability across mobile and desktop.',
+      },
+      {
+        icon: 'domain',
+        badge: 'Local Search',
+        title: 'Local SEO & Business Profile Alignment',
+        description:
+          'Consistent name, address, and phone details across your site and local profile setup for region-specific searches.',
+      },
+      {
+        icon: 'auto_stories',
+        badge: 'Content & Reporting',
+        title: 'Keyword Mapping & Monthly Progress',
+        description:
+          'Search-intent topic plans tied to your services, paired with clear Search Console trend reports and next-step priorities.',
+      },
+    ],
+    industryOutcomes: [
+      {
+        sector: 'Service & Consulting Firms',
+        accent: '#2F6BCB',
+        icon: 'work',
+        solution: 'Focused Service Pages & FAQ Search Coverage',
+        impact: 'Structures pages around the specific problems and questions buyers search before reaching out.',
+      },
+      {
+        sector: 'Local Businesses & Clinics',
+        accent: '#2E7D55',
+        icon: 'domain',
+        solution: 'Local Profile & On-Site Contact Signals',
+        impact: 'Helps nearby customers discover accurate services, hours, and contact options in search.',
+      },
+      {
+        sector: 'E-Commerce & Catalog Sites',
+        accent: '#0a5bbe',
+        icon: 'shopping_bag',
+        solution: 'Clean Category Structure & Product Schema',
+        impact: 'Prevents duplicate-page clutter and improves how category and product pages are crawled.',
+      },
+      {
+        sector: 'SaaS & Product Companies',
+        accent: '#0E1A33',
+        icon: 'rocket_launch',
+        solution: 'Technical Foundations & Content Architecture',
+        impact: 'Pairs fast marketing pages with scalable blog/resource templates as organic content expands.',
+      },
+    ],
+    techStack: [
+      { category: 'Search Tooling', items: ['Google Search Console', 'Google Analytics 4', 'XML Sitemaps', 'Robots.txt Rules'] },
+      { category: 'Technical Fixes', items: ['Canonical Tags', '301 Redirect Maps', 'Core Web Vitals', 'Image & Font Optimization'] },
+      { category: 'Structured Data', items: ['Organization Schema', 'Service Schema', 'FAQ Schema', 'Breadcrumb Schema'] },
+      { category: 'Content & Local', items: ['Keyword & Intent Maps', 'On-Page Copy Reviews', 'Internal Linking', 'Local Profile Hygiene'] },
+    ],
+    // TODO(owner): confirm FAQs and reporting cadence
+    faqs: [
+      {
+        question: 'Can you guarantee a #1 ranking on Google?',
+        answer:
+          'No honest agency can guarantee specific rankings because search algorithms change constantly. We focus on technical health, fast pages, clean structure, and relevant content that steadily improves visibility.',
+      },
+      {
+        question: 'How long does SEO typically take to show progress?',
+        answer:
+          'Technical fixes and indexing cleanups show up quickly in Search Console, while meaningful organic traffic growth generally builds gradually over several months of consistent optimization and content work.',
+      },
+      {
+        question: 'Do you implement the technical fixes directly or only send a PDF report?',
+        answer:
+          'We can do both. If your website is built on a modern stack like Next.js or React, our engineers can implement metadata, schema, speed, and redirect fixes directly.',
+      },
+      {
+        question: 'Will we have access to our Search Console and analytics data?',
+        answer:
+          'Yes. Everything is configured inside your company’s own Search Console and analytics properties so you always own the historical data.',
+      },
+    ],
+  },
 ];
 
 export const servicesMap = Object.fromEntries(servicesList.map((srv) => [srv.slug, srv]));

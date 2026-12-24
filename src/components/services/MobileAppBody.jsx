@@ -189,7 +189,7 @@ export default function MobileAppBody() {
                 </h2>
               </div>
 
-              <div className="flex flex-wrap items-center gap-6">
+              <div className="inline-flex flex-wrap p-1 rounded-full bg-slate-100 border border-slate-200/80 self-start shrink-0">
                 {Object.keys(APP_CAPABILITIES).map((tab) => {
                   const active = tab === activeTab;
                   return (
@@ -197,13 +197,13 @@ export default function MobileAppBody() {
                       key={tab}
                       type="button"
                       onClick={() => setActiveTab(tab)}
-                      className={`pb-2 text-xs sm:text-sm font-bold transition-all cursor-pointer border-b-2 inline-flex items-center gap-1.5 ${
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap ${
                         active
-                          ? 'text-cobalt border-cobalt'
-                          : 'text-slate-500 border-transparent hover:text-ink'
+                          ? 'bg-cobalt text-white shadow-xs'
+                          : 'text-slate-600 hover:text-ink'
                       }`}
                     >
-                      <Icon name={APP_CAPABILITIES[tab].icon} className="text-base" />
+                      <Icon name={APP_CAPABILITIES[tab].icon} className="text-sm" />
                       <span>{tab}</span>
                     </button>
                   );

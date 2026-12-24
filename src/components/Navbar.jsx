@@ -30,14 +30,25 @@ export default function Navbar({ overDarkHero = true }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileMenuOpen]);
+
   const useDarkSurface = overDarkHero || mobileMenuOpen;
   const whatsappHref = getWhatsAppHref();
   const isExternalWhatsapp = Boolean(COMPANY.whatsappNumber);
 
   const headerClass = useDarkSurface
-    ? scrolled || mobileMenuOpen
-      ? 'bg-ink/85 backdrop-blur-md border-b border-white/10 text-white shadow-[0_10px_28px_-14px_rgba(0,0,0,0.45)]'
-      : 'bg-transparent border-b border-white/10 text-white'
+    ? mobileMenuOpen
+      ? 'bg-ink border-b border-white/10 text-white'
+      : scrolled
+        ? 'bg-ink/85 backdrop-blur-md border-b border-white/10 text-white shadow-[0_10px_28px_-14px_rgba(0,0,0,0.45)]'
+        : 'bg-transparent border-b border-white/10 text-white'
     : scrolled
       ? 'bg-paper/95 backdrop-blur-md border-b border-line text-ink shadow-[0_6px_20px_-10px_rgba(14,26,51,0.1)]'
       : 'bg-paper border-b border-line text-ink';
@@ -64,11 +75,12 @@ export default function Navbar({ overDarkHero = true }) {
   );
 
   return (
-    <header
-      id="main-nav"
-      className={`fixed top-0 inset-x-0 z-50 h-20 w-full transition-[background-color,box-shadow,border-color] duration-200 ${headerClass}`}
-    >
-      <div className="flex justify-between items-center w-full max-w-[1280px] mx-auto h-20 px-5 sm:px-6 md:px-12 gap-4">
+    <>
+      <header
+        id="main-nav"
+        className={`fixed top-0 inset-x-0 z-50 h-20 w-full transition-[background-color,box-shadow,border-color] duration-200 ${headerClass}`}
+      >
+      <div className="relative flex justify-between items-center w-full max-w-[1280px] mx-auto h-20 px-5 sm:px-6 md:px-12 gap-4">
         {/* Brand logo — transparent PNG directly on surface, zero box/pill */}
         <Link
           href="/"
@@ -84,12 +96,12 @@ export default function Navbar({ overDarkHero = true }) {
         </Link>
 
         {/* Desktop navigation */}
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7 h-full">
           {renderNavLink('/', 'Home', pathname === '/')}
 
           {/* Services mega-menu */}
           <div
-            className="relative"
+            className="h-full flex items-center"
             onMouseEnter={() => setServicesOpen(true)}
             onMouseLeave={() => setServicesOpen(false)}
           >
@@ -109,13 +121,13 @@ export default function Navbar({ overDarkHero = true }) {
             </button>
 
             {servicesOpen && (
-              <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[680px] z-50">
-                <div className="bg-white text-ink rounded-2xl border border-line shadow-[var(--shadow-elevated)] p-4">
-                  <div className="flex items-center justify-between px-2 pb-3 mb-3 border-b border-line">
-                    <span className="type-mono-label text-sage-deep">Engineering Services</span>
-                    <span className="text-xs text-slate-ink">Custom-built &amp; client-owned</span>
+              <div className="absolute top-full right-5 sm:right-6 md:right-12 pt-2 w-[960px] max-w-[calc(100%-2.5rem)] md:max-w-[calc(100%-6rem)] z-50">
+                <div className="bg-white text-ink rounded-2xl border border-line shadow-[var(--shadow-elevated)] p-4 max-h-[78vh] overflow-y-auto">
+                  <div className="flex items-center justify-between px-2 pb-2.5 mb-2.5 border-b border-line">
+                    <span className="type-mono-label text-sage-deep">Services</span>
+                    <span className="text-xs text-slate-ink">Engineering, design &amp; growth</span>
                   </div>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-3 gap-2">
                     {servicesList.map((srv) => {
                       const href = `/services/${srv.slug}`;
                       const active = pathname === href;
@@ -124,7 +136,7 @@ export default function Navbar({ overDarkHero = true }) {
                           key={srv.slug}
                           href={href}
                           onClick={() => setServicesOpen(false)}
-                          className={`group flex items-start gap-3 p-3 rounded-xl transition-colors ${
+                          className={`group flex items-start gap-3 p-2.5 rounded-xl transition-colors ${
                             active
                               ? 'bg-cobalt-mist text-cobalt'
                               : 'hover:bg-mist text-ink'
@@ -236,8 +248,9 @@ export default function Navbar({ overDarkHero = true }) {
           </button>
         </div>
       </div>
+      </header>
 
-      {/* Full-screen dark mobile drawer */}
+      {/* Full-screen dark mobile drawer (rendered outside <header> so backdrop-filter never clips fixed positioning) */}
       {mobileMenuOpen && (
         <div className="lg:hidden fixed inset-x-0 top-20 bottom-0 z-50 bg-ink text-white overflow-y-auto px-5 py-6 flex flex-col gap-2 border-t border-white/10">
           <Link
@@ -318,6 +331,6 @@ export default function Navbar({ overDarkHero = true }) {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }

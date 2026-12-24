@@ -466,6 +466,158 @@ function ErpNextScene({ stepIdx, bubble }) {
   );
 }
 
+function WebDesignScene({ stepIdx, bubble }) {
+  if (stepIdx === 0) {
+    return (
+      <svg viewBox="0 0 320 210" className="w-full max-w-[300px] h-auto" fill="none">
+        <ellipse cx="160" cy="186" rx="100" ry="10" fill="rgba(0,0,0,0.3)" />
+        <rect x="190" y="66" width="106" height="76" rx="10" fill="#0E1A33" stroke="#f87171" strokeWidth="2" strokeDasharray="4 4" />
+        <rect x="204" y="82" width="78" height="8" rx="4" fill="#334155" />
+        <rect x="204" y="98" width="52" height="8" rx="4" fill="#334155" />
+        <text x="243" y="128" textAnchor="middle" fill="#fca5a5" fontSize="9.5" fontWeight="bold">SLOW / DATED</text>
+        <SpeechBubble text={bubble} x={170} width={112} pointerX={184} />
+        <ProcessCharacter mood="puzzled" cx={98} cy={132} scale={0.92} />
+      </svg>
+    );
+  }
+  if (stepIdx === 1) {
+    return (
+      <svg viewBox="0 0 320 210" className="w-full max-w-[300px] h-auto" fill="none">
+        <ellipse cx="160" cy="186" rx="100" ry="10" fill="rgba(0,0,0,0.3)" />
+        <rect x="186" y="62" width="112" height="82" rx="12" fill="#0E1A33" stroke="#7DB0FF" strokeWidth="2" />
+        <rect x="200" y="76" width="50" height="8" rx="4" fill="#7DB0FF" />
+        <rect x="200" y="92" width="84" height="20" rx="5" fill="#1e293b" stroke="#4AA3BA" strokeWidth="1.2" />
+        <rect x="200" y="120" width="44" height="14" rx="5" fill="#2F6BCB" />
+        <SpeechBubble text={bubble} x={168} width={114} pointerX={182} />
+        <ProcessCharacter mood="happy" cx={98} cy={132} scale={0.92} />
+      </svg>
+    );
+  }
+  if (stepIdx === 2) {
+    return (
+      <svg viewBox="0 0 320 210" className="w-full max-w-[300px] h-auto" fill="none">
+        <ellipse cx="160" cy="186" rx="100" ry="10" fill="rgba(0,0,0,0.3)" />
+        <rect x="186" y="66" width="112" height="74" rx="12" fill="#0E1A33" stroke="#4EA775" strokeWidth="2.2" />
+        <text x="242" y="96" textAnchor="middle" fill="#8CE0AE" fontSize="11" fontWeight="bold">NEXT.JS + SEO</text>
+        <text x="242" y="116" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="bold">Mobile-First ✓</text>
+        <SpeechBubble text={bubble} x={168} width={114} pointerX={182} />
+        <ProcessCharacter mood="cheer" cx={98} cy={132} scale={0.92} />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 320 210" className="w-full max-w-[300px] h-auto" fill="none">
+      <ellipse cx="160" cy="186" rx="100" ry="10" fill="rgba(0,0,0,0.3)" />
+      <rect x="186" y="68" width="112" height="74" rx="14" fill="#004f2c" stroke="#4EA775" strokeWidth="2.5" />
+      <text x="242" y="98" textAnchor="middle" fill="#8CE0AE" fontSize="12" fontWeight="bold">LIVE &amp; OWNED</text>
+      <text x="242" y="120" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="bold">Forms &amp; Chat ✓</text>
+      <SpeechBubble text={bubble} x={160} width={124} pointerX={176} />
+      <ProcessCharacter mood="cheer" cx={98} cy={132} scale={0.92} />
+    </svg>
+  );
+}
+
+function DigitalMarketingScene({ stepIdx, bubble }) {
+  if (stepIdx === 0) {
+    return (
+      <svg viewBox="0 0 320 210" className="w-full max-w-[300px] h-auto" fill="none">
+        <ellipse cx="160" cy="186" rx="100" ry="10" fill="rgba(0,0,0,0.3)" />
+        <rect x="188" y="68" width="108" height="74" rx="12" fill="#0E1A33" stroke="#f87171" strokeWidth="2" strokeDasharray="4 4" />
+        <text x="242" y="100" textAnchor="middle" fill="#fca5a5" fontSize="11" fontWeight="bold">AD BUDGET</text>
+        <text x="242" y="120" textAnchor="middle" fill="#94a3b8" fontSize="9">No Tracking ✗</text>
+        <SpeechBubble text={bubble} x={166} width={116} pointerX={182} />
+        <ProcessCharacter mood="puzzled" cx={98} cy={132} scale={0.92} />
+      </svg>
+    );
+  }
+  if (stepIdx === 1) {
+    return (
+      <svg viewBox="0 0 320 210" className="w-full max-w-[300px] h-auto" fill="none">
+        <ellipse cx="160" cy="186" rx="100" ry="10" fill="rgba(0,0,0,0.3)" />
+        <circle cx="242" cy="105" r="36" stroke="#7DB0FF" strokeWidth="2" fill="#0E1A33" />
+        <circle cx="242" cy="105" r="21" stroke="#4AA3BA" strokeWidth="2" fill="none" />
+        <circle cx="242" cy="105" r="7" fill="#8CE0AE" />
+        <SpeechBubble text={bubble} x={162} width={120} pointerX={176} />
+        <ProcessCharacter mood="happy" cx={98} cy={132} scale={0.92} />
+      </svg>
+    );
+  }
+  if (stepIdx === 2) {
+    return (
+      <svg viewBox="0 0 320 210" className="w-full max-w-[300px] h-auto" fill="none">
+        <ellipse cx="160" cy="186" rx="100" ry="10" fill="rgba(0,0,0,0.3)" />
+        <rect x="186" y="66" width="112" height="74" rx="12" fill="#0E1A33" stroke="#2F6BCB" strokeWidth="2.2" />
+        <rect x="200" y="80" width="84" height="22" rx="6" fill="#2F6BCB" />
+        <text x="242" y="95" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="bold">AD → LANDING PAGE</text>
+        <rect x="200" y="110" width="84" height="18" rx="6" fill="#4EA775" />
+        <text x="242" y="122" textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="bold">ENQUIRE NOW ✓</text>
+        <SpeechBubble text={bubble} x={166} width={114} pointerX={180} />
+        <ProcessCharacter mood="cheer" cx={98} cy={132} scale={0.92} />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 320 210" className="w-full max-w-[300px] h-auto" fill="none">
+      <ellipse cx="160" cy="186" rx="100" ry="10" fill="rgba(0,0,0,0.3)" />
+      <rect x="186" y="68" width="112" height="74" rx="14" fill="#004f2c" stroke="#4EA775" strokeWidth="2.5" />
+      <path d="M206 122 L226 108 L246 114 L274 86" stroke="#8CE0AE" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="274" cy="86" r="4.5" fill="#8CE0AE" />
+      <text x="242" y="133" textAnchor="middle" fill="#ffffff" fontSize="8.5" fontWeight="bold">TRACKED LEADS ✓</text>
+      <SpeechBubble text={bubble} x={168} width={112} pointerX={182} />
+      <ProcessCharacter mood="cheer" cx={98} cy={132} scale={0.92} />
+    </svg>
+  );
+}
+
+function SeoScene({ stepIdx, bubble }) {
+  if (stepIdx === 0) {
+    return (
+      <svg viewBox="0 0 320 210" className="w-full max-w-[300px] h-auto" fill="none">
+        <ellipse cx="160" cy="186" rx="100" ry="10" fill="rgba(0,0,0,0.3)" />
+        <rect x="188" y="68" width="108" height="74" rx="12" fill="#0E1A33" stroke="#f87171" strokeWidth="2" strokeDasharray="4 4" />
+        <text x="242" y="100" textAnchor="middle" fill="#fca5a5" fontSize="10.5" fontWeight="bold">PAGE 3+</text>
+        <text x="242" y="120" textAnchor="middle" fill="#94a3b8" fontSize="9">Crawl Gaps ✗</text>
+        <SpeechBubble text={bubble} x={168} width={112} pointerX={182} />
+        <ProcessCharacter mood="puzzled" cx={98} cy={132} scale={0.92} />
+      </svg>
+    );
+  }
+  if (stepIdx === 1) {
+    return (
+      <svg viewBox="0 0 320 210" className="w-full max-w-[300px] h-auto" fill="none">
+        <ellipse cx="160" cy="186" rx="100" ry="10" fill="rgba(0,0,0,0.3)" />
+        <circle cx="236" cy="100" r="28" stroke="#7DB0FF" strokeWidth="3" fill="#0E1A33" />
+        <path d="M256 120 L276 140" stroke="#7DB0FF" strokeWidth="5" strokeLinecap="round" />
+        <text x="236" y="104" textAnchor="middle" fill="#8CE0AE" fontSize="10" fontWeight="bold">AUDIT</text>
+        <SpeechBubble text={bubble} x={162} width={120} pointerX={176} />
+        <ProcessCharacter mood="happy" cx={98} cy={132} scale={0.92} />
+      </svg>
+    );
+  }
+  if (stepIdx === 2) {
+    return (
+      <svg viewBox="0 0 320 210" className="w-full max-w-[300px] h-auto" fill="none">
+        <ellipse cx="160" cy="186" rx="100" ry="10" fill="rgba(0,0,0,0.3)" />
+        <rect x="186" y="66" width="112" height="74" rx="12" fill="#0E1A33" stroke="#2F6BCB" strokeWidth="2.2" />
+        <text x="242" y="96" textAnchor="middle" fill="#7DB0FF" fontSize="10.5" fontWeight="bold">JSON-LD SCHEMA</text>
+        <text x="242" y="118" textAnchor="middle" fill="#8CE0AE" fontSize="9.5" fontWeight="bold">Clean H1–H3 ✓</text>
+        <SpeechBubble text={bubble} x={162} width={122} pointerX={176} />
+        <ProcessCharacter mood="cheer" cx={98} cy={132} scale={0.92} />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 320 210" className="w-full max-w-[300px] h-auto" fill="none">
+      <ellipse cx="160" cy="186" rx="100" ry="10" fill="rgba(0,0,0,0.3)" />
+      <rect x="186" y="68" width="112" height="74" rx="14" fill="#004f2c" stroke="#4EA775" strokeWidth="2.5" />
+      <text x="242" y="98" textAnchor="middle" fill="#8CE0AE" fontSize="11" fontWeight="bold">SEARCH READY</text>
+      <text x="242" y="120" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="bold">Local + Organic ✓</text>
+      <SpeechBubble text={bubble} x={162} width={122} pointerX={176} />
+      <ProcessCharacter mood="cheer" cx={98} cy={132} scale={0.92} />
+    </svg>
+  );
+}
+
 const SCENE_MAP = {
   'api-integration-automation': ApiAutomationScene,
   'custom-software-development': CustomSoftwareScene,
@@ -474,6 +626,9 @@ const SCENE_MAP = {
   'product-engineering': ProductEngineeringScene,
   'cloud-solutions': CloudSolutionsScene,
   'erpnext-implementation': ErpNextScene,
+  'web-design-development': WebDesignScene,
+  'digital-marketing': DigitalMarketingScene,
+  seo: SeoScene,
 };
 
 export default function ServiceExplainerScenes({ serviceSlug, stepIdx, bubble }) {

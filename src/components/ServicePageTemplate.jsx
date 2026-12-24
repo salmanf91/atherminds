@@ -13,9 +13,11 @@ export default function ServicePageTemplate({
   ctaHeading,
   ctaSubtext,
   buttonText,
+  areaServed = 'Worldwide',
   children,
 }) {
-  const canonicalUrl = `https://atherminds.com/services/${service.slug}`;
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://atherminds.com';
+  const canonicalUrl = `${siteUrl}/services/${service.slug}`;
 
   const serviceJsonLd = {
     '@context': 'https://schema.org',
@@ -25,9 +27,9 @@ export default function ServicePageTemplate({
     provider: {
       '@type': 'Organization',
       name: 'Atherminds',
-      url: 'https://atherminds.com',
+      url: siteUrl,
     },
-    areaServed: 'Worldwide',
+    areaServed,
     url: canonicalUrl,
     description: service.meta.description,
   };

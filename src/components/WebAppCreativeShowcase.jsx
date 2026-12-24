@@ -92,7 +92,7 @@ export default function WebAppCreativeShowcase() {
 
           {/* Interactive desktop and mobile web app preview */}
           <div className="lg:col-span-7 flex flex-col justify-between gap-6">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200/90 pb-4">
+            <div className="space-y-4 border-b border-slate-200/90 pb-4">
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-cobalt">
                   Interactive Live Preview
@@ -102,7 +102,7 @@ export default function WebAppCreativeShowcase() {
                 </h2>
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 shrink-0">
+              <div className="inline-flex flex-wrap p-1 rounded-full bg-slate-100 border border-slate-200/80 self-start shrink-0">
                 {modes.map((m) => {
                   const isActive = activeMode === m.id;
                   return (
@@ -110,10 +110,10 @@ export default function WebAppCreativeShowcase() {
                       key={m.id}
                       type="button"
                       onClick={() => setActiveMode(m.id)}
-                      className={`pb-1.5 text-xs font-bold transition-all cursor-pointer border-b-2 inline-flex items-center gap-1.5 ${
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap ${
                         isActive
-                          ? 'text-cobalt border-cobalt'
-                          : 'text-slate-500 border-transparent hover:text-ink'
+                          ? 'bg-cobalt text-white shadow-xs'
+                          : 'text-slate-600 hover:text-ink'
                       }`}
                     >
                       <Icon name={m.icon} className="text-sm" />
