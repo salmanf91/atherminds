@@ -17,7 +17,7 @@ export default function HeroCarousel({ slides }) {
       role="region"
       aria-roledescription="carousel"
       aria-label="Atherminds highlights"
-      className="hero-viewport relative flex items-center overflow-hidden bg-ink text-white border-b border-line-dark px-5 sm:px-6 md:px-12 pb-6 sm:pb-8"
+      className="hero-viewport relative flex items-start sm:items-center overflow-hidden bg-ink text-white border-b border-line-dark px-5 sm:px-6 md:px-12 sm:pb-8"
     >
       <div className="container-page w-full">
         {/* Stacked slides in a single grid cell so height never shifts */}
@@ -60,16 +60,16 @@ export default function HeroCarousel({ slides }) {
                   </HeadingTag>
 
                   <p
-                    className="mt-5 text-ink-muted max-w-[32rem]"
+                    className="mt-4 sm:mt-5 text-ink-muted max-w-[32rem]"
                     style={{
-                      fontSize: 'clamp(1rem, 0.5vw + 0.9rem, 1.2rem)',
+                      fontSize: 'clamp(0.95rem, 0.5vw + 0.9rem, 1.2rem)',
                       lineHeight: 1.55,
                     }}
                   >
                     {slide.subline}
                   </p>
 
-                  <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                  <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-3.5">
                     <ButtonLink
                       href="#solutions"
                       variant="primary"
@@ -106,7 +106,7 @@ export default function HeroCarousel({ slides }) {
           activeIndex={activeIndex}
           onSelect={goToSlide}
           hoverProps={controlsHoverProps}
-          className="mt-8 -ml-2"
+          className="mt-6 sm:mt-8 -ml-2"
         />
       </div>
     </section>

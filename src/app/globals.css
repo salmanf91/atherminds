@@ -228,8 +228,10 @@ body {
 @media (max-width: 639px) {
   .hero-viewport {
     height: auto;
-    min-height: min(560px, 100svh);
-    max-height: 100svh;
+    min-height: 100svh;
+    max-height: none;
+    padding-top: calc(var(--header-height) + 2rem);
+    padding-bottom: 6.5rem;
   }
 }
 
