@@ -30,14 +30,25 @@ export default function Navbar({ overDarkHero = true }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileMenuOpen]);
+
   const useDarkSurface = overDarkHero || mobileMenuOpen;
   const whatsappHref = getWhatsAppHref();
   const isExternalWhatsapp = Boolean(COMPANY.whatsappNumber);
 
   const headerClass = useDarkSurface
-    ? scrolled || mobileMenuOpen
-      ? 'bg-ink/85 backdrop-blur-md border-b border-white/10 text-white shadow-[0_10px_28px_-14px_rgba(0,0,0,0.45)]'
-      : 'bg-transparent border-b border-white/10 text-white'
+    ? mobileMenuOpen
+      ? 'bg-ink border-b border-white/10 text-white'
+      : scrolled
+        ? 'bg-ink/85 backdrop-blur-md border-b border-white/10 text-white shadow-[0_10px_28px_-14px_rgba(0,0,0,0.45)]'
+        : 'bg-transparent border-b border-white/10 text-white'
     : scrolled
       ? 'bg-paper/95 backdrop-blur-md border-b border-line text-ink shadow-[0_6px_20px_-10px_rgba(14,26,51,0.1)]'
       : 'bg-paper border-b border-line text-ink';
@@ -64,10 +75,11 @@ export default function Navbar({ overDarkHero = true }) {
   );
 
   return (
-    <header
-      id="main-nav"
-      className={`fixed top-0 inset-x-0 z-50 h-20 w-full transition-[background-color,box-shadow,border-color] duration-200 ${headerClass}`}
-    >
+    <>
+      <header
+        id="main-nav"
+        className={`fixed top-0 inset-x-0 z-50 h-20 w-full transition-[background-color,box-shadow,border-color] duration-200 ${headerClass}`}
+      >
       <div className="relative flex justify-between items-center w-full max-w-[1280px] mx-auto h-20 px-5 sm:px-6 md:px-12 gap-4">
         {/* Brand logo — transparent PNG directly on surface, zero box/pill */}
         <Link
@@ -236,8 +248,9 @@ export default function Navbar({ overDarkHero = true }) {
           </button>
         </div>
       </div>
+      </header>
 
-      {/* Full-screen dark mobile drawer */}
+      {/* Full-screen dark mobile drawer (rendered outside <header> so backdrop-filter never clips fixed positioning) */}
       {mobileMenuOpen && (
         <div className="lg:hidden fixed inset-x-0 top-20 bottom-0 z-50 bg-ink text-white overflow-y-auto px-5 py-6 flex flex-col gap-2 border-t border-white/10">
           <Link
@@ -318,6 +331,6 @@ export default function Navbar({ overDarkHero = true }) {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }
